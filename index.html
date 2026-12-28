@@ -2,12 +2,17 @@
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ETHIO WORK | የስራ እና አገልግሎት መድረክ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ETHIO WORK | ስራ ይፈልጉ፣ ስራ ይስጡ!</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
+      --blue: #0b4db8;
+      --blue-light: #e0f2fe;
+      --green: #0a8a2a;
+      --green-light: #dcfce7;
+      --yellow: #facc15;
+      --danger: #dc2626;
+      --warn: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -15,116 +20,383 @@
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-    header {
-      background: var(--primary); color: #fff; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 78px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 55%, #ffffff 100%);
+      padding: 12px 14px 18px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
-    .lang-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5);
-      color: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 600; cursor: pointer;
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
     }
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.85); border: 1px solid var(--border);
+      color: #0b4db8; width: 38px; height: 38px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; cursor: pointer; font-weight: 700;
+    }
+    .logo-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 66px; height: 66px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--yellow), #dc2626);
+      padding: 3px; margin-bottom: 4px; box-shadow: 0 3px 10px rgba(11,77,184,0.2);
+    }
+    .logo-inner {
+      background: #fff; width: 100%; height: 100%; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+    .brand-title { margin: 0; font-size: 1.85rem; font-weight: 900; letter-spacing: 0.5px; }
+    .brand-title .ethio { color: var(--blue); }
+    .brand-title .work { color: var(--green); }
+    .brand-sub-am { margin: 2px 0 0; font-size: 1.08rem; font-weight: 800; color: var(--blue); }
+    .brand-line { width: 160px; height: 4px; background: var(--yellow); border-radius: 4px; margin: 5px auto; }
+    .brand-sub-en { margin: 0; font-size: 0.9rem; font-style: italic; font-weight: 600; color: #1e3a8a; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
+
+    /* Dual Action Cards */
+    .dual-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .action-card {
+      border-radius: 16px; padding: 14px 12px; cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.06); position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: transform 0.15s;
+    }
+    .action-card:active { transform: scale(0.98); }
+    .card-seeker { background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%); color: #0b4db8; }
+    .card-employer { background: linear-gradient(135deg, #bbf7d0 0%, #dcfce7 100%); color: #14532d; }
+    .ac-icon { font-size: 1.8rem; margin-bottom: 4px; }
+    .ac-title { font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+    .ac-sub { font-size: 0.78rem; margin-top: 6px; font-weight: 600; opacity: 0.9; }
+    .ac-arrow {
+      position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 1rem;
+    }
+    .card-seeker .ac-arrow { background: var(--blue); }
+    .card-employer .ac-arrow { background: var(--green); }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex; background: #fff; border: 1.5px solid #cbd5e1;
+      border-radius: 999px; overflow: hidden; margin-bottom: 14px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    .search-bar input {
+      flex: 1; border: none; padding: 11px 16px; font-size: 0.92rem; outline: none; background: transparent;
+    }
+    .search-bar button {
+      background: var(--blue); color: #fff; border: none; padding: 0 18px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+
+    /* Section Header */
+    .sec-hdr {
+      display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px;
+    }
+    .sec-hdr h2 { margin: 0; font-size: 1rem; color: var(--blue); font-weight: 800; }
+    .sec-link { font-size: 0.8rem; color: var(--blue); font-weight: 700; cursor: pointer; border: none; background: none; }
+
+    /* Categories Grid */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .cat-item {
+      background: #e8f0fe; border: 1px solid #dbeafe; border-radius: 12px;
+      padding: 10px 6px; text-align: center; cursor: pointer;
+    }
+    .cat-item.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .cat-emoji { font-size: 1.5rem; margin-bottom: 2px; }
+    .cat-am { font-size: 0.82rem; font-weight: 700; }
+    .cat-en { font-size: 0.7rem; opacity: 0.85; }
+
+    /* Why Box */
+    .why-box {
+      background: #eff6ff; border: 1px solid #dbeafe; border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .why-title { font-size: 0.92rem; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .why-item { border-right: 1px solid #cbd5e1; padding: 0 4px; }
+    .why-item:last-child { border-right: none; }
+    .why-am { font-size: 0.72rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .why-en { font-size: 0.65rem; color: var(--muted); }
+
+    /* Motto Banner */
+    .motto-banner {
+      background: var(--green); color: #fff; border-radius: 999px; padding: 10px 16px;
+      text-align: center; font-weight: 800; font-size: 0.86rem; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Generic Card & Forms */
     .card {
-      background: var(--card); border-radius: 14px; padding: 16px;
-      margin-bottom: 16px; border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    h2 { margin-top: 0; font-size: 1.05rem; color: var(--primary-dark); }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--text); }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 0.95rem; background: #fff;
-    }
-    textarea { min-height: 80px; resize: vertical; }
-    button.submit-btn {
-      width: 100%; margin-top: 14px; padding: 12px; background: var(--primary);
-      color: #fff; border: none; border-radius: 10px; font-size: 1rem;
-      font-weight: 700; cursor: pointer;
-    }
-    button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status { margin-top: 10px; font-size: 0.9rem; font-weight: 600; text-align: center; }
-    .post-card {
       background: var(--card); border-radius: 14px; padding: 14px;
       margin-bottom: 12px; border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-    .post-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; margin: 8px 0 4px; }
+    input[type="text"], input[type="tel"], input[type="file"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.92rem; background: #fff;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+    .btn {
+      border: none; border-radius: 9px; padding: 8px 11px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 4px; color: #fff;
+    }
+    .btn-primary { background: var(--blue); width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; margin-top: 12px; }
+    .btn-green { background: var(--green); }
+    .btn-call { background: #0284c7; }
+    .btn-wa { background: #16a34a; }
+    .btn-tg { background: #0088cc; }
+    .btn-share { background: #475569; }
+    .btn-edit { background: #2563eb; }
+    .btn-del { background: var(--danger); }
+    .btn-report { background: var(--warn); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    /* Post Cards */
+    .post-card {
+      background: #fff; border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; border: 1px solid var(--border);
+    }
+    .post-card.reported { border: 2px solid var(--warn); background: #fffbeb; }
+    .post-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .badge {
-      background: #ccfbf1; color: var(--primary-dark); font-size: 0.75rem;
-      padding: 4px 10px; border-radius: 999px; font-weight: 700;
+      background: #dbeafe; color: var(--blue); font-size: 0.72rem;
+      padding: 4px 9px; border-radius: 999px; font-weight: 700;
     }
-    .post-title { font-size: 1.05rem; font-weight: 700; margin: 6px 0 4px; }
-    .post-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
-    .post-desc { font-size: 0.92rem; line-height: 1.45; margin: 8px 0; white-space: pre-wrap; }
+    .badge-warn { background: #fef3c7; color: #b45309; }
+    .post-title { font-size: 1.02rem; font-weight: 800; margin: 6px 0 3px; }
+    .post-desc { font-size: 0.9rem; line-height: 1.45; margin: 6px 0; white-space: pre-wrap; }
     .post-media img, .post-media video {
-      width: 100%; max-height: 320px; object-fit: cover;
+      width: 100%; max-height: 300px; object-fit: cover;
       border-radius: 10px; margin-top: 8px; border: 1px solid var(--border);
     }
-    .call-btn {
-      display: inline-block; margin-top: 8px; padding: 8px 14px;
-      background: #0284c7; color: #fff; text-decoration: none;
-      border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+    .status { margin-top: 8px; font-size: 0.88rem; font-weight: 600; text-align: center; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      z-index: 200; box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
     }
+    .nav-item {
+      border: none; background: none; padding: 8px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 0.72rem; font-weight: 600;
+    }
+    .nav-item.active { color: var(--blue); border-top: 3px solid var(--blue); }
+    .nav-icon { font-size: 1.25rem; }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>ETHIO WORK</h1>
-  <button class="lang-btn" id="langToggle">English</button>
-</header>
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <button class="icon-btn" onclick="switchView('homeView')" title="Home">☰</button>
+      <div style="display:flex;gap:8px;">
+        <button class="icon-btn" id="adminQuickBtn" title="Admin">🔔</button>
+        <button class="icon-btn" id="langToggle" style="width:auto;padding:0 10px;font-size:0.78rem;">EN</button>
+      </div>
+    </div>
+    <div class="logo-badge"><div class="logo-inner">🤝</div></div>
+    <h1 class="brand-title"><span class="ethio">ETHIO</span> <span class="work">WORK</span></h1>
+    <p class="brand-sub-am" id="heroSubAm">ስራ ይፈልጉ፣ ስራ ይስጡ!</p>
+    <div class="brand-line"></div>
+    <p class="brand-sub-en">Find or Offer Work in Ethiopia!</p>
+  </header>
 
-<div class="container">
-  <!-- አዲስ ፖስት ማስገቢያ ቅጽ -->
-  <div class="card">
-    <h2 id="formHeading">አዲስ ስራ ወይም አገልግሎት ይለጥፉ</h2>
-    <form id="postForm">
-      <label id="lblCategory">ምድብ (Category)</label>
-      <select id="category">
-        <option value="ስራ / Job">ስራ / Job</option>
-        <option value="አገልግሎት / Service">አገልግሎት / Service</option>
-      </select>
+  <div class="container">
 
-      <label id="lblTitle">ርዕስ (Title)</label>
-      <input type="text" id="title" required placeholder="ለምሳሌ፡ የቧንቧ ሰራተኛ ያስፈልጋል" />
+    <!-- 1. HOME VIEW -->
+    <section id="homeView" class="view active">
+      <div class="dual-cards">
+        <div class="action-card card-seeker" onclick="openJobsList()">
+          <div class="ac-icon">📱</div>
+          <div>
+            <div class="ac-title">የስራ ፈላጊ<br>Job Seeker</div>
+            <div class="ac-sub">ስራ ይፈልጉ<br><i>Find a Job</i></div>
+          </div>
+          <div class="ac-arrow">→</div>
+        </div>
+        <div class="action-card card-employer" onclick="openPostForm()">
+          <div class="ac-icon">💻</div>
+          <div>
+            <div class="ac-title">የስራ አቅራቢ<br>Employer</div>
+            <div class="ac-sub">ስራ ይስጡ<br><i>Post a Job</i></div>
+          </div>
+          <div class="ac-arrow">→</div>
+        </div>
+      </div>
 
-      <label id="lblLocation">አካባቢ / ከተማ (Location)</label>
-      <input type="text" id="location" required placeholder="ለምሳሌ፡ ሳንጃ፣ ጎንደር፣ አዲስ አበባ" />
+      <div class="search-bar">
+        <input type="text" id="homeSearchInput" placeholder="ስራ ይፈልጉ... / Search for jobs..." />
+        <button onclick="runHomeSearch()">ፈልግ / Search</button>
+      </div>
 
-      <label id="lblPhone">ስልክ ቁጥር (Phone)</label>
-      <input type="tel" id="phone" required placeholder="09..." />
+      <div class="sec-hdr">
+        <h2>💼 የስራ ምድቦች | Job Categories</h2>
+        <button class="sec-link" onclick="selectedCategory=''; openJobsList();">ሁሉንም ይመልከቱ →</button>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-item" onclick="filterByCategory('IT & Tech')">
+          <div class="cat-emoji">💻</div><div class="cat-am">ቴክኖሎጂ</div><div class="cat-en">IT & Tech</div>
+        </div>
+        <div class="cat-item" onclick="filterByCategory('Business')">
+          <div class="cat-emoji">📈</div><div class="cat-am">ንግድ</div><div class="cat-en">Business</div>
+        </div>
+        <div class="cat-item" onclick="filterByCategory('Services')">
+          <div class="cat-emoji">🛠️</div><div class="cat-am">አገልግሎት</div><div class="cat-en">Services</div>
+        </div>
+        <div class="cat-item" onclick="filterByCategory('Construction')">
+          <div class="cat-emoji">👷</div><div class="cat-am">ግንባታ</div><div class="cat-en">Construction</div>
+        </div>
+        <div class="cat-item" onclick="filterByCategory('Transport')">
+          <div class="cat-emoji">🚕</div><div class="cat-am">ትራንስፖርት</div><div class="cat-en">Transport</div>
+        </div>
+        <div class="cat-item" onclick="filterByCategory('Others')">
+          <div class="cat-emoji">•••</div><div class="cat-am">ሌሎች</div><div class="cat-en">Others</div>
+        </div>
+      </div>
 
-      <label id="lblDesc">ዝርዝር መግለጫ (Description)</label>
-      <textarea id="description" required placeholder="ስለ ስራው ወይም አገልግሎቱ ዝርዝር ይጻፉ..."></textarea>
+      <div class="why-box">
+        <div class="why-title">⭐ ለምን ETHIO WORK?</div>
+        <div class="why-grid">
+          <div class="why-item"><div>🛡️</div><div class="why-am">አስተማማኝ</div><div class="why-en">Trusted</div></div>
+          <div class="why-item"><div>⚡</div><div class="why-am">ፈጣን</div><div class="why-en">Fast</div></div>
+          <div class="why-item"><div>📱</div><div class="why-am">ቀላል</div><div class="why-en">Easy to Use</div></div>
+          <div class="why-item"><div>👥</div><div class="why-am">ለሁሉም</div><div class="why-en">For All</div></div>
+        </div>
+      </div>
 
-      <label id="lblMedia">ፎቶ ወይም ቪዲዮ (አማራጭ / Optional)</label>
-      <input type="file" id="mediaFile" accept="image/*,video/*" />
+      <div class="motto-banner">
+        <span>🇪🇹</span>
+        <span>ኢትዮጵያ ስራ ይስራ! | <i>Together for a Better Ethiopia!</i></span>
+      </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">ፖስት አድርግ (Post)</button>
-      <div class="status" id="statusMsg"></div>
-    </form>
+      <div class="sec-hdr">
+        <h2>የቅርብ ጊዜ ፖስቶች / Recent Posts</h2>
+      </div>
+      <div id="homePostsList">በመጫን ላይ...</div>
+    </section>
+
+    <!-- 2. POST FORM VIEW (Employer / Edit) -->
+    <section id="postView" class="view">
+      <div class="card">
+        <h2 id="formHeading" style="color:var(--green);margin-top:0;">➕ አዲስ ስራ ወይም አገልግሎት ይለጥፉ</h2>
+        <form id="postForm">
+          <input type="hidden" id="editPostId" value="" />
+          <label>ምድብ (Category)</label>
+          <select id="category">
+            <option value="IT & Tech">ቴክኖሎጂ / IT & Tech</option>
+            <option value="Business">ንግድ / Business</option>
+            <option value="Services">አገልግሎት / Services</option>
+            <option value="Construction">ግንባታ / Construction</option>
+            <option value="Transport">ትራንስፖርት / Transport</option>
+            <option value="Others">ሌሎች / Others</option>
+          </select>
+          <label>ርዕስ (Title)</label>
+          <input type="text" id="title" required placeholder="ለምሳሌ፡ የቧንቧ ሰራተኛ ያስፈልጋል" />
+          <label>አካባቢ / ከተማ (Location)</label>
+          <input type="text" id="location" required placeholder="ለምሳሌ፡ ሳንጃ፣ ጎንደር፣ አዲስ አበባ" />
+          <label>ስልክ / WhatsApp ቁጥር</label>
+          <input type="tel" id="phone" required placeholder="09..." />
+          <label>Telegram Username (አማራጭ)</label>
+          <input type="text" id="telegram" placeholder="ለምሳሌ፡ @ethio_user" />
+          <label>ዝርዝር መግለጫ (Description)</label>
+          <textarea id="description" required placeholder="ስለ ስራው ወይም አገልግሎቱ ዝርዝር ይጻፉ..."></textarea>
+          <label>ፎቶ ወይም ቪዲዮ (አማራጭ)</label>
+          <input type="file" id="mediaFile" accept="image/*,video/*" />
+          <button type="submit" class="btn btn-primary btn-green" id="submitBtn">ፖስት አድርግ (Post)</button>
+          <button type="button" class="btn btn-share" id="cancelEditBtn" style="display:none;width:100%;justify-content:center;margin-top:6px;">ማስተካከያ ሰርዝ (Cancel)</button>
+          <div class="status" id="statusMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. MY JOBS VIEW (Owner Edit/Delete) -->
+    <section id="myJobsView" class="view">
+      <div class="sec-hdr">
+        <h2>💼 የእኔ ፖስቶች / My Jobs</h2>
+        <button class="btn btn-green" onclick="openPostForm()">+ አዲስ</button>
+      </div>
+      <div id="myPostsList"></div>
+    </section>
+
+    <!-- 4. PROFILE VIEW -->
+    <section id="profileView" class="view">
+      <div class="card">
+        <h2 style="color:var(--blue);margin-top:0;">👤 የእኔ መገለጫ / My Profile</h2>
+        <label>ሙሉ ስም (Full Name)</label>
+        <input type="text" id="profName" placeholder="ስምዎን ያስገቡ" />
+        <label>ስልክ ቁጥር (Default Phone)</label>
+        <input type="tel" id="profPhone" placeholder="09..." />
+        <label>አካባቢ (Default Location)</label>
+        <input type="text" id="profLoc" placeholder="ለምሳሌ፡ ሳንጃ" />
+        <button class="btn btn-primary" onclick="saveProfile()">መረጃውን አስቀምጥ (Save)</button>
+        <div class="status" id="profStatus"></div>
+      </div>
+    </section>
+
+    <!-- 5. SETTINGS / ADMIN VIEW -->
+    <section id="settingsView" class="view">
+      <div class="card">
+        <h2 style="color:var(--blue);margin-top:0;">⚙️ ቅንብሮች እና ቁጥጥር / Settings</h2>
+        <button class="btn btn-primary" id="adminLoginBtn">🔒 Admin Dashboard ክፈት</button>
+        <div id="adminPanel" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+          <div id="adminStats" style="font-size:0.88rem;margin-bottom:8px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-report" onclick="adminOnlyReported=true; renderAll();">🚩 ሪፖርት የተደረጉ</button>
+            <button class="btn btn-share" onclick="adminOnlyReported=false; renderAll();">ሁሉንም አሳይ</button>
+            <button class="btn btn-del" onclick="isAdmin=false; document.getElementById('adminPanel').style.display='none'; renderAll();">ውጣ</button>
+          </div>
+          <div id="adminPostsList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v3.0</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
+        <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
+      </div>
+    </section>
+
   </div>
 
-  <!-- መፈለጊያ -->
-  <div class="card">
-    <input type="text" id="searchInput" placeholder="በርዕስ ወይም በአካባቢ ይፈልጉ..." />
-  </div>
-
-  <!-- የወጡ ፖስቶች ዝርዝር -->
-  <h2 id="feedHeading">የቅርብ ጊዜ ፖስቶች</h2>
-  <div id="postsList">በመጫን ላይ...</div>
-</div>
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="homeView" onclick="switchView('homeView')">
+      <span class="nav-icon">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" data-view="myJobsView" onclick="switchView('myJobsView')">
+      <span class="nav-icon">💼</span><span>My Jobs</span>
+    </button>
+    <button class="nav-item" data-view="profileView" onclick="switchView('profileView')">
+      <span class="nav-icon">👥</span><span>My Profile</span>
+    </button>
+    <button class="nav-item" data-view="settingsView" onclick="switchView('settingsView')">
+      <span class="nav-icon">⚙️</span><span>Settings</span>
+    </button>
+  </nav>
 
 <script type="module">
-  // 1. Firebase Imports
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+    onSnapshot, query, orderBy, serverTimestamp, increment
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // 2. Firebase Configuration
   const firebaseConfig = {
     apiKey: "AIzaSyAz_W5PzZaqHoS9ffIuy5SjiNYLnIFvgzE",
     authDomain: "ethio-work-1f0c3.firebaseapp.com",
@@ -133,168 +405,286 @@
     messagingSenderId: "805098033706",
     appId: "1:805098033706:web:a3a27a95bd2b3677cda953"
   };
-
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // 3. Cloudinary Configuration
   const CLOUDINARY_CLOUD_NAME = "iess2oow";
   const CLOUDINARY_UPLOAD_PRESET = "ethio_work";
 
   async function uploadToCloudinary(file) {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-    const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`;
-    const res = await fetch(url, { method: "POST", body: formData });
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, { method: "POST", body: fd });
     if (!res.ok) throw new Error("Cloudinary upload failed");
     const data = await res.json();
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  // 4. Language Toggle (Amharic / English)
-  let lang = "am";
-  const i18n = {
-    am: {
-      toggle: "English",
-      formHeading: "አዲስ ስራ ወይም አገልግሎት ይለጥፉ",
-      lblCategory: "ምድብ (Category)",
-      lblTitle: "ርዕስ (Title)",
-      lblLocation: "አካባቢ / ከተማ (Location)",
-      lblPhone: "ስልክ ቁጥር (Phone)",
-      lblDesc: "ዝርዝር መግለጫ (Description)",
-      lblMedia: "ፎቶ ወይም ቪዲዮ (አማራጭ)",
-      submitBtn: "ፖስት አድርግ",
-      search: "በርዕስ ወይም በአካባቢ ይፈልጉ...",
-      feedHeading: "የቅርብ ጊዜ ፖስቶች",
-      call: "ይደውሉ"
-    },
-    en: {
-      toggle: "አማርኛ",
-      formHeading: "Post a New Job or Service",
-      lblCategory: "Category",
-      lblTitle: "Title",
-      lblLocation: "Location / City",
-      lblPhone: "Phone Number",
-      lblDesc: "Description",
-      lblMedia: "Photo or Video (Optional)",
-      submitBtn: "Post Now",
-      search: "Search by title or location...",
-      feedHeading: "Recent Posts",
-      call: "Call"
-    }
+  const APP_VERSION = "3.0.0";
+  const ADMIN_PIN = "1234"; // ይህንን ወደ እርስዎ የግል ሚስጥር ቁጥር ይቀይሩት
+  window.isAdmin = false;
+  window.adminOnlyReported = false;
+  window.selectedCategory = "";
+  let allPosts = [];
+
+  let myOwnerId = localStorage.getItem("ethio_work_owner_id");
+  if (!myOwnerId) {
+    myOwnerId = "usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem("ethio_work_owner_id", myOwnerId);
+  }
+
+  // Load saved profile
+  const savedProf = JSON.parse(localStorage.getItem("ethio_work_profile") || "{}");
+  document.getElementById("profName").value = savedProf.name || "";
+  document.getElementById("profPhone").value = savedProf.phone || "";
+  document.getElementById("profLoc").value = savedProf.location || "";
+
+  window.saveProfile = () => {
+    const prof = {
+      name: document.getElementById("profName").value.trim(),
+      phone: document.getElementById("profPhone").value.trim(),
+      location: document.getElementById("profLoc").value.trim()
+    };
+    localStorage.setItem("ethio_work_profile", JSON.stringify(prof));
+    document.getElementById("profStatus").style.color = "#15803d";
+    document.getElementById("profStatus").textContent = "✅ መረጃው ተቀምጧል!";
   };
 
+  // Navigation
+  window.switchView = (viewId) => {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById(viewId).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(n => {
+      n.classList.toggle("active", n.dataset.view === viewId);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.openJobsList = () => {
+    switchView("homeView");
+    document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.openPostForm = () => {
+    const p = JSON.parse(localStorage.getItem("ethio_work_profile") || "{}");
+    if (!document.getElementById("editPostId").value) {
+      if (p.phone) document.getElementById("phone").value = p.phone;
+      if (p.location) document.getElementById("location").value = p.location;
+    }
+    switchView("postView");
+  };
+
+  window.filterByCategory = (cat) => {
+    window.selectedCategory = window.selectedCategory === cat ? "" : cat;
+    document.querySelectorAll(".cat-item").forEach(el => {
+      el.classList.toggle("active", el.innerText.includes(window.selectedCategory) && window.selectedCategory !== "");
+    });
+    renderAll();
+    document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.runHomeSearch = () => {
+    renderAll();
+    document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
+  };
+  document.getElementById("homeSearchInput").addEventListener("input", renderAll);
+
+  // Admin Login
+  function openAdmin() {
+    switchView("settingsView");
+    if (!window.isAdmin) {
+      const pin = prompt("የAdmin ይለፍ ቃል (PIN) ያስገቡ:");
+      if (pin === ADMIN_PIN) {
+        window.isAdmin = true;
+        document.getElementById("adminPanel").style.display = "block";
+        renderAll();
+      } else if (pin !== null) {
+        alert("የተሳሳተ የይለፍ ቃል!");
+      }
+    } else {
+      document.getElementById("adminPanel").style.display = "block";
+    }
+  }
+  document.getElementById("adminLoginBtn").addEventListener("click", openAdmin);
+  document.getElementById("adminQuickBtn").addEventListener("click", openAdmin);
+
+  // Language Quick Toggle
+  let lang = "am";
   document.getElementById("langToggle").addEventListener("click", () => {
     lang = lang === "am" ? "en" : "am";
-    const t = i18n[lang];
-    document.getElementById("langToggle").textContent = t.toggle;
-    document.getElementById("formHeading").textContent = t.formHeading;
-    document.getElementById("lblCategory").textContent = t.lblCategory;
-    document.getElementById("lblTitle").textContent = t.lblTitle;
-    document.getElementById("lblLocation").textContent = t.lblLocation;
-    document.getElementById("lblPhone").textContent = t.lblPhone;
-    document.getElementById("lblDesc").textContent = t.lblDesc;
-    document.getElementById("lblMedia").textContent = t.lblMedia;
-    document.getElementById("submitBtn").textContent = t.submitBtn;
-    document.getElementById("searchInput").placeholder = t.search;
-    document.getElementById("feedHeading").textContent = t.feedHeading;
-    renderPosts(allPosts);
+    document.getElementById("langToggle").textContent = lang === "am" ? "EN" : "አማ";
+    document.getElementById("heroSubAm").textContent = lang === "am" ? "ስራ ይፈልጉ፣ ስራ ይስጡ!" : "Find or Offer Work!";
   });
 
-  // 5. Save New Post
+  // Update Checker
+  document.getElementById("checkUpdateBtn").addEventListener("click", () => {
+    alert(`ETHIO WORK v${APP_VERSION}\nአፕሊኬሽኑ ዘምኗል (Latest version)!`);
+    if ("caches" in window) caches.keys().then(ns => ns.forEach(n => caches.delete(n)));
+    window.location.reload(true);
+  });
+
+  // Form Submit (Create / Update)
   const form = document.getElementById("postForm");
   const statusMsg = document.getElementById("statusMsg");
   const submitBtn = document.getElementById("submitBtn");
+  const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+  function resetForm() {
+    form.reset();
+    document.getElementById("editPostId").value = "";
+    document.getElementById("formHeading").textContent = "➕ አዲስ ስራ ወይም አገልግሎት ይለጥፉ";
+    submitBtn.textContent = "ፖስት አድርግ (Post)";
+    cancelEditBtn.style.display = "none";
+  }
+  cancelEditBtn.addEventListener("click", resetForm);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     submitBtn.disabled = true;
-    statusMsg.style.color = "#0f766e";
-    statusMsg.textContent = lang === "am" ? "በመላክ ላይ..." : "Uploading...";
+    statusMsg.style.color = "#0b4db8";
+    statusMsg.textContent = "በመላክ ላይ...";
 
+    const editId = document.getElementById("editPostId").value;
     try {
-      let mediaUrl = "";
-      let mediaType = "";
-      const fileInput = document.getElementById("mediaFile");
-
-      if (fileInput.files && fileInput.files[0]) {
-        const uploaded = await uploadToCloudinary(fileInput.files[0]);
-        mediaUrl = uploaded.url;
-        mediaType = uploaded.type;
-      }
-
-      await addDoc(collection(db, "posts"), {
+      const payload = {
         category: document.getElementById("category").value,
         title: document.getElementById("title").value.trim(),
         location: document.getElementById("location").value.trim(),
         phone: document.getElementById("phone").value.trim(),
-        description: document.getElementById("description").value.trim(),
-        mediaUrl,
-        mediaType,
-        createdAt: serverTimestamp()
-      });
+        telegram: document.getElementById("telegram").value.trim().replace(/^@/, ""),
+        description: document.getElementById("description").value.trim()
+      };
+      const fileInput = document.getElementById("mediaFile");
+      if (fileInput.files && fileInput.files[0]) {
+        const uploaded = await uploadToCloudinary(fileInput.files[0]);
+        payload.mediaUrl = uploaded.url;
+        payload.mediaType = uploaded.type;
+      }
 
-      form.reset();
+      if (editId) {
+        await updateDoc(doc(db, "posts", editId), payload);
+        statusMsg.textContent = "✅ ፖስቱ ተስተካክሏል!";
+      } else {
+        payload.ownerId = myOwnerId;
+        payload.reportCount = 0;
+        payload.createdAt = serverTimestamp();
+        if (!payload.mediaUrl) { payload.mediaUrl = ""; payload.mediaType = ""; }
+        await addDoc(collection(db, "posts"), payload);
+        statusMsg.textContent = "✅ በተሳካ ሁኔታ ተለጥፏል!";
+      }
       statusMsg.style.color = "#15803d";
-      statusMsg.textContent = lang === "am" ? "✅ በተሳካ ሁኔታ ተለጥፏል!" : "✅ Posted successfully!";
+      resetForm();
+      setTimeout(() => switchView("homeView"), 700);
     } catch (err) {
-      console.error(err);
       statusMsg.style.color = "#dc2626";
-      statusMsg.textContent = lang === "am" ? "❌ ስህተት ተፈጥሯል: " + err.message : "❌ Error: " + err.message;
+      statusMsg.textContent = "❌ " + err.message;
     } finally {
       submitBtn.disabled = false;
     }
   });
 
-  // 6. Listen & Render Posts Real-Time
-  let allPosts = [];
-  const postsList = document.getElementById("postsList");
+  // Post Actions
+  window.startEdit = (id) => {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("editPostId").value = p.id;
+    document.getElementById("category").value = p.category || "Others";
+    document.getElementById("title").value = p.title || "";
+    document.getElementById("location").value = p.location || "";
+    document.getElementById("phone").value = p.phone || "";
+    document.getElementById("telegram").value = p.telegram || "";
+    document.getElementById("description").value = p.description || "";
+    document.getElementById("formHeading").textContent = "✏️ ፖስቱን ያስተካክሉ (Edit Post)";
+    submitBtn.textContent = "ማስተካከያውን አስቀምጥ";
+    cancelEditBtn.style.display = "inline-flex";
+    switchView("postView");
+  };
 
-  function renderPosts(posts) {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const filtered = posts.filter(p =>
-      (p.title || "").toLowerCase().includes(q) ||
-      (p.location || "").toLowerCase().includes(q) ||
-      (p.description || "").toLowerCase().includes(q)
-    );
+  window.deletePost = async (id) => {
+    if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
+    await deleteDoc(doc(db, "posts", id));
+  };
 
-    if (filtered.length === 0) {
-      postsList.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">${lang === "am" ? "ምንም ፖስት አልተገኘም።" : "No posts found."}</div>`;
-      return;
-    }
+  window.reportPost = async (id) => {
+    if (!confirm("ይህ ፖስት አጠራጣሪ/ተገቢ ያልሆነ ነው ብለው ሪፖርት ያደርጋሉ?")) return;
+    await updateDoc(doc(db, "posts", id), { reportCount: increment(1) });
+    alert("ሪፖርትዎ ተልኳል። እናመሰግናለን!");
+  };
 
-    postsList.innerHTML = filtered.map(p => {
-      let mediaHtml = "";
-      if (p.mediaUrl) {
-        if (p.mediaType === "video") {
-          mediaHtml = `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`;
-        } else {
-          mediaHtml = `<div class="post-media"><img src="${p.mediaUrl}" alt="media" loading="lazy" /></div>`;
-        }
-      }
-      return `
-        <div class="post-card">
-          <div class="post-header">
-            <span class="badge">${p.category || ""}</span>
-            <span style="font-size:0.8rem;color:#64748b;">📍 ${p.location || ""}</span>
-          </div>
-          <div class="post-title">${p.title || ""}</div>
-          <div class="post-desc">${p.description || ""}</div>
-          ${mediaHtml}
-          <a class="call-btn" href="tel:${p.phone || ""}">📞 ${i18n[lang].call}: ${p.phone || ""}</a>
+  window.sharePost = async (id) => {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    const text = `ETHIO WORK\n${p.title} (${p.location})\n${p.description}\n📞 ${p.phone}\n${window.location.href}`;
+    if (navigator.share) await navigator.share({ title: p.title, text });
+    else { await navigator.clipboard.writeText(text); alert("ሊንኩ ኮፒ ተደርጓል!"); }
+  };
+
+  function postCardHtml(p, forceAdminMode = false) {
+    const canManage = forceAdminMode || window.isAdmin || (p.ownerId && p.ownerId === myOwnerId);
+    const cleanPhone = (p.phone || "").replace(/\D/g, "");
+    const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
+    const mediaHtml = p.mediaUrl
+      ? (p.mediaType === "video"
+          ? `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`
+          : `<div class="post-media"><img src="${p.mediaUrl}" alt="media" loading="lazy" /></div>`)
+      : "";
+    const repBadge = ((forceAdminMode || window.isAdmin) && (p.reportCount || 0) > 0)
+      ? `<span class="badge badge-warn">⚠️ ${p.reportCount} ሪፖርት</span>` : "";
+
+    return `
+      <div class="post-card ${((forceAdminMode || window.isAdmin) && (p.reportCount || 0) > 0) ? "reported" : ""}">
+        <div class="post-header">
+          <div><span class="badge">${p.category || ""}</span> ${repBadge}</div>
+          <span style="font-size:0.78rem;color:#64748b;">📍 ${p.location || ""}</span>
         </div>
-      `;
-    }).join("");
+        <div class="post-title">${p.title || ""}</div>
+        <div class="post-desc">${p.description || ""}</div>
+        ${mediaHtml}
+        <div class="btn-row">
+          <a class="btn btn-call" href="tel:${p.phone || ""}">📞 ይደውሉ</a>
+          <a class="btn btn-wa" target="_blank" href="https://wa.me/${waPhone}">💬 WhatsApp</a>
+          ${p.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${p.telegram}">✈️ Telegram</a>` : ""}
+          <button class="btn btn-share" onclick="sharePost('${p.id}')">🔗 አጋራ</button>
+          <button class="btn btn-report" onclick="reportPost('${p.id}')">🚩 ሪፖርት</button>
+          ${canManage ? `<button class="btn btn-edit" onclick="startEdit('${p.id}')">✏️ Edit</button>` : ""}
+          ${canManage ? `<button class="btn btn-del" onclick="deletePost('${p.id}')">🗑️ Delete</button>` : ""}
+        </div>
+      </div>
+    `;
   }
 
-  document.getElementById("searchInput").addEventListener("input", () => renderPosts(allPosts));
+  window.renderAll = () => {
+    const q = document.getElementById("homeSearchInput").value.trim().toLowerCase();
+    const homeFiltered = allPosts.filter(p => {
+      if (window.selectedCategory && p.category !== window.selectedCategory) return false;
+      return (p.title || "").toLowerCase().includes(q) ||
+             (p.location || "").toLowerCase().includes(q) ||
+             (p.description || "").toLowerCase().includes(q);
+    });
+    document.getElementById("homePostsList").innerHTML = homeFiltered.length
+      ? homeFiltered.map(p => postCardHtml(p)).join("")
+      : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት አልተገኘም።</div>`;
 
-  const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-  onSnapshot(postsQuery, (snapshot) => {
-    allPosts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-    renderPosts(allPosts);
+    const myPosts = allPosts.filter(p => p.ownerId === myOwnerId);
+    document.getElementById("myPostsList").innerHTML = myPosts.length
+      ? myPosts.map(p => postCardHtml(p)).join("")
+      : `<div class="card" style="text-align:center;color:#64748b;">እስካሁን የለጠፉት ስራ የለም።</div>`;
+
+    if (window.isAdmin) {
+      const repCount = allPosts.filter(p => (p.reportCount || 0) > 0).length;
+      document.getElementById("adminStats").innerHTML =
+        `ጠቅላላ ፖስቶች: <strong>${allPosts.length}</strong> | ሪፖርት የተደረጉ: <strong style="color:#d97706;">${repCount}</strong>`;
+      const adminList = window.adminOnlyReported ? allPosts.filter(p => (p.reportCount || 0) > 0) : allPosts;
+      document.getElementById("adminPostsList").innerHTML = adminList.length
+        ? adminList.map(p => postCardHtml(p, true)).join("")
+        : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት የለም።</div>`;
+    }
+  };
+
+  onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snapshot) => {
+    allPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAll();
   });
 </script>
 </body>
