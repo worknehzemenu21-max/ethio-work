@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETHIO WORK | የስራ እና አገልግሎት መድረክ</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5);
+      color: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 600; cursor: pointer;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 16px;
+      margin-bottom: 16px; border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    h2 { margin-top: 0; font-size: 1.05rem; color: var(--primary-dark); }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button.submit-btn {
+      width: 100%; margin-top: 14px; padding: 12px; background: var(--primary);
+      color: #fff; border: none; border-radius: 10px; font-size: 1rem;
+      font-weight: 700; cursor: pointer;
+    }
+    button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { margin-top: 10px; font-size: 0.9rem; font-weight: 600; text-align: center; }
+    .post-card {
+      background: var(--card); border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; border: 1px solid var(--border);
+    }
+    .post-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      background: #ccfbf1; color: var(--primary-dark); font-size: 0.75rem;
+      padding: 4px 10px; border-radius: 999px; font-weight: 700;
+    }
+    .post-title { font-size: 1.05rem; font-weight: 700; margin: 6px 0 4px; }
+    .post-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .post-desc { font-size: 0.92rem; line-height: 1.45; margin: 8px 0; white-space: pre-wrap; }
+    .post-media img, .post-media video {
+      width: 100%; max-height: 320px; object-fit: cover;
+      border-radius: 10px; margin-top: 8px; border: 1px solid var(--border);
+    }
+    .call-btn {
+      display: inline-block; margin-top: 8px; padding: 8px 14px;
+      background: #0284c7; color: #fff; text-decoration: none;
+      border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ETHIO WORK</h1>
+  <button class="lang-btn" id="langToggle">English</button>
+</header>
+
+<div class="container">
+  <!-- አዲስ ፖስት ማስገቢያ ቅጽ -->
+  <div class="card">
+    <h2 id="formHeading">አዲስ ስራ ወይም አገልግሎት ይለጥፉ</h2>
+    <form id="postForm">
+      <label id="lblCategory">ምድብ (Category)</label>
+      <select id="category">
+        <option value="ስራ / Job">ስራ / Job</option>
+        <option value="አገልግሎት / Service">አገልግሎት / Service</option>
+      </select>
+
+      <label id="lblTitle">ርዕስ (Title)</label>
+      <input type="text" id="title" required placeholder="ለምሳሌ፡ የቧንቧ ሰራተኛ ያስፈልጋል" />
+
+      <label id="lblLocation">አካባቢ / ከተማ (Location)</label>
+      <input type="text" id="location" required placeholder="ለምሳሌ፡ ሳንጃ፣ ጎንደር፣ አዲስ አበባ" />
+
+      <label id="lblPhone">ስልክ ቁጥር (Phone)</label>
+      <input type="tel" id="phone" required placeholder="09..." />
+
+      <label id="lblDesc">ዝርዝር መግለጫ (Description)</label>
+      <textarea id="description" required placeholder="ስለ ስራው ወይም አገልግሎቱ ዝርዝር ይጻፉ..."></textarea>
+
+      <label id="lblMedia">ፎቶ ወይም ቪዲዮ (አማራጭ / Optional)</label>
+      <input type="file" id="mediaFile" accept="image/*,video/*" />
+
+      <button type="submit" class="submit-btn" id="submitBtn">ፖስት አድርግ (Post)</button>
+      <div class="status" id="statusMsg"></div>
+    </form>
+  </div>
+
+  <!-- መፈለጊያ -->
+  <div class="card">
+    <input type="text" id="searchInput" placeholder="በርዕስ ወይም በአካባቢ ይፈልጉ..." />
+  </div>
+
+  <!-- የወጡ ፖስቶች ዝርዝር -->
+  <h2 id="feedHeading">የቅርብ ጊዜ ፖስቶች</h2>
+  <div id="postsList">በመጫን ላይ...</div>
+</div>
+
+<script type="module">
+  // 1. Firebase Imports
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // 2. Firebase Configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAz_W5PzZaqHoS9ffIuy5SjiNYLnIFvgzE",
+    authDomain: "ethio-work-1f0c3.firebaseapp.com",
+    projectId: "ethio-work-1f0c3",
+    storageBucket: "ethio-work-1f0c3.firebasestorage.app",
+    messagingSenderId: "805098033706",
+    appId: "1:805098033706:web:a3a27a95bd2b3677cda953"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // 3. Cloudinary Configuration
+  const CLOUDINARY_CLOUD_NAME = "iess2oow";
+  const CLOUDINARY_UPLOAD_PRESET = "ethio_work";
+
+  async function uploadToCloudinary(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`;
+    const res = await fetch(url, { method: "POST", body: formData });
+    if (!res.ok) throw new Error("Cloudinary upload failed");
+    const data = await res.json();
+    return { url: data.secure_url, type: data.resource_type };
+  }
+
+  // 4. Language Toggle (Amharic / English)
+  let lang = "am";
+  const i18n = {
+    am: {
+      toggle: "English",
+      formHeading: "አዲስ ስራ ወይም አገልግሎት ይለጥፉ",
+      lblCategory: "ምድብ (Category)",
+      lblTitle: "ርዕስ (Title)",
+      lblLocation: "አካባቢ / ከተማ (Location)",
+      lblPhone: "ስልክ ቁጥር (Phone)",
+      lblDesc: "ዝርዝር መግለጫ (Description)",
+      lblMedia: "ፎቶ ወይም ቪዲዮ (አማራጭ)",
+      submitBtn: "ፖስት አድርግ",
+      search: "በርዕስ ወይም በአካባቢ ይፈልጉ...",
+      feedHeading: "የቅርብ ጊዜ ፖስቶች",
+      call: "ይደውሉ"
+    },
+    en: {
+      toggle: "አማርኛ",
+      formHeading: "Post a New Job or Service",
+      lblCategory: "Category",
+      lblTitle: "Title",
+      lblLocation: "Location / City",
+      lblPhone: "Phone Number",
+      lblDesc: "Description",
+      lblMedia: "Photo or Video (Optional)",
+      submitBtn: "Post Now",
+      search: "Search by title or location...",
+      feedHeading: "Recent Posts",
+      call: "Call"
+    }
+  };
+
+  document.getElementById("langToggle").addEventListener("click", () => {
+    lang = lang === "am" ? "en" : "am";
+    const t = i18n[lang];
+    document.getElementById("langToggle").textContent = t.toggle;
+    document.getElementById("formHeading").textContent = t.formHeading;
+    document.getElementById("lblCategory").textContent = t.lblCategory;
+    document.getElementById("lblTitle").textContent = t.lblTitle;
+    document.getElementById("lblLocation").textContent = t.lblLocation;
+    document.getElementById("lblPhone").textContent = t.lblPhone;
+    document.getElementById("lblDesc").textContent = t.lblDesc;
+    document.getElementById("lblMedia").textContent = t.lblMedia;
+    document.getElementById("submitBtn").textContent = t.submitBtn;
+    document.getElementById("searchInput").placeholder = t.search;
+    document.getElementById("feedHeading").textContent = t.feedHeading;
+    renderPosts(allPosts);
+  });
+
+  // 5. Save New Post
+  const form = document.getElementById("postForm");
+  const statusMsg = document.getElementById("statusMsg");
+  const submitBtn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    statusMsg.style.color = "#0f766e";
+    statusMsg.textContent = lang === "am" ? "በመላክ ላይ..." : "Uploading...";
+
+    try {
+      let mediaUrl = "";
+      let mediaType = "";
+      const fileInput = document.getElementById("mediaFile");
+
+      if (fileInput.files && fileInput.files[0]) {
+        const uploaded = await uploadToCloudinary(fileInput.files[0]);
+        mediaUrl = uploaded.url;
+        mediaType = uploaded.type;
+      }
+
+      await addDoc(collection(db, "posts"), {
+        category: document.getElementById("category").value,
+        title: document.getElementById("title").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        mediaUrl,
+        mediaType,
+        createdAt: serverTimestamp()
+      });
+
+      form.reset();
+      statusMsg.style.color = "#15803d";
+      statusMsg.textContent = lang === "am" ? "✅ በተሳካ ሁኔታ ተለጥፏል!" : "✅ Posted successfully!";
+    } catch (err) {
+      console.error(err);
+      statusMsg.style.color = "#dc2626";
+      statusMsg.textContent = lang === "am" ? "❌ ስህተት ተፈጥሯል: " + err.message : "❌ Error: " + err.message;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  // 6. Listen & Render Posts Real-Time
+  let allPosts = [];
+  const postsList = document.getElementById("postsList");
+
+  function renderPosts(posts) {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const filtered = posts.filter(p =>
+      (p.title || "").toLowerCase().includes(q) ||
+      (p.location || "").toLowerCase().includes(q) ||
+      (p.description || "").toLowerCase().includes(q)
+    );
+
+    if (filtered.length === 0) {
+      postsList.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">${lang === "am" ? "ምንም ፖስት አልተገኘም።" : "No posts found."}</div>`;
+      return;
+    }
+
+    postsList.innerHTML = filtered.map(p => {
+      let mediaHtml = "";
+      if (p.mediaUrl) {
+        if (p.mediaType === "video") {
+          mediaHtml = `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`;
+        } else {
+          mediaHtml = `<div class="post-media"><img src="${p.mediaUrl}" alt="media" loading="lazy" /></div>`;
+        }
+      }
+      return `
+        <div class="post-card">
+          <div class="post-header">
+            <span class="badge">${p.category || ""}</span>
+            <span style="font-size:0.8rem;color:#64748b;">📍 ${p.location || ""}</span>
+          </div>
+          <div class="post-title">${p.title || ""}</div>
+          <div class="post-desc">${p.description || ""}</div>
+          ${mediaHtml}
+          <a class="call-btn" href="tel:${p.phone || ""}">📞 ${i18n[lang].call}: ${p.phone || ""}</a>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("searchInput").addEventListener("input", () => renderPosts(allPosts));
+
+  const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+  onSnapshot(postsQuery, (snapshot) => {
+    allPosts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    renderPosts(allPosts);
+  });
+</script>
+</body>
+</html>
