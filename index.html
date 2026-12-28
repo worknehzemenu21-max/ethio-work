@@ -247,7 +247,7 @@
 
       <div class="sec-hdr">
         <h2>💼 የስራ ምድቦች | Job Categories</h2>
-        <button class="sec-link" onclick="selectedCategory=''; openJobsList();">ሁሉንም ይመልከቱ →</button>
+        <button class="sec-link" onclick="window.selectedCategory=''; openJobsList();">ሁሉንም ይመልከቱ →</button>
       </div>
       <div class="cat-grid">
         <div class="cat-item" onclick="filterByCategory('IT & Tech')">
@@ -357,9 +357,9 @@
         <div id="adminPanel" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
           <div id="adminStats" style="font-size:0.88rem;margin-bottom:8px;"></div>
           <div class="btn-row">
-            <button class="btn btn-report" onclick="adminOnlyReported=true; renderAll();">🚩 ሪፖርት የተደረጉ</button>
-            <button class="btn btn-share" onclick="adminOnlyReported=false; renderAll();">ሁሉንም አሳይ</button>
-            <button class="btn btn-del" onclick="isAdmin=false; document.getElementById('adminPanel').style.display='none'; renderAll();">ውጣ</button>
+            <button class="btn btn-report" onclick="window.adminOnlyReported=true; window.renderAll();">🚩 ሪፖርት የተደረጉ</button>
+            <button class="btn btn-share" onclick="window.adminOnlyReported=false; window.renderAll();">ሁሉንም አሳይ</button>
+            <button class="btn btn-del" onclick="window.isAdmin=false; document.getElementById('adminPanel').style.display='none'; window.renderAll();">ውጣ</button>
           </div>
           <div id="adminPostsList" style="margin-top:12px;"></div>
         </div>
@@ -462,7 +462,7 @@
   };
 
   window.openJobsList = () => {
-    switchView("homeView");
+    window.switchView("homeView");
     document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
   };
 
@@ -472,7 +472,7 @@
       if (p.phone) document.getElementById("phone").value = p.phone;
       if (p.location) document.getElementById("location").value = p.location;
     }
-    switchView("postView");
+    window.switchView("postView");
   };
 
   window.filterByCategory = (cat) => {
@@ -480,25 +480,25 @@
     document.querySelectorAll(".cat-item").forEach(el => {
       el.classList.toggle("active", el.innerText.includes(window.selectedCategory) && window.selectedCategory !== "");
     });
-    renderAll();
+    window.renderAll();
     document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
   };
 
   window.runHomeSearch = () => {
-    renderAll();
+    window.renderAll();
     document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
   };
-  document.getElementById("homeSearchInput").addEventListener("input", renderAll);
+  document.getElementById("homeSearchInput").addEventListener("input", () => window.renderAll());
 
   // Admin Login
   function openAdmin() {
-    switchView("settingsView");
+    window.switchView("settingsView");
     if (!window.isAdmin) {
       const pin = prompt("የAdmin ይለፍ ቃል (PIN) ያስገቡ:");
       if (pin === ADMIN_PIN) {
         window.isAdmin = true;
         document.getElementById("adminPanel").style.display = "block";
-        renderAll();
+        window.renderAll();
       } else if (pin !== null) {
         alert("የተሳሳተ የይለፍ ቃል!");
       }
@@ -575,7 +575,7 @@
       }
       statusMsg.style.color = "#15803d";
       resetForm();
-      setTimeout(() => switchView("homeView"), 700);
+      setTimeout(() => window.switchView("homeView"), 700);
     } catch (err) {
       statusMsg.style.color = "#dc2626";
       statusMsg.textContent = "❌ " + err.message;
@@ -598,7 +598,7 @@
     document.getElementById("formHeading").textContent = "✏️ ፖስቱን ያስተካክሉ (Edit Post)";
     submitBtn.textContent = "ማስተካከያውን አስቀምጥ";
     cancelEditBtn.style.display = "inline-flex";
-    switchView("postView");
+    window.switchView("postView");
   };
 
   window.deletePost = async (id) => {
@@ -682,10 +682,18 @@
     }
   };
 
-  onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snapshot) => {
-    allPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderAll();
-  });
+  onSnapshot(
+    query(collection(db, "posts"), orderBy("createdAt", "desc")),
+    (snapshot) => {
+      allPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      window.renderAll();
+    },
+    (error) => {
+      console.error("Firestore error:", error);
+      document.getElementById("homePostsList").innerHTML =
+        `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${error.message}</div>`;
+    }
+  );
 </script>
 </body>
 </html>
