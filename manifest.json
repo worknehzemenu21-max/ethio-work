@@ -9,15 +9,15 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230b4db8'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='96'>🤝</text></svg>",
+      "src": "https://res.cloudinary.com/iess2oow/image/upload/w_192,h_192,c_fill,f_png/icon-192.png_እና_icon-512",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%230b4db8'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='260'>🤝</text></svg>",
+      "src": "https://res.cloudinary.com/iess2oow/image/upload/w_512,h_512,c_fill,f_png/icon-192.png_እና_icon-512",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
