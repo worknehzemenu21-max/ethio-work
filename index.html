@@ -465,7 +465,7 @@
       <div id="homePostsList">በመጫን ላይ...</div>
     </section>
 
-    <!-- 2. POST FORM VIEW (Employer / Edit) -->
+    <!-- 2. POST FORM VIEW (Employer / Admin Edit) -->
     <section id="postView" class="view">
       <div class="card">
         <h2 id="formHeading" style="color:var(--green);margin-top:0;">➕ አዲስ ስራ ወይም አገልግሎት ይለጥፉ</h2>
@@ -499,7 +499,7 @@
       </div>
     </section>
 
-    <!-- 3. MY JOBS VIEW (Owner Edit/Delete) -->
+    <!-- 3. MY JOBS VIEW -->
     <section id="myJobsView" class="view">
       <div class="sec-hdr">
         <h2>💼 የእኔ ፖስቶች / My Jobs</h2>
@@ -575,8 +575,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.3.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.4.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.4.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.5.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -601,13 +601,13 @@
             <div id="adminAdsList" style="margin-top:10px;"></div>
           </div>
 
-          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች እና ቪዲዮዎች ቁጥጥር (5+ ሪፖርት Notification)</h3>
+          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች እና ቪዲዮዎች ቁጥጥር (Admin ብቻ Edit/Delete)</h3>
           <div id="adminPostsList" style="margin-top:8px;"></div>
         </div>
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.3</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.4</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -618,7 +618,7 @@
   <!-- 6. TIKTOK-STYLE VIDEOS / REELS VIEW -->
   <section id="videosView" class="reels-view"></section>
 
-  <!-- TikTok-style Long Press Bottom Sheet -->
+  <!-- Shared Long Press Bottom Sheet (for Home Screen, My Jobs & Videos) -->
   <div id="reelSheetBackdrop" class="reel-sheet-backdrop" onclick="closeReelSheet()">
     <div class="reel-sheet" onclick="event.stopPropagation()">
       <div class="reel-sheet-handle"></div>
@@ -679,7 +679,7 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "4.3.0";
+  const APP_VERSION = "4.4.0";
   const REPORT_ALERT_LIMIT = 5;
   let currentAdminPin = "1234";
   let latestUpdateInfo = { version: APP_VERSION, message: "" };
@@ -1094,7 +1094,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // TikTok-Style Videos Feed + Long Press Bottom Sheet
+  // TikTok-Style Videos Feed + Shared Long Press Bottom Sheet
   function buildReelsItems() {
     const items = [];
     allAds.forEach(a => {
@@ -1114,19 +1114,13 @@
     });
     allPosts.forEach(p => {
       if (p.mediaType === "video" && p.mediaUrl) {
-        const cleanPhone = (p.phone || "").replace(/\D/g, "");
-        const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
         items.push({
           kind: "post",
           id: p.id,
-          ownerId: p.ownerId || "",
           badge: `${p.verified ? "✅ የተረጋገጠ • " : ""}💼 ${p.category || "ስራ"} • ${p.location || ""}`,
           title: p.title || "",
           desc: p.description || "",
           videoUrl: p.mediaUrl,
-          phone: p.phone || "",
-          waPhone,
-          telegram: p.telegram || "",
           timeAgo: formatTimeAgo(p.createdAt)
         });
       }
@@ -1134,33 +1128,42 @@
     return items;
   }
 
+  window.openPostSheet = (id) => {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    const cleanPhone = (p.phone || "").replace(/\D/g, "");
+    const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
+
+    document.getElementById("reelSheetHeader").textContent = p.title || "አማራጮች";
+    document.getElementById("reelSheetDesc").textContent = `${p.location || ""} • ${formatTimeAgo(p.createdAt)}`;
+
+    document.getElementById("reelSheetActions").innerHTML = `
+      <a class="btn btn-call" href="tel:${p.phone || ""}"><span>📞</span><span>ይደውሉ</span></a>
+      <a class="btn btn-wa" target="_blank" href="https://wa.me/${waPhone}"><span>💬</span><span>WhatsApp</span></a>
+      ${p.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${p.telegram}"><span>✈️</span><span>Telegram</span></a>` : ""}
+      <button class="btn btn-dl" onclick="downloadPost('${p.id}'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
+      <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${p.id}');"><span>🔗</span><span>አጋራ</span></button>
+      <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${p.id}');"><span>🚩</span><span>ሪፖርት</span></button>
+    `;
+
+    document.getElementById("reelSheetBackdrop").classList.add("show");
+  };
+
   window.openReelSheet = (index) => {
     const it = currentReelItems[index];
     if (!it) return;
+    if (it.kind === "post") {
+      window.openPostSheet(it.id);
+      return;
+    }
     document.getElementById("reelSheetHeader").textContent = it.title || "አማራጮች";
     document.getElementById("reelSheetDesc").textContent = it.desc || "";
-
     const safeUrl = (it.videoUrl || "").replace(/'/g, "\\'");
     const safeTitle = (it.title || "ethio_work").replace(/'/g, "\\'");
-    const canManage = window.isAdmin || (it.ownerId && it.ownerId === myOwnerId);
-
-    document.getElementById("reelSheetActions").innerHTML = it.kind === "ad"
-      ? `
-        ${it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}"><span>🔗</span><span>ይመልከቱ</span></a>` : ""}
-        <button class="btn btn-dl" onclick="downloadMediaUrl('${safeUrl}', '${safeTitle}', 'video'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
-        ${window.isAdmin ? `<button class="btn btn-del" onclick="closeReelSheet(); deleteAd('${it.id}');"><span>🗑️</span><span>Delete</span></button>` : ""}
-      `
-      : `
-        <a class="btn btn-call" href="tel:${it.phone}"><span>📞</span><span>ይደውሉ</span></a>
-        <a class="btn btn-wa" target="_blank" href="https://wa.me/${it.waPhone}"><span>💬</span><span>WhatsApp</span></a>
-        ${it.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${it.telegram}"><span>✈️</span><span>Telegram</span></a>` : ""}
-        <button class="btn btn-dl" onclick="downloadPost('${it.id}'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
-        <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${it.id}');"><span>🚩</span><span>ሪፖርት</span></button>
-        <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${it.id}');"><span>🔗</span><span>አጋራ</span></button>
-        ${canManage ? `<button class="btn btn-edit" onclick="closeReelSheet(); startEdit('${it.id}');"><span>✏️</span><span>Edit</span></button>` : ""}
-        ${canManage ? `<button class="btn btn-del" onclick="closeReelSheet(); deletePost('${it.id}');"><span>🗑️</span><span>Delete</span></button>` : ""}
-      `;
-
+    document.getElementById("reelSheetActions").innerHTML = `
+      ${it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}"><span>🔗</span><span>ይመልከቱ</span></a>` : ""}
+      <button class="btn btn-dl" onclick="downloadMediaUrl('${safeUrl}', '${safeTitle}', 'video'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
+    `;
     document.getElementById("reelSheetBackdrop").classList.add("show");
   };
 
@@ -1309,7 +1312,7 @@
     }
   });
 
-  // Form Submit (Create / Update)
+  // Form Submit (Create / Admin Update)
   const form = document.getElementById("postForm");
   const statusMsg = document.getElementById("statusMsg");
   const submitBtn = document.getElementById("submitBtn");
@@ -1348,10 +1351,7 @@
       }
 
       if (editId) {
-        const existing = allPosts.find(x => x.id === editId);
-        if (!window.isAdmin && (!existing || existing.ownerId !== myOwnerId)) {
-          throw new Error("ይህን ፖስት ማስተካከል አይችሉም!");
-        }
+        if (!window.isAdmin) throw new Error("ማስተካከል የሚችለው አድሚኑ ብቻ ነው!");
         await updateDoc(doc(db, "posts", editId), payload);
         statusMsg.textContent = "✅ ፖስቱ ተስተካክሏል!";
       } else {
@@ -1374,14 +1374,11 @@
     }
   });
 
-  // Post Actions (Strictly Owner or Admin only for Edit/Delete)
+  // Admin-Only Edit / Delete Actions
   window.startEdit = (id) => {
+    if (!window.isAdmin) return;
     const p = allPosts.find(x => x.id === id);
     if (!p) return;
-    if (!window.isAdmin && p.ownerId !== myOwnerId) {
-      alert("ይህን ፖስት ማስተካከል የሚችለው ባለቤቱ ወይም አድሚኑ ብቻ ነው!");
-      return;
-    }
     document.getElementById("editPostId").value = p.id;
     document.getElementById("category").value = p.category || "Others";
     document.getElementById("title").value = p.title || "";
@@ -1389,7 +1386,7 @@
     document.getElementById("phone").value = p.phone || "";
     document.getElementById("telegram").value = p.telegram || "";
     document.getElementById("description").value = p.description || "";
-    document.getElementById("formHeading").textContent = "✏️ ፖስቱን ያስተካክሉ (Edit Post)";
+    document.getElementById("formHeading").textContent = "✏️ ፖስቱን ያስተካክሉ (Admin Edit)";
     submitBtn.textContent = "ማስተካከያውን አስቀምጥ";
     cancelEditBtn.style.display = "inline-flex";
     window.switchView("postView");
@@ -1406,12 +1403,7 @@
   };
 
   window.deletePost = async (id) => {
-    const p = allPosts.find(x => x.id === id);
-    if (!p) return;
-    if (!window.isAdmin && p.ownerId !== myOwnerId) {
-      alert("ይህን ፖስት ማጥፋት የሚችለው ባለቤቱ ወይም አድሚኑ ብቻ ነው!");
-      return;
-    }
+    if (!window.isAdmin) return;
     if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
     await deleteDoc(doc(db, "posts", id));
   };
@@ -1431,10 +1423,7 @@
   };
 
   function postCardHtml(p, forceAdminMode = false) {
-    const isAdminCtx = forceAdminMode || window.isAdmin;
-    const canManage = isAdminCtx || (p.ownerId && p.ownerId === myOwnerId);
-    const cleanPhone = (p.phone || "").replace(/\D/g, "");
-    const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
+    const isAdminView = forceAdminMode === true;
     const mediaHtml = p.mediaUrl
       ? (p.mediaType === "video"
           ? `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`
@@ -1442,12 +1431,27 @@
       : "";
     const isHighReport = (p.reportCount || 0) >= REPORT_ALERT_LIMIT;
     const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅ የተረጋገጠ</span>` : "";
-    const repBadge = (isAdminCtx && (p.reportCount || 0) > 0)
+    const repBadge = (isAdminView && (p.reportCount || 0) > 0)
       ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${p.reportCount} ሪፖርት</span>` : "";
     const timeAgo = formatTimeAgo(p.createdAt);
 
+    // Edit እና Delete የሚታዩት Admin Dashboard ውስጥ ብቻ ነው!
+    const controlsHtml = isAdminView ? `
+      <div class="btn-row">
+        <button class="btn btn-verify" onclick="toggleVerifyPost('${p.id}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>
+        ${(p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${p.id}')">ሪፖርት አጽዳ</button>` : ""}
+        <button class="btn btn-edit" onclick="startEdit('${p.id}')">✏️ Edit</button>
+        <button class="btn btn-del" onclick="deletePost('${p.id}')">🗑️ Delete</button>
+      </div>
+    ` : `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:0.74rem;color:#64748b;">
+        <span>ለአማራጮች ፖስቱን ተጭነው ይያዙ</span>
+        <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${p.id}')">⋯ አማራጮች</button>
+      </div>
+    `;
+
     return `
-      <div class="post-card ${isAdminCtx && isHighReport ? "high-report" : (isAdminCtx && (p.reportCount || 0) > 0 ? "reported" : "")}">
+      <div class="post-card ${isAdminView && isHighReport ? "high-report" : (isAdminView && (p.reportCount || 0) > 0 ? "reported" : "")}" data-post-id="${p.id}">
         <div class="post-header">
           <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
             <span class="badge">${p.category || ""}</span>
@@ -1462,20 +1466,37 @@
         <div class="post-title">${p.title || ""}</div>
         <div class="post-desc">${p.description || ""}</div>
         ${mediaHtml}
-        <div class="btn-row">
-          <a class="btn btn-call" href="tel:${p.phone || ""}">📞 ይደውሉ</a>
-          <a class="btn btn-wa" target="_blank" href="https://wa.me/${waPhone}">💬 WhatsApp</a>
-          ${p.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${p.telegram}">✈️ Telegram</a>` : ""}
-          <button class="btn btn-dl" onclick="downloadPost('${p.id}')">⬇️ Download</button>
-          <button class="btn btn-share" onclick="sharePost('${p.id}')">🔗 አጋራ</button>
-          <button class="btn btn-report" onclick="reportPost('${p.id}')">🚩 ሪፖርት</button>
-          ${isAdminCtx ? `<button class="btn btn-verify" onclick="toggleVerifyPost('${p.id}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>` : ""}
-          ${isAdminCtx && (p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${p.id}')">ሪፖርት አጽዳ</button>` : ""}
-          ${canManage ? `<button class="btn btn-edit" onclick="startEdit('${p.id}')">✏️ Edit</button>` : ""}
-          ${canManage ? `<button class="btn btn-del" onclick="deletePost('${p.id}')">🗑️ Delete</button>` : ""}
-        </div>
+        ${controlsHtml}
       </div>
     `;
+  }
+
+  function bindPostLongPress(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.querySelectorAll(".post-card").forEach(el => {
+      const id = el.dataset.postId;
+      if (!id) return;
+      const start = () => {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          if (navigator.vibrate) navigator.vibrate(30);
+          window.openPostSheet(id);
+        }, 500);
+      };
+      const cancel = () => clearTimeout(longPressTimer);
+
+      el.addEventListener("touchstart", start, { passive: true });
+      el.addEventListener("touchend", cancel);
+      el.addEventListener("touchmove", cancel);
+      el.addEventListener("mousedown", start);
+      el.addEventListener("mouseup", cancel);
+      el.addEventListener("mouseleave", cancel);
+      el.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        window.openPostSheet(id);
+      });
+    });
   }
 
   window.renderAll = () => {
@@ -1492,13 +1513,16 @@
              (p.description || "").toLowerCase().includes(q);
     });
     document.getElementById("homePostsList").innerHTML = homeFiltered.length
-      ? homeFiltered.map(p => postCardHtml(p)).join("")
+      ? homeFiltered.map(p => postCardHtml(p, false)).join("")
       : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት አልተገኘም።</div>`;
 
     const myPosts = allPosts.filter(p => p.ownerId === myOwnerId);
     document.getElementById("myPostsList").innerHTML = myPosts.length
-      ? myPosts.map(p => postCardHtml(p)).join("")
+      ? myPosts.map(p => postCardHtml(p, false)).join("")
       : `<div class="card" style="text-align:center;color:#64748b;">እስካሁን የለጠፉት ስራ የለም።</div>`;
+
+    bindPostLongPress("homePostsList");
+    bindPostLongPress("myPostsList");
 
     if (window.isAdmin) {
       const repCount = allPosts.filter(p => (p.reportCount || 0) > 0).length;
