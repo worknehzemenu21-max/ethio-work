@@ -510,6 +510,25 @@
 
     <!-- 4. PROFILE VIEW -->
     <section id="profileView" class="view">
+      <!-- Firebase Auth Account Card -->
+      <div class="card" id="authCard" style="text-align:center;">
+        <div id="authLoggedOut">
+          <h3 style="margin:0 0 6px;color:var(--blue);">🔐 በGoogle Account ይግቡ</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px;">
+            ስልክ ቢቀይሩም <strong>My Jobs</strong> እና <strong>Profile</strong> መረጃዎ እንዳይጠፋ በGoogle ይግቡ።
+          </p>
+          <button class="btn btn-primary" style="background:#ea4335;margin-top:0;" onclick="signInWithGoogle()">
+            🌐 በGoogle ይግቡ (Sign in with Google)
+          </button>
+        </div>
+        <div id="authLoggedIn" style="display:none;">
+          <img id="authUserPhoto" src="" alt="User" style="width:58px;height:58px;border-radius:50%;border:2px solid var(--blue);object-fit:cover;" />
+          <div id="authUserName" style="font-weight:800;font-size:1rem;margin-top:6px;"></div>
+          <div id="authUserEmail" style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;"></div>
+          <button class="btn btn-del" onclick="signOutUser()">🚪 ውጣ (Sign Out)</button>
+        </div>
+      </div>
+
       <div class="card">
         <h2 style="color:var(--blue);margin-top:0;">👤 የእኔ መገለጫ / My Profile</h2>
         <label>ሙሉ ስም (Full Name)</label>
@@ -575,8 +594,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.4.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.5.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.5.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.6.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -607,7 +626,7 @@
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.4</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.5</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -654,6 +673,9 @@
     getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc,
     onSnapshot, query, orderBy, serverTimestamp, increment
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import {
+    getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAz_W5PzZaqHoS9ffIuy5SjiNYLnIFvgzE",
@@ -665,6 +687,9 @@
   };
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  window.currentUser = null;
 
   const CLOUDINARY_CLOUD_NAME = "iess2oow";
   const CLOUDINARY_UPLOAD_PRESET = "ethio_work";
@@ -679,7 +704,7 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "4.4.0";
+  const APP_VERSION = "4.5.0";
   const REPORT_ALERT_LIMIT = 5;
   let currentAdminPin = "1234";
   let latestUpdateInfo = { version: APP_VERSION, message: "" };
@@ -704,7 +729,7 @@
     localStorage.setItem("ethio_work_owner_id", myOwnerId);
   }
 
-  // Register unique user for Admin user count
+  // Register unique guest user for Admin user count
   setDoc(doc(db, "users", myOwnerId), {
     ownerId: myOwnerId,
     lastSeen: serverTimestamp()
@@ -1067,16 +1092,81 @@
   document.getElementById("profPhone").value = savedProf.phone || "";
   document.getElementById("profLoc").value = savedProf.location || "";
 
-  window.saveProfile = () => {
+  // Save Profile (to Firestore when logged in + localStorage backup)
+  window.saveProfile = async () => {
     const prof = {
       name: document.getElementById("profName").value.trim(),
       phone: document.getElementById("profPhone").value.trim(),
       location: document.getElementById("profLoc").value.trim()
     };
     localStorage.setItem("ethio_work_profile", JSON.stringify(prof));
-    document.getElementById("profStatus").style.color = "#15803d";
-    document.getElementById("profStatus").textContent = "✅ መረጃው ተቀምጧል!";
+    const st = document.getElementById("profStatus");
+
+    if (window.currentUser) {
+      try {
+        await setDoc(doc(db, "users", window.currentUser.uid), {
+          ownerId: window.currentUser.uid,
+          email: window.currentUser.email || "",
+          displayName: window.currentUser.displayName || prof.name,
+          ...prof,
+          lastSeen: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        st.style.color = "#dc2626";
+        st.textContent = "❌ " + err.message;
+        return;
+      }
+    }
+    st.style.color = "#15803d";
+    st.textContent = "✅ መረጃው ተቀምጧል!";
   };
+
+  // Google Sign-In / Sign-Out
+  window.signInWithGoogle = async () => {
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      alert("መግባት አልተቻለም: " + err.message);
+    }
+  };
+
+  window.signOutUser = async () => {
+    if (!confirm("ከአካውንትዎ መውጣት ይፈልጋሉ?")) return;
+    await signOut(auth);
+  };
+
+  // Listen to Auth State Changes (auto-updates myOwnerId & UI)
+  onAuthStateChanged(auth, (user) => {
+    window.currentUser = user;
+    const outBox = document.getElementById("authLoggedOut");
+    const inBox = document.getElementById("authLoggedIn");
+
+    if (user) {
+      myOwnerId = user.uid;
+      if (outBox) outBox.style.display = "none";
+      if (inBox) inBox.style.display = "block";
+      const photoEl = document.getElementById("authUserPhoto");
+      if (photoEl) photoEl.src = user.photoURL || "";
+      document.getElementById("authUserName").textContent = user.displayName || "ተጠቃሚ";
+      document.getElementById("authUserEmail").textContent = user.email || "";
+
+      if (!document.getElementById("profName").value && user.displayName) {
+        document.getElementById("profName").value = user.displayName;
+      }
+
+      setDoc(doc(db, "users", user.uid), {
+        ownerId: user.uid,
+        email: user.email || "",
+        displayName: user.displayName || "",
+        lastSeen: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+    } else {
+      myOwnerId = localStorage.getItem("ethio_work_owner_id") || myOwnerId;
+      if (outBox) outBox.style.display = "block";
+      if (inBox) inBox.style.display = "none";
+    }
+    if (typeof window.renderAll === "function") window.renderAll();
+  });
 
   // Navigation
   window.switchView = (viewId) => {
