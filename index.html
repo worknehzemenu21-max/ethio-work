@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>ETHIO WORK | ስራ ይፈልጉ፣ ስራ ይስጡ!</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b4db8" />
   <style>
     :root {
       --blue: #0b4db8;
@@ -694,6 +696,14 @@
         `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${error.message}</div>`;
     }
   );
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("SW Registered"))
+      .catch((err) => console.error("SW Error:", err));
+  }
 </script>
 </body>
 </html>
