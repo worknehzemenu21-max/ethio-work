@@ -1,4 +1,4 @@
-const CACHE_NAME = "ethio-work-v4";
+const CACHE_NAME = "ethio-work-v5";
 const ASSETS = [
   "./",
   "./index.html",
