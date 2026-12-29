@@ -81,7 +81,7 @@
       border-radius: 999px; z-index: 2; letter-spacing: 0.4px;
     }
     .ad-media img, .ad-media video {
-      width: 100%; height: 150px; object-fit: cover; display: block;
+      width: 100%; height: 180px; object-fit: contain; background: #f8fafc; display: block;
     }
     .ad-body {
       padding: 10px 12px; display: flex; justify-content: space-between;
@@ -650,10 +650,12 @@
   // Rotating Sponsored Ads (Every 5 seconds)
   function formatAdLink(link) {
     if (!link) return "";
+    link = link.trim();
     if (/^https?:\/\//i.test(link)) return link;
+    if (link.startsWith("@")) return `https://t.me/${link.slice(1)}`;
     const digits = link.replace(/\D/g, "");
-    if (digits.length >= 9) return `tel:${link}`;
-    return link;
+    if (digits.length >= 9 && !/[a-zA-Z]/.test(link)) return `tel:${link}`;
+    return `https://${link}`;
   }
 
   function renderAdBanner() {
