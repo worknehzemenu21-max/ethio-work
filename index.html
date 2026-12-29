@@ -242,7 +242,7 @@
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
       z-index: 200; box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
     }
     .nav-item {
@@ -252,6 +252,37 @@
     }
     .nav-item.active { color: var(--blue); border-top: 3px solid var(--blue); }
     .nav-icon { font-size: 1.25rem; }
+
+    /* TikTok-style Reels Feed */
+    .reels-view {
+      position: fixed; inset: 0; bottom: 60px; background: #000;
+      overflow-y: scroll; scroll-snap-type: y mandatory; z-index: 150;
+      display: none;
+    }
+    .reels-view.active { display: block; }
+    .reel-item {
+      position: relative; width: 100%; height: 100%;
+      scroll-snap-align: start; scroll-snap-stop: always;
+      background: #000; display: flex; align-items: center; justify-content: center;
+    }
+    .reel-item video {
+      width: 100%; height: 100%; object-fit: contain; background: #000;
+    }
+    .reel-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 18px 14px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      color: #fff;
+    }
+    .reel-title { font-size: 1.05rem; font-weight: 800; margin: 4px 0; }
+    .reel-desc { font-size: 0.85rem; opacity: 0.92; margin: 2px 0 8px; max-height: 54px; overflow: hidden; }
+    .reel-tag {
+      display: inline-block; background: rgba(11,77,184,0.85); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .reel-empty {
+      color: #fff; text-align: center; padding: 40px 20px; font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
@@ -499,10 +530,16 @@
 
   </div>
 
+  <!-- 6. TIKTOK-STYLE VIDEOS / REELS VIEW -->
+  <section id="videosView" class="reels-view"></section>
+
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-view="homeView" onclick="switchView('homeView')">
       <span class="nav-icon">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" data-view="videosView" onclick="openVideosFeed()">
+      <span class="nav-icon">🎬</span><span>Videos</span>
     </button>
     <button class="nav-item" data-view="myJobsView" onclick="switchView('myJobsView')">
       <span class="nav-icon">💼</span><span>My Jobs</span>
@@ -555,6 +592,7 @@
   let currentAdMediaIndex = 0;
   let adTimer = null;
   let adMediaTimer = null;
+  let reelObserver = null;
 
   window.isAdmin = false;
   window.adminOnlyReported = false;
@@ -824,6 +862,11 @@
 
   // Navigation
   window.switchView = (viewId) => {
+    const rv = document.getElementById("videosView");
+    if (rv) {
+      rv.classList.remove("active");
+      rv.querySelectorAll("video").forEach(v => v.pause());
+    }
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.getElementById(viewId).classList.add("active");
     document.querySelectorAll(".nav-item").forEach(n => {
@@ -831,6 +874,100 @@
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  // TikTok-Style Videos Feed
+  function buildReelsItems() {
+    const items = [];
+    // ከማስታወቂያዎች የተጫኑ ቪዲዮዎች
+    allAds.forEach(a => {
+      getAdMediaList(a).forEach(m => {
+        if (m.type === "video" && m.url) {
+          items.push({
+            kind: "ad",
+            badge: "📢 ማስታወቂያ",
+            title: a.title || "",
+            desc: a.desc || "",
+            videoUrl: m.url,
+            link: formatAdLink(a.link || "")
+          });
+        }
+      });
+    });
+    // ከተጠቃሚዎች ፖስቶች የተጫኑ ቪዲዮዎች
+    allPosts.forEach(p => {
+      if (p.mediaType === "video" && p.mediaUrl) {
+        const cleanPhone = (p.phone || "").replace(/\D/g, "");
+        const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
+        items.push({
+          kind: "post",
+          id: p.id,
+          badge: `💼 ${p.category || "ስራ"} • ${p.location || ""}`,
+          title: p.title || "",
+          desc: p.description || "",
+          videoUrl: p.mediaUrl,
+          phone: p.phone || "",
+          waPhone,
+          telegram: p.telegram || ""
+        });
+      }
+    });
+    return items;
+  }
+
+  window.openVideosFeed = () => {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(n => {
+      n.classList.toggle("active", n.dataset.view === "videosView");
+    });
+    const wrap = document.getElementById("videosView");
+    wrap.classList.add("active");
+    renderVideosFeed();
+  };
+
+  function renderVideosFeed() {
+    const wrap = document.getElementById("videosView");
+    const items = buildReelsItems();
+    if (!items.length) {
+      wrap.innerHTML = `<div class="reel-empty">🎬 እስካሁን ምንም ቪዲዮ አልተለቀቀም።<br><br>ስራ ወይም ማስታወቂያ ሲለቁ ቪዲዮ ከጨመሩ እዚህ እንደ TikTok ይታያል!</div>`;
+      return;
+    }
+
+    wrap.innerHTML = items.map(it => {
+      const actions = it.kind === "ad"
+        ? (it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}">ይመልከቱ →</a>` : "")
+        : `
+          <a class="btn btn-call" href="tel:${it.phone}">📞 ይደውሉ</a>
+          <a class="btn btn-wa" target="_blank" href="https://wa.me/${it.waPhone}">💬 WhatsApp</a>
+          ${it.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${it.telegram}">✈️ Telegram</a>` : ""}
+          <button class="btn btn-share" onclick="sharePost('${it.id}')">🔗 አጋራ</button>
+        `;
+      return `
+        <div class="reel-item">
+          <video src="${it.videoUrl}" loop playsinline controls preload="metadata"></video>
+          <div class="reel-overlay">
+            <span class="reel-tag">${it.badge}</span>
+            <div class="reel-title">${it.title}</div>
+            <div class="reel-desc">${it.desc}</div>
+            <div class="btn-row" style="margin-top:6px;">${actions}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    if (reelObserver) reelObserver.disconnect();
+    reelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const vid = entry.target;
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      });
+    }, { root: wrap, threshold: 0.65 });
+
+    wrap.querySelectorAll("video").forEach(v => reelObserver.observe(v));
+  }
 
   window.openJobsList = () => {
     window.switchView("homeView");
