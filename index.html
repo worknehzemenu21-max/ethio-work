@@ -309,7 +309,7 @@
         <button onclick="runHomeSearch()">ፈልግ / Search</button>
       </div>
 
-      <!-- ROTATING SPONSORED AD BANNER (Every 5 seconds) -->
+      <!-- ROTATING SPONSORED AD BANNER (Every 10 seconds) -->
       <div id="adBannerWrap" style="display:none;"></div>
 
       <div class="sec-hdr">
@@ -467,9 +467,9 @@
             <div class="status" id="updateAdminStatus"></div>
           </div>
 
-          <!-- Ads Manager (Rotating every 5 seconds) -->
+          <!-- Ads Manager (10 seconds per ad, multiple photos/videos) -->
           <div class="admin-box">
-            <h3>📢 የማስታወቂያ መልቀቂያ (Ads Manager - በየ 5 ሰከንዱ)</h3>
+            <h3>📢 የማስታወቂያ መልቀቂያ (Ads Manager - ለአንድ ማስታወቂያ 10 ሰከንድ)</h3>
             <form id="adForm">
               <label>የማስታወቂያ ርዕስ</label>
               <input type="text" id="adTitle" required placeholder="ለምሳሌ፡ ታላቅ የቅናሽ ሽያጭ" />
@@ -477,8 +477,8 @@
               <input type="text" id="adDesc" placeholder="ስለ ማስታወቂያው አጭር መረጃ" />
               <label>ስልክ / ሊንክ (WhatsApp ወይም Website)</label>
               <input type="text" id="adLink" placeholder="ለምሳሌ፡ 0911... ወይም https://..." />
-              <label>ፎቶ ወይም ቪዲዮ (Cloudinary)</label>
-              <input type="file" id="adMediaFile" accept="image/*,video/*" />
+              <label>ፎቶዎች ወይም ቪዲዮዎች (ከአንድ በላይ መምረጥ ይቻላል)</label>
+              <input type="file" id="adMediaFile" accept="image/*,video/*" multiple />
               <button type="submit" class="btn btn-primary btn-green" id="adSubmitBtn" style="margin-top:8px;padding:9px;">📢 ማስታወቂያ ልቀቅ</button>
               <div class="status" id="adStatusMsg"></div>
             </form>
@@ -552,7 +552,9 @@
   let totalUsersCount = 0;
   let allAds = [];
   let currentAdIndex = 0;
+  let currentAdMediaIndex = 0;
   let adTimer = null;
+  let adMediaTimer = null;
 
   window.isAdmin = false;
   window.adminOnlyReported = false;
@@ -647,7 +649,7 @@
     }
   };
 
-  // Rotating Sponsored Ads (Every 5 seconds)
+  // Rotating Sponsored Ads (10 seconds per ad, multiple photos/videos inside each ad)
   function formatAdLink(link) {
     if (!link) return "";
     link = link.trim();
@@ -658,6 +660,12 @@
     return `https://${link}`;
   }
 
+  function getAdMediaList(ad) {
+    if (Array.isArray(ad.mediaList) && ad.mediaList.length > 0) return ad.mediaList;
+    if (ad.mediaUrl) return [{ url: ad.mediaUrl, type: ad.mediaType || "image" }];
+    return [];
+  }
+
   function renderAdBanner() {
     const wrap = document.getElementById("adBannerWrap");
     if (!allAds.length) {
@@ -666,20 +674,28 @@
     }
     if (currentAdIndex >= allAds.length) currentAdIndex = 0;
     const ad = allAds[currentAdIndex];
+    const mediaList = getAdMediaList(ad);
+    if (currentAdMediaIndex >= mediaList.length) currentAdMediaIndex = 0;
+    const currMedia = mediaList[currentAdMediaIndex];
+
     const href = formatAdLink(ad.link || "");
-    const mediaHtml = ad.mediaUrl
-      ? (ad.mediaType === "video"
-          ? `<div class="ad-media"><video src="${ad.mediaUrl}" autoplay muted loop playsinline></video></div>`
-          : `<div class="ad-media"><img src="${ad.mediaUrl}" alt="Ad" /></div>`)
+    const mediaHtml = currMedia
+      ? (currMedia.type === "video"
+          ? `<div class="ad-media"><video src="${currMedia.url}" autoplay muted loop playsinline></video></div>`
+          : `<div class="ad-media"><img src="${currMedia.url}" alt="Ad" /></div>`)
       : "";
     const dotsHtml = allAds.length > 1
       ? `<div class="ad-dots">${allAds.map((_, i) => `<span class="ad-dot ${i === currentAdIndex ? "active" : ""}"></span>`).join("")}</div>`
+      : "";
+    const photoCountBadge = mediaList.length > 1
+      ? `<span style="position:absolute;top:8px;right:8px;background:rgba(15,23,42,0.72);color:#fff;font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;z-index:2;">${currentAdMediaIndex + 1}/${mediaList.length}</span>`
       : "";
 
     wrap.style.display = "block";
     wrap.innerHTML = `
       <div class="ad-banner">
         <span class="ad-tag">📢 ማስታወቂያ</span>
+        ${photoCountBadge}
         ${mediaHtml}
         <div class="ad-body">
           <div>
@@ -695,12 +711,27 @@
 
   function startAdRotation() {
     if (adTimer) clearInterval(adTimer);
+    if (adMediaTimer) clearInterval(adMediaTimer);
+
+    // ዋናው ማስታወቂያ በየ 10 ሰከንዱ ይቀያየራል
     adTimer = setInterval(() => {
       if (allAds.length > 1) {
         currentAdIndex = (currentAdIndex + 1) % allAds.length;
+        currentAdMediaIndex = 0;
         renderAdBanner();
       }
-    }, 5000); // በየ 5 ሰከንዱ ይቀያየራል
+    }, 10000);
+
+    // በአንድ ማስታወቂያ ውስጥ ከአንድ በላይ ፎቶ ካለ በየ 3.3 ሰከንዱ ይቀያየራል
+    adMediaTimer = setInterval(() => {
+      if (!allAds.length) return;
+      const ad = allAds[currentAdIndex];
+      const mediaList = getAdMediaList(ad);
+      if (mediaList.length > 1) {
+        currentAdMediaIndex = (currentAdMediaIndex + 1) % mediaList.length;
+        renderAdBanner();
+      }
+    }, 3300);
   }
 
   window.deleteAd = async (id) => {
@@ -712,12 +743,15 @@
     const el = document.getElementById("adminAdsList");
     if (!el) return;
     el.innerHTML = allAds.length
-      ? allAds.map(a => `
+      ? allAds.map(a => {
+          const cnt = getAdMediaList(a).length;
+          return `
           <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 9px;margin-top:6px;font-size:0.82rem;">
-            <span><strong>${a.title}</strong> ${a.link ? `<br><small style="color:#64748b;">${a.link}</small>` : ""}</span>
+            <span><strong>${a.title}</strong> ${cnt > 1 ? `<small style="color:#0b4db8;">(${cnt} ፎቶ/ቪዲዮ)</small>` : ""} ${a.link ? `<br><small style="color:#64748b;">${a.link}</small>` : ""}</span>
             <button class="btn btn-del" onclick="deleteAd('${a.id}')">🗑️</button>
           </div>
-        `).join("")
+        `;
+        }).join("")
       : `<div style="font-size:0.8rem;color:#64748b;margin-top:6px;">ምንም የተለቀቀ ማስታወቂያ የለም።</div>`;
   }
 
@@ -733,15 +767,22 @@
         title: document.getElementById("adTitle").value.trim(),
         desc: document.getElementById("adDesc").value.trim(),
         link: document.getElementById("adLink").value.trim(),
+        mediaList: [],
         mediaUrl: "",
         mediaType: "",
         createdAt: serverTimestamp()
       };
       const fileInput = document.getElementById("adMediaFile");
-      if (fileInput.files && fileInput.files[0]) {
-        const uploaded = await uploadToCloudinary(fileInput.files[0]);
-        payload.mediaUrl = uploaded.url;
-        payload.mediaType = uploaded.type;
+      if (fileInput.files && fileInput.files.length > 0) {
+        const uploadedItems = [];
+        for (let i = 0; i < fileInput.files.length; i++) {
+          st.textContent = `ፋይል ${i + 1}/${fileInput.files.length} በመጫን ላይ...`;
+          const uploaded = await uploadToCloudinary(fileInput.files[i]);
+          uploadedItems.push({ url: uploaded.url, type: uploaded.type });
+        }
+        payload.mediaList = uploadedItems;
+        payload.mediaUrl = uploadedItems[0].url;
+        payload.mediaType = uploadedItems[0].type;
       }
       await addDoc(collection(db, "ads"), payload);
       document.getElementById("adForm").reset();
@@ -758,6 +799,7 @@
   onSnapshot(query(collection(db, "ads"), orderBy("createdAt", "desc")), (snap) => {
     allAds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     currentAdIndex = 0;
+    currentAdMediaIndex = 0;
     renderAdBanner();
     startAdRotation();
     if (window.isAdmin) renderAdminAds();
