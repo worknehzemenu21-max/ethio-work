@@ -39,8 +39,17 @@
       background: rgba(255,255,255,0.85); border: 1px solid var(--border);
       color: #0b4db8; width: 38px; height: 38px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.05rem; cursor: pointer; font-weight: 700;
+      font-size: 1.05rem; cursor: pointer; font-weight: 700; position: relative;
     }
+    .notif-dot {
+      display: none; position: absolute; top: -4px; right: -4px;
+      background: var(--danger); color: #fff; font-size: 0.68rem; font-weight: 800;
+      min-width: 19px; height: 19px; border-radius: 999px;
+      align-items: center; justify-content: center; padding: 0 5px;
+      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(220,38,38,0.4);
+    }
+    .notif-dot.show { display: inline-flex; }
+
     .logo-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 66px; height: 66px; border-radius: 50%;
@@ -60,7 +69,7 @@
 
     .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
 
-    /* Update Banner */
+    /* Update & Alert Banners */
     .update-banner {
       display: none; background: #fef3c7; border: 1.5px solid #f59e0b;
       border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
@@ -68,6 +77,14 @@
       font-size: 0.85rem; color: #92400e;
     }
     .update-banner.show { display: flex; }
+
+    .alert-banner {
+      display: none; background: #fef2f2; border: 1.5px solid #dc2626;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.84rem; color: #991b1b;
+    }
+    .alert-banner.show { display: flex; }
 
     /* Rotating Ads Banner */
     .ad-banner {
@@ -234,7 +251,7 @@
       margin-bottom: 12px; border: 1px solid var(--border);
     }
     .post-card.reported { border: 2px solid var(--warn); background: #fffbeb; }
-    .post-card.hidden-post { border: 2px dashed var(--danger); background: #fef2f2; }
+    .post-card.high-report { border: 2px solid var(--danger); background: #fef2f2; }
     .post-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .badge {
       background: #dbeafe; color: var(--blue); font-size: 0.72rem;
@@ -243,7 +260,7 @@
     .badge-verified { background: #dcfce7; color: #15803d; }
     .badge-warn { background: #fef3c7; color: #b45309; }
     .badge-danger { background: #fee2e2; color: #b91c1c; }
-    .post-meta { font-size: 0.76rem; color: #64748b; display: flex; gap: 8px; align-items: center; }
+    .post-meta { font-size: 0.76rem; color: #64748b; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
     .post-title { font-size: 1.02rem; font-weight: 800; margin: 6px 0 3px; }
     .post-desc { font-size: 0.9rem; line-height: 1.45; margin: 6px 0; white-space: pre-wrap; }
     .post-media img, .post-media video {
@@ -305,7 +322,9 @@
     <div class="hero-top">
       <button class="icon-btn" onclick="switchView('homeView')" title="Home">☰</button>
       <div style="display:flex;gap:8px;">
-        <button class="icon-btn" id="adminQuickBtn" title="Admin">🔔</button>
+        <button class="icon-btn" id="adminQuickBtn" title="Admin Notification">
+          🔔<span id="adminBellBadge" class="notif-dot">0</span>
+        </button>
         <button class="icon-btn" id="langToggle" style="width:auto;padding:0 10px;font-size:0.78rem;">EN</button>
       </div>
     </div>
@@ -474,6 +493,15 @@
         <button class="btn btn-primary" id="adminLoginBtn">🔒 Admin Dashboard ክፈት</button>
 
         <div id="adminPanel" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
+          <!-- 5+ Report Alert Banner for Admin -->
+          <div id="adminReportAlertBanner" class="alert-banner">
+            <div>
+              <strong id="adminReportAlertTitle">🚨 5+ ሪፖርት ያለባቸው ፖስቶች አሉ!</strong>
+              <div style="font-size:0.78rem;">እባክዎ አይተው ማጥፋት ወይም ሪፖርቱን ማጽዳት ይችላሉ።</div>
+            </div>
+            <button class="btn btn-del" onclick="window.adminOnlyReported=true; window.renderAll(); document.getElementById('adminPostsList').scrollIntoView({behavior:'smooth'});">ይመልከቱ</button>
+          </div>
+
           <!-- Stats Grid -->
           <div class="stat-grid">
             <div class="stat-card">
@@ -510,8 +538,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.1.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.2.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.2.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.3.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -536,13 +564,13 @@
             <div id="adminAdsList" style="margin-top:10px;"></div>
           </div>
 
-          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች ቁጥጥር (5+ ሪፖርት በራሱ ይደበቃል)</h3>
+          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች እና ቪዲዮዎች ቁጥጥር (5+ ሪፖርት Notification)</h3>
           <div id="adminPostsList" style="margin-top:8px;"></div>
         </div>
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.1</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.2</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -603,8 +631,8 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "4.1.0";
-  const AUTO_HIDE_REPORT_LIMIT = 5;
+  const APP_VERSION = "4.2.0";
+  const REPORT_ALERT_LIMIT = 5;
   let currentAdminPin = "1234"; // ከFirestore ሲመጣ በራሱ ይዘምናል
   let latestUpdateInfo = { version: APP_VERSION, message: "" };
   let totalUsersCount = 0;
@@ -708,10 +736,18 @@
     }
   };
 
-  // Time Ago helper (Amharic)
+  // Time Ago helper (Amharic - supports Firestore Timestamp, seconds, Date, string)
   function formatTimeAgo(ts) {
-    if (!ts || !ts.toDate) return "";
-    const diffSec = Math.floor((Date.now() - ts.toDate().getTime()) / 1000);
+    let dateObj = null;
+    if (!ts) return "አሁን";
+    if (typeof ts.toDate === "function") dateObj = ts.toDate();
+    else if (ts.seconds) dateObj = new Date(ts.seconds * 1000);
+    else if (ts instanceof Date) dateObj = ts;
+    else dateObj = new Date(ts);
+
+    if (!dateObj || isNaN(dateObj.getTime())) return "አሁን";
+
+    const diffSec = Math.floor((Date.now() - dateObj.getTime()) / 1000);
     if (diffSec < 60) return "አሁን";
     const diffMin = Math.floor(diffSec / 60);
     if (diffMin < 60) return `ከ ${diffMin} ደቂቃ በፊት`;
@@ -723,14 +759,37 @@
     return `ከ ${diffMon} ወር በፊት`;
   }
 
-  // Update Location Dropdown options dynamically from active posts
+  // Update Admin Bell Badge & Alert Banner for 5+ reports
+  function updateAdminReportNotifications() {
+    const highReportedPosts = allPosts.filter(p => (p.reportCount || 0) >= REPORT_ALERT_LIMIT);
+    const bellBadge = document.getElementById("adminBellBadge");
+    if (bellBadge) {
+      if (highReportedPosts.length > 0) {
+        bellBadge.textContent = highReportedPosts.length;
+        bellBadge.classList.add("show");
+      } else {
+        bellBadge.classList.remove("show");
+      }
+    }
+    const alertBanner = document.getElementById("adminReportAlertBanner");
+    const alertTitle = document.getElementById("adminReportAlertTitle");
+    if (alertBanner && alertTitle) {
+      if (window.isAdmin && highReportedPosts.length > 0) {
+        alertTitle.textContent = `🚨 ${highReportedPosts.length} ፖስት/ቪዲዮ ከ${REPORT_ALERT_LIMIT}+ ሪፖርት ደርሶታል!`;
+        alertBanner.classList.add("show");
+      } else {
+        alertBanner.classList.remove("show");
+      }
+    }
+  }
+
+  // Update Location Dropdown options dynamically from all posts
   function updateLocationFilterOptions() {
     const sel = document.getElementById("locationFilter");
     if (!sel) return;
     const prev = sel.value;
     const locs = [...new Set(
       allPosts
-        .filter(p => (p.reportCount || 0) < AUTO_HIDE_REPORT_LIMIT)
         .map(p => (p.location || "").trim())
         .filter(Boolean)
     )].sort();
@@ -861,7 +920,6 @@
     if (adTimer) clearInterval(adTimer);
     if (adMediaTimer) clearInterval(adMediaTimer);
 
-    // ዋናው ማስታወቂያ በየ 10 ሰከንዱ ይቀያየራል
     adTimer = setInterval(() => {
       if (allAds.length > 1) {
         currentAdIndex = (currentAdIndex + 1) % allAds.length;
@@ -870,7 +928,6 @@
       }
     }, 10000);
 
-    // በአንድ ማስታወቂያ ውስጥ ከአንድ በላይ ፎቶ ካለ በየ 3.3 ሰከንዱ ይቀያየራል
     adMediaTimer = setInterval(() => {
       if (!allAds.length) return;
       const ad = allAds[currentAdIndex];
@@ -985,10 +1042,9 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // TikTok-Style Videos Feed
+  // TikTok-Style Videos Feed (Posts are NOT auto-deleted; admin reviews 5+ reports)
   function buildReelsItems() {
     const items = [];
-    // ከማስታወቂያዎች የተጫኑ ቪዲዮዎች
     allAds.forEach(a => {
       getAdMediaList(a).forEach(m => {
         if (m.type === "video" && m.url) {
@@ -1003,9 +1059,7 @@
         }
       });
     });
-    // ከተጠቃሚዎች ፖስቶች የተጫኑ ቪዲዮዎች (5+ ሪፖርት ያለበት ይደበቃል)
     allPosts.forEach(p => {
-      if ((p.reportCount || 0) >= AUTO_HIDE_REPORT_LIMIT) return;
       if (p.mediaType === "video" && p.mediaUrl) {
         const cleanPhone = (p.phone || "").replace(/\D/g, "");
         const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
@@ -1018,7 +1072,8 @@
           videoUrl: p.mediaUrl,
           phone: p.phone || "",
           waPhone,
-          telegram: p.telegram || ""
+          telegram: p.telegram || "",
+          timeAgo: formatTimeAgo(p.createdAt)
         });
       }
     });
@@ -1056,13 +1111,14 @@
           <a class="btn btn-wa" target="_blank" href="https://wa.me/${it.waPhone}">💬 WhatsApp</a>
           ${it.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${it.telegram}">✈️ Telegram</a>` : ""}
           <button class="btn btn-dl" onclick="downloadPost('${it.id}')">⬇️ Download</button>
+          <button class="btn btn-report" onclick="reportPost('${it.id}')">🚩 ሪፖርት</button>
           <button class="btn btn-share" onclick="sharePost('${it.id}')">🔗 አጋራ</button>
         `;
       return `
         <div class="reel-item">
           <video src="${it.videoUrl}" loop playsinline controls preload="metadata"></video>
           <div class="reel-overlay">
-            <span class="reel-tag">${it.badge}</span>
+            <span class="reel-tag">${it.badge}${it.timeAgo ? ` • 🕒 ${it.timeAgo}` : ""}</span>
             <div class="reel-title">${it.title}</div>
             <div class="reel-desc">${it.desc}</div>
             <div class="btn-row" style="margin-top:6px;">${actions}</div>
@@ -1250,7 +1306,7 @@
   window.reportPost = async (id) => {
     if (!confirm("ይህ ፖስት አጠራጣሪ/ተገቢ ያልሆነ ነው ብለው ሪፖርት ያደርጋሉ?")) return;
     await updateDoc(doc(db, "posts", id), { reportCount: increment(1) });
-    alert("ሪፖርትዎ ተልኳል። እናመሰግናለን!");
+    alert("ሪፖርትዎ ተልኳል። አድሚኑ አይቶ እርምጃ ይወስዳል!");
   };
 
   window.sharePost = async (id) => {
@@ -1271,14 +1327,14 @@
           ? `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`
           : `<div class="post-media"><img src="${p.mediaUrl}" alt="media" loading="lazy" /></div>`)
       : "";
-    const isAutoHidden = (p.reportCount || 0) >= AUTO_HIDE_REPORT_LIMIT;
+    const isHighReport = (p.reportCount || 0) >= REPORT_ALERT_LIMIT;
     const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅ የተረጋገጠ</span>` : "";
     const repBadge = (isAdminCtx && (p.reportCount || 0) > 0)
-      ? `<span class="badge ${isAutoHidden ? "badge-danger" : "badge-warn"}">${isAutoHidden ? "🚫 የተደበቀ" : "⚠️"} ${p.reportCount} ሪፖርት</span>` : "";
+      ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${p.reportCount} ሪፖርት</span>` : "";
     const timeAgo = formatTimeAgo(p.createdAt);
 
     return `
-      <div class="post-card ${isAdminCtx && isAutoHidden ? "hidden-post" : (isAdminCtx && (p.reportCount || 0) > 0 ? "reported" : "")}">
+      <div class="post-card ${isAdminCtx && isHighReport ? "high-report" : (isAdminCtx && (p.reportCount || 0) > 0 ? "reported" : "")}">
         <div class="post-header">
           <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
             <span class="badge">${p.category || ""}</span>
@@ -1286,7 +1342,7 @@
             ${repBadge}
           </div>
           <div class="post-meta">
-            ${timeAgo ? `<span>🕒 ${timeAgo}</span>` : ""}
+            <span>🕒 ${timeAgo}</span>
             <span>📍 ${p.location || ""}</span>
           </div>
         </div>
@@ -1313,8 +1369,9 @@
     const q = document.getElementById("homeSearchInput").value.trim().toLowerCase();
     const locFilter = document.getElementById("locationFilter") ? document.getElementById("locationFilter").value : "";
 
+    updateAdminReportNotifications();
+
     const homeFiltered = allPosts.filter(p => {
-      if ((p.reportCount || 0) >= AUTO_HIDE_REPORT_LIMIT) return false;
       if (window.selectedCategory && p.category !== window.selectedCategory) return false;
       if (locFilter && (p.location || "").trim() !== locFilter) return false;
       return (p.title || "").toLowerCase().includes(q) ||
@@ -1357,6 +1414,11 @@
         `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${error.message}</div>`;
     }
   );
+
+  // በየ 1 ደቂቃው የTime Ago ጽሁፍ በራሱ እንዲዘምን
+  setInterval(() => {
+    if (allPosts.length) window.renderAll();
+  }, 60000);
 </script>
 
 <script>
