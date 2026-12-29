@@ -120,10 +120,10 @@
     .card-seeker .ac-arrow { background: var(--blue); }
     .card-employer .ac-arrow { background: var(--green); }
 
-    /* Search Bar */
+    /* Search Bar & Location Filter */
     .search-bar {
       display: flex; background: #fff; border: 1.5px solid #cbd5e1;
-      border-radius: 999px; overflow: hidden; margin-bottom: 14px;
+      border-radius: 999px; overflow: hidden; margin-bottom: 8px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.04);
     }
     .search-bar input {
@@ -132,6 +132,13 @@
     .search-bar button {
       background: var(--blue); color: #fff; border: none; padding: 0 18px;
       font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .filter-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .filter-row select {
+      flex: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+      font-size: 0.84rem; background: #fff; color: var(--text);
     }
 
     /* Section Header */
@@ -213,8 +220,10 @@
     .btn-call { background: #0284c7; }
     .btn-wa { background: #16a34a; }
     .btn-tg { background: #0088cc; }
+    .btn-dl { background: #7c3aed; }
     .btn-share { background: #475569; }
     .btn-edit { background: #2563eb; }
+    .btn-verify { background: #0d9488; }
     .btn-del { background: var(--danger); }
     .btn-report { background: var(--warn); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -225,12 +234,16 @@
       margin-bottom: 12px; border: 1px solid var(--border);
     }
     .post-card.reported { border: 2px solid var(--warn); background: #fffbeb; }
-    .post-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .post-card.hidden-post { border: 2px dashed var(--danger); background: #fef2f2; }
+    .post-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .badge {
       background: #dbeafe; color: var(--blue); font-size: 0.72rem;
       padding: 4px 9px; border-radius: 999px; font-weight: 700;
     }
+    .badge-verified { background: #dcfce7; color: #15803d; }
     .badge-warn { background: #fef3c7; color: #b45309; }
+    .badge-danger { background: #fee2e2; color: #b91c1c; }
+    .post-meta { font-size: 0.76rem; color: #64748b; display: flex; gap: 8px; align-items: center; }
     .post-title { font-size: 1.02rem; font-weight: 800; margin: 6px 0 3px; }
     .post-desc { font-size: 0.9rem; line-height: 1.45; margin: 6px 0; white-space: pre-wrap; }
     .post-media img, .post-media video {
@@ -340,12 +353,19 @@
         <button onclick="runHomeSearch()">ፈልግ / Search</button>
       </div>
 
+      <!-- Location Filter -->
+      <div class="filter-row">
+        <select id="locationFilter" onchange="window.renderAll()">
+          <option value="">📍 ሁሉም አካባቢዎች (All Locations)</option>
+        </select>
+      </div>
+
       <!-- ROTATING SPONSORED AD BANNER (Every 10 seconds) -->
       <div id="adBannerWrap" style="display:none;"></div>
 
       <div class="sec-hdr">
         <h2>💼 የስራ ምድቦች | Job Categories</h2>
-        <button class="sec-link" onclick="window.selectedCategory=''; openJobsList();">ሁሉንም ይመልከቱ →</button>
+        <button class="sec-link" onclick="window.selectedCategory=''; document.getElementById('locationFilter').value=''; openJobsList();">ሁሉንም ይመልከቱ →</button>
       </div>
       <div class="cat-grid">
         <div class="cat-item" onclick="filterByCategory('IT & Tech')">
@@ -490,8 +510,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.0.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.1.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.1.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.2.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -516,13 +536,13 @@
             <div id="adminAdsList" style="margin-top:10px;"></div>
           </div>
 
-          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች ቁጥጥር</h3>
+          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች ቁጥጥር (5+ ሪፖርት በራሱ ይደበቃል)</h3>
           <div id="adminPostsList" style="margin-top:8px;"></div>
         </div>
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.0</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.1</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -583,7 +603,8 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "4.0.0";
+  const APP_VERSION = "4.1.0";
+  const AUTO_HIDE_REPORT_LIMIT = 5;
   let currentAdminPin = "1234"; // ከFirestore ሲመጣ በራሱ ይዘምናል
   let latestUpdateInfo = { version: APP_VERSION, message: "" };
   let totalUsersCount = 0;
@@ -684,6 +705,95 @@
     } catch (err) {
       st.style.color = "#dc2626";
       st.textContent = "❌ " + err.message;
+    }
+  };
+
+  // Time Ago helper (Amharic)
+  function formatTimeAgo(ts) {
+    if (!ts || !ts.toDate) return "";
+    const diffSec = Math.floor((Date.now() - ts.toDate().getTime()) / 1000);
+    if (diffSec < 60) return "አሁን";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `ከ ${diffMin} ደቂቃ በፊት`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `ከ ${diffHr} ሰዓት በፊት`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 30) return `ከ ${diffDay} ቀን በፊት`;
+    const diffMon = Math.floor(diffDay / 30);
+    return `ከ ${diffMon} ወር በፊት`;
+  }
+
+  // Update Location Dropdown options dynamically from active posts
+  function updateLocationFilterOptions() {
+    const sel = document.getElementById("locationFilter");
+    if (!sel) return;
+    const prev = sel.value;
+    const locs = [...new Set(
+      allPosts
+        .filter(p => (p.reportCount || 0) < AUTO_HIDE_REPORT_LIMIT)
+        .map(p => (p.location || "").trim())
+        .filter(Boolean)
+    )].sort();
+    sel.innerHTML = `<option value="">📍 ሁሉም አካባቢዎች (All Locations)</option>` +
+      locs.map(l => `<option value="${l}">${l}</option>`).join("");
+    if (locs.includes(prev)) sel.value = prev;
+  }
+
+  // Download Media (Image/Video) OR Post Details (.txt) directly to device
+  async function triggerFileDownload(url, filename) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+    } catch {
+      window.open(url, "_blank");
+    }
+  }
+
+  window.downloadMediaUrl = async (url, title, type) => {
+    if (!url) return;
+    const safeName = (title || "ethio_work").replace(/[^\w\u1200-\u137F]+/g, "_").slice(0, 30);
+    const ext = type === "video" ? "mp4" : "jpg";
+    await triggerFileDownload(url, `${safeName}.${ext}`);
+  };
+
+  window.downloadPost = async (id) => {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    const safeName = (p.title || "ethio_work_job").replace(/[^\w\u1200-\u137F]+/g, "_").slice(0, 30);
+    if (p.mediaUrl) {
+      const ext = p.mediaType === "video" ? "mp4" : "jpg";
+      await triggerFileDownload(p.mediaUrl, `${safeName}.${ext}`);
+    } else {
+      const content = [
+        "ETHIO WORK - የስራ መረጃ",
+        "------------------------",
+        `ርዕስ: ${p.title || ""}`,
+        `ምድብ: ${p.category || ""}`,
+        `አካባቢ: ${p.location || ""}`,
+        `ስልክ: ${p.phone || ""}`,
+        p.telegram ? `Telegram: @${p.telegram}` : "",
+        "",
+        "ዝርዝር መግለጫ:",
+        p.description || ""
+      ].filter(Boolean).join("\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = `${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
     }
   };
 
@@ -893,15 +1003,16 @@
         }
       });
     });
-    // ከተጠቃሚዎች ፖስቶች የተጫኑ ቪዲዮዎች
+    // ከተጠቃሚዎች ፖስቶች የተጫኑ ቪዲዮዎች (5+ ሪፖርት ያለበት ይደበቃል)
     allPosts.forEach(p => {
+      if ((p.reportCount || 0) >= AUTO_HIDE_REPORT_LIMIT) return;
       if (p.mediaType === "video" && p.mediaUrl) {
         const cleanPhone = (p.phone || "").replace(/\D/g, "");
         const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
         items.push({
           kind: "post",
           id: p.id,
-          badge: `💼 ${p.category || "ስራ"} • ${p.location || ""}`,
+          badge: `${p.verified ? "✅ የተረጋገጠ • " : ""}💼 ${p.category || "ስራ"} • ${p.location || ""}`,
           title: p.title || "",
           desc: p.description || "",
           videoUrl: p.mediaUrl,
@@ -933,12 +1044,18 @@
     }
 
     wrap.innerHTML = items.map(it => {
+      const safeUrl = (it.videoUrl || "").replace(/'/g, "\\'");
+      const safeTitle = (it.title || "ethio_work").replace(/'/g, "\\'");
       const actions = it.kind === "ad"
-        ? (it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}">ይመልከቱ →</a>` : "")
+        ? `
+          ${it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}">ይመልከቱ →</a>` : ""}
+          <button class="btn btn-dl" onclick="downloadMediaUrl('${safeUrl}', '${safeTitle}', 'video')">⬇️ Download</button>
+        `
         : `
           <a class="btn btn-call" href="tel:${it.phone}">📞 ይደውሉ</a>
           <a class="btn btn-wa" target="_blank" href="https://wa.me/${it.waPhone}">💬 WhatsApp</a>
           ${it.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${it.telegram}">✈️ Telegram</a>` : ""}
+          <button class="btn btn-dl" onclick="downloadPost('${it.id}')">⬇️ Download</button>
           <button class="btn btn-share" onclick="sharePost('${it.id}')">🔗 አጋራ</button>
         `;
       return `
@@ -1083,6 +1200,7 @@
       } else {
         payload.ownerId = myOwnerId;
         payload.reportCount = 0;
+        payload.verified = false;
         payload.createdAt = serverTimestamp();
         if (!payload.mediaUrl) { payload.mediaUrl = ""; payload.mediaType = ""; }
         await addDoc(collection(db, "posts"), payload);
@@ -1116,6 +1234,14 @@
     window.switchView("postView");
   };
 
+  window.toggleVerifyPost = async (id, currentState) => {
+    await updateDoc(doc(db, "posts", id), { verified: !currentState });
+  };
+
+  window.clearReports = async (id) => {
+    await updateDoc(doc(db, "posts", id), { reportCount: 0 });
+  };
+
   window.deletePost = async (id) => {
     if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
     await deleteDoc(doc(db, "posts", id));
@@ -1136,7 +1262,8 @@
   };
 
   function postCardHtml(p, forceAdminMode = false) {
-    const canManage = forceAdminMode || window.isAdmin || (p.ownerId && p.ownerId === myOwnerId);
+    const isAdminCtx = forceAdminMode || window.isAdmin;
+    const canManage = isAdminCtx || (p.ownerId && p.ownerId === myOwnerId);
     const cleanPhone = (p.phone || "").replace(/\D/g, "");
     const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
     const mediaHtml = p.mediaUrl
@@ -1144,14 +1271,24 @@
           ? `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`
           : `<div class="post-media"><img src="${p.mediaUrl}" alt="media" loading="lazy" /></div>`)
       : "";
-    const repBadge = ((forceAdminMode || window.isAdmin) && (p.reportCount || 0) > 0)
-      ? `<span class="badge badge-warn">⚠️ ${p.reportCount} ሪፖርት</span>` : "";
+    const isAutoHidden = (p.reportCount || 0) >= AUTO_HIDE_REPORT_LIMIT;
+    const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅ የተረጋገጠ</span>` : "";
+    const repBadge = (isAdminCtx && (p.reportCount || 0) > 0)
+      ? `<span class="badge ${isAutoHidden ? "badge-danger" : "badge-warn"}">${isAutoHidden ? "🚫 የተደበቀ" : "⚠️"} ${p.reportCount} ሪፖርት</span>` : "";
+    const timeAgo = formatTimeAgo(p.createdAt);
 
     return `
-      <div class="post-card ${((forceAdminMode || window.isAdmin) && (p.reportCount || 0) > 0) ? "reported" : ""}">
+      <div class="post-card ${isAdminCtx && isAutoHidden ? "hidden-post" : (isAdminCtx && (p.reportCount || 0) > 0 ? "reported" : "")}">
         <div class="post-header">
-          <div><span class="badge">${p.category || ""}</span> ${repBadge}</div>
-          <span style="font-size:0.78rem;color:#64748b;">📍 ${p.location || ""}</span>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+            <span class="badge">${p.category || ""}</span>
+            ${verifiedBadge}
+            ${repBadge}
+          </div>
+          <div class="post-meta">
+            ${timeAgo ? `<span>🕒 ${timeAgo}</span>` : ""}
+            <span>📍 ${p.location || ""}</span>
+          </div>
         </div>
         <div class="post-title">${p.title || ""}</div>
         <div class="post-desc">${p.description || ""}</div>
@@ -1160,8 +1297,11 @@
           <a class="btn btn-call" href="tel:${p.phone || ""}">📞 ይደውሉ</a>
           <a class="btn btn-wa" target="_blank" href="https://wa.me/${waPhone}">💬 WhatsApp</a>
           ${p.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${p.telegram}">✈️ Telegram</a>` : ""}
+          <button class="btn btn-dl" onclick="downloadPost('${p.id}')">⬇️ Download</button>
           <button class="btn btn-share" onclick="sharePost('${p.id}')">🔗 አጋራ</button>
           <button class="btn btn-report" onclick="reportPost('${p.id}')">🚩 ሪፖርት</button>
+          ${isAdminCtx ? `<button class="btn btn-verify" onclick="toggleVerifyPost('${p.id}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>` : ""}
+          ${isAdminCtx && (p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${p.id}')">ሪፖርት አጽዳ</button>` : ""}
           ${canManage ? `<button class="btn btn-edit" onclick="startEdit('${p.id}')">✏️ Edit</button>` : ""}
           ${canManage ? `<button class="btn btn-del" onclick="deletePost('${p.id}')">🗑️ Delete</button>` : ""}
         </div>
@@ -1171,8 +1311,12 @@
 
   window.renderAll = () => {
     const q = document.getElementById("homeSearchInput").value.trim().toLowerCase();
+    const locFilter = document.getElementById("locationFilter") ? document.getElementById("locationFilter").value : "";
+
     const homeFiltered = allPosts.filter(p => {
+      if ((p.reportCount || 0) >= AUTO_HIDE_REPORT_LIMIT) return false;
       if (window.selectedCategory && p.category !== window.selectedCategory) return false;
+      if (locFilter && (p.location || "").trim() !== locFilter) return false;
       return (p.title || "").toLowerCase().includes(q) ||
              (p.location || "").toLowerCase().includes(q) ||
              (p.description || "").toLowerCase().includes(q);
@@ -1204,6 +1348,7 @@
     query(collection(db, "posts"), orderBy("createdAt", "desc")),
     (snapshot) => {
       allPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateLocationFilterOptions();
       window.renderAll();
     },
     (error) => {
