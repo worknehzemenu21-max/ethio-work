@@ -69,6 +69,13 @@
 
     .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
 
+    /* Scam Warning Banner */
+    .scam-warning {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px;
+      padding: 9px 12px; margin-bottom: 12px; font-size: 0.83rem; color: #92400e;
+      display: flex; align-items: center; gap: 8px; font-weight: 600;
+    }
+
     /* Update & Alert Banners */
     .update-banner {
       display: none; background: #fef3c7; border: 1.5px solid #f59e0b;
@@ -106,13 +113,8 @@
     }
     .ad-title { font-size: 0.92rem; font-weight: 800; color: var(--text); }
     .ad-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .ad-dots {
-      display: flex; justify-content: center; gap: 5px; padding-bottom: 8px;
-    }
-    .ad-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1;
-      transition: background 0.2s;
-    }
+    .ad-dots { display: flex; justify-content: center; gap: 5px; padding-bottom: 8px; }
+    .ad-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; transition: background 0.2s; }
     .ad-dot.active { background: var(--blue); width: 18px; border-radius: 999px; }
 
     /* Dual Action Cards */
@@ -150,25 +152,19 @@
       background: var(--blue); color: #fff; border: none; padding: 0 18px;
       font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
-    .filter-row {
-      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
-    }
+    .filter-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
     .filter-row select {
       flex: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
       font-size: 0.84rem; background: #fff; color: var(--text);
     }
 
     /* Section Header */
-    .sec-hdr {
-      display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px;
-    }
+    .sec-hdr { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px; }
     .sec-hdr h2 { margin: 0; font-size: 1rem; color: var(--blue); font-weight: 800; }
     .sec-link { font-size: 0.8rem; color: var(--blue); font-weight: 700; cursor: pointer; border: none; background: none; }
 
     /* Categories Grid */
-    .cat-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
-    }
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .cat-item {
       background: #e8f0fe; border: 1px solid #dbeafe; border-radius: 12px;
       padding: 10px 6px; text-align: center; cursor: pointer;
@@ -179,9 +175,7 @@
     .cat-en { font-size: 0.7rem; opacity: 0.85; }
 
     /* Why Box */
-    .why-box {
-      background: #eff6ff; border: 1px solid #dbeafe; border-radius: 14px; padding: 12px; margin-bottom: 12px;
-    }
+    .why-box { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .why-title { font-size: 0.92rem; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
     .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
     .why-item { border-right: 1px solid #cbd5e1; padding: 0 4px; }
@@ -211,9 +205,7 @@
       padding: 12px; margin-top: 12px;
     }
     .admin-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); }
-    .stat-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
-    }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .stat-card {
       background: #fff; border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 6px; text-align: center;
@@ -304,14 +296,10 @@
       scroll-snap-align: start; scroll-snap-stop: always;
       background: #000; display: flex; align-items: center; justify-content: center;
     }
-    .reel-item video {
-      width: 100%; height: 100%; object-fit: contain; background: #000;
-    }
+    .reel-item video { width: 100%; height: 100%; object-fit: contain; background: #000; }
     .reel-overlay {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 18px 14px 16px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.85));
-      color: #fff;
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 14px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #fff;
     }
     .reel-title { font-size: 1.05rem; font-weight: 800; margin: 4px 0; }
     .reel-desc { font-size: 0.85rem; opacity: 0.92; margin: 2px 0 6px; max-height: 54px; overflow: hidden; }
@@ -319,19 +307,16 @@
       display: inline-block; background: rgba(11,77,184,0.85); color: #fff;
       font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     }
-    .reel-empty {
-      color: #fff; text-align: center; padding: 40px 20px; font-size: 0.95rem;
-    }
+    .reel-empty { color: #fff; text-align: center; padding: 40px 20px; font-size: 0.95rem; }
 
-    /* TikTok-style Long Press Action Sheet */
+    /* Long Press Action Sheet */
     .reel-hint {
       font-size: 0.72rem; color: rgba(255,255,255,0.78);
       margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .reel-more-btn {
       background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.35); color: #fff;
-      border-radius: 999px; padding: 5px 12px; font-size: 0.76rem;
-      font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
     .reel-sheet-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.62);
@@ -344,21 +329,14 @@
       box-shadow: 0 -4px 20px rgba(0,0,0,0.45);
       animation: slideUp 0.2s ease-out;
     }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .reel-sheet-handle {
-      width: 42px; height: 4px; background: #64748b;
-      border-radius: 999px; margin: 0 auto 12px;
-    }
-    .reel-sheet-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
-    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .reel-sheet-handle { width: 42px; height: 4px; background: #64748b; border-radius: 999px; margin: 0 auto 12px; }
+    .reel-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .reel-sheet-grid .btn {
       justify-content: center; padding: 11px 6px; font-size: 0.78rem;
       flex-direction: column; gap: 3px; border-radius: 12px;
     }
+    .privacy-text { font-size: 0.82rem; color: #475569; line-height: 1.55; }
   </style>
 </head>
 <body>
@@ -368,7 +346,7 @@
     <div class="hero-top">
       <button class="icon-btn" onclick="switchView('homeView')" title="Home">☰</button>
       <div style="display:flex;gap:8px;">
-        <button class="icon-btn" id="adminQuickBtn" title="Admin Notification">
+        <button class="icon-btn" id="adminQuickBtn" title="Admin Notification" style="display:none;">
           🔔<span id="adminBellBadge" class="notif-dot">0</span>
         </button>
         <button class="icon-btn" id="langToggle" style="width:auto;padding:0 10px;font-size:0.78rem;">EN</button>
@@ -394,6 +372,12 @@
 
     <!-- 1. HOME VIEW -->
     <section id="homeView" class="view active">
+      <!-- Anti-Scam Warning -->
+      <div class="scam-warning">
+        <span>⚠️</span>
+        <span>ማስጠንቀቂያ፡ ሥራ ለማግኘት ቅድሚያ ገንዘብ አይክፈሉ! አጠራጣሪ ፖስት ካዩ ሪፖርት ያድርጉ።</span>
+      </div>
+
       <div class="dual-cards">
         <div class="action-card card-seeker" onclick="openJobsList()">
           <div class="ac-icon">📱</div>
@@ -556,11 +540,10 @@
 
     <!-- 5. SETTINGS / ADMIN VIEW -->
     <section id="settingsView" class="view">
-      <div class="card">
-        <h2 style="color:var(--blue);margin-top:0;">⚙️ ቅንብሮች እና ቁጥጥር / Settings</h2>
-        <button class="btn btn-primary" id="adminLoginBtn">🔒 Admin Dashboard ክፈት</button>
-
-        <div id="adminPanel" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
+      <!-- Admin Section: ONLY visible & usable when logged in with Admin Google Account -->
+      <div class="card" id="adminCardContainer" style="display:none;">
+        <h2 style="color:var(--blue);margin-top:0;">🛡️ Admin Dashboard</h2>
+        <div id="adminPanel">
           <!-- 5+ Report Alert Banner for Admin -->
           <div id="adminReportAlertBanner" class="alert-banner">
             <div>
@@ -573,10 +556,6 @@
           <!-- Stats Grid -->
           <div class="stat-grid">
             <div class="stat-card">
-              <div class="stat-num" id="statUsers">0</div>
-              <div class="stat-lbl">👥 ተጠቃሚዎች</div>
-            </div>
-            <div class="stat-card">
               <div class="stat-num" id="statPosts">0</div>
               <div class="stat-lbl">💼 ፖስቶች</div>
             </div>
@@ -584,37 +563,29 @@
               <div class="stat-num" id="statReports" style="color:var(--warn);">0</div>
               <div class="stat-lbl">🚩 ሪፖርቶች</div>
             </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statAds" style="color:var(--green);">0</div>
+              <div class="stat-lbl">📢 ማስታወቂያ</div>
+            </div>
           </div>
-
-          <div id="adminStats" style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;text-align:center;"></div>
 
           <div class="btn-row">
             <button class="btn btn-report" onclick="window.adminOnlyReported=true; window.renderAll();">🚩 ሪፖርት የተደረጉ</button>
             <button class="btn btn-share" onclick="window.adminOnlyReported=false; window.renderAll();">ሁሉንም አሳይ</button>
-            <button class="btn btn-del" onclick="window.isAdmin=false; document.getElementById('adminPanel').style.display='none'; window.renderAll();">ውጣ</button>
-          </div>
-
-          <!-- Change Admin PIN -->
-          <div class="admin-box">
-            <h3>🔑 የባለቤት ፓስወርድ / PIN መቀየሪያ</h3>
-            <label>አዲስ PIN / ፓስወርድ</label>
-            <input type="password" id="newAdminPinInput" placeholder="አዲስ ሚስጥር ቁጥር ያስገቡ" />
-            <button class="btn btn-primary" style="margin-top:8px;padding:9px;" onclick="changeAdminPin()">ፓስወርድ ቀይር</button>
-            <div class="status" id="pinStatus"></div>
           </div>
 
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.6.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.7.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">5.0.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 5.1.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
             <div class="status" id="updateAdminStatus"></div>
           </div>
 
-          <!-- Ads Manager (10 seconds per ad, multiple photos/videos) -->
+          <!-- Ads Manager -->
           <div class="admin-box">
             <h3>📢 የማስታወቂያ መልቀቂያ (Ads Manager - ለአንድ ማስታወቂያ 10 ሰከንድ)</h3>
             <form id="adForm">
@@ -637,8 +608,18 @@
         </div>
       </div>
 
+      <!-- Privacy Policy & Terms Card -->
+      <div class="card">
+        <h3 style="margin:0 0 8px;color:var(--blue);">📜 የግላዊነት ፖሊሲ እና የአጠቃቀም ደንብ (Privacy & Terms)</h3>
+        <div class="privacy-text">
+          • በ<strong>ETHIO WORK</strong> ላይ የሚያስገቡት ስልክ ቁጥር፣ ስም እና አካባቢ የሚቀመጠው የስራ ፈላጊዎች እና አሰሪዎች በቀጥታ እንዲገናኙ ለማድረግ ብቻ ነው።<br>
+          • የግል መለያ መረጃዎ (ኢሜይል እና Profile) ለሌሎች ተጠቃሚዎች አይጋራም።<br>
+          • <strong>ማስጠንቀቂያ፡</strong> ሥራ ለማግኘት ለማንም ሰው ቅድሚያ ገንዘብ አይክፈሉ። ማንኛውም አጠራጣሪ ፖስት ሲያዩ ሪፖርት ያድርጉ።
+        </div>
+      </div>
+
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.6</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v5.0</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -649,7 +630,7 @@
   <!-- 6. TIKTOK-STYLE VIDEOS / REELS VIEW -->
   <section id="videosView" class="reels-view"></section>
 
-  <!-- Shared Long Press Bottom Sheet (for Home Screen, My Jobs & Videos) -->
+  <!-- Shared Long Press Bottom Sheet -->
   <div id="reelSheetBackdrop" class="reel-sheet-backdrop" onclick="closeReelSheet()">
     <div class="reel-sheet" onclick="event.stopPropagation()">
       <div class="reel-sheet-handle"></div>
@@ -703,6 +684,23 @@
   const googleProvider = new GoogleAuthProvider();
   window.currentUser = null;
 
+  // XSS Protection: ማንኛውንም ከተጠቃሚ የመጣ ጽሁፍ ኮድ ሳይሆን ንጹህ ጽሁፍ ያደርጋል
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url) {
+    if (!url) return "";
+    const s = String(url).trim();
+    if (/^(https?:\/\/|tel:|mailto:)/i.test(s)) return s;
+    return "";
+  }
+
   const CLOUDINARY_CLOUD_NAME = "iess2oow";
   const CLOUDINARY_UPLOAD_PRESET = "ethio_work";
 
@@ -716,12 +714,12 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "4.6.0";
-  const PAGE_SIZE = 15; // በአንድ ጊዜ የሚጫኑ ፖስቶች ብዛት (ፍጥነትና ኢንተርኔት ለመቆጠብ)
+  const APP_VERSION = "5.0.0";
+  const ADMIN_EMAIL = "worknehzemenu21@gmail.com";
+  const PAGE_SIZE = 15;
   const REPORT_ALERT_LIMIT = 5;
-  let currentAdminPin = "1234";
+
   let latestUpdateInfo = { version: APP_VERSION, message: "" };
-  let totalUsersCount = 0;
   let allAds = [];
   let currentAdIndex = 0;
   let currentAdMediaIndex = 0;
@@ -731,13 +729,12 @@
   let currentReelItems = [];
   let longPressTimer = null;
 
-  // Pagination state
   let allPosts = [];
   let lastVisibleDoc = null;
   let hasMorePosts = true;
   let isLoadingMore = false;
 
-  window.isAdmin = false;
+  let isAdminUser = false;
   window.adminOnlyReported = false;
   window.selectedCategory = "";
 
@@ -747,31 +744,18 @@
     localStorage.setItem("ethio_work_owner_id", myOwnerId);
   }
 
-  // Register unique guest user for Admin user count
-  setDoc(doc(db, "users", myOwnerId), {
-    ownerId: myOwnerId,
-    lastSeen: serverTimestamp()
-  }, { merge: true }).catch(() => {});
-
-  // Listen to Users count
-  onSnapshot(collection(db, "users"), (snap) => {
-    totalUsersCount = snap.size;
-    if (window.isAdmin) window.renderAll();
-  });
-
-  // Listen to App Config (Dynamic Admin PIN & Update Center)
+  // Listen to App Config (Update Center only — NO PIN exposed!)
   onSnapshot(doc(db, "settings", "app_config"), (snap) => {
     if (snap.exists()) {
       const cfg = snap.data();
-      if (cfg.adminPin) currentAdminPin = String(cfg.adminPin);
       if (cfg.latestVersion) {
         latestUpdateInfo = {
-          version: cfg.latestVersion,
-          message: cfg.updateMessage || "አዲስ ስሪት ዝግጁ ነው!"
+          version: String(cfg.latestVersion),
+          message: String(cfg.updateMessage || "አዲስ ስሪት ዝግጁ ነው!")
         };
         document.getElementById("currVerLabel").textContent = APP_VERSION;
-        if (cfg.latestVersion !== APP_VERSION) {
-          document.getElementById("updateBannerTitle").textContent = `🔄 አዲስ አፕዴት አለ! (v${cfg.latestVersion})`;
+        if (latestUpdateInfo.version !== APP_VERSION) {
+          document.getElementById("updateBannerTitle").textContent = `🔄 አዲስ አፕዴት አለ! (v${latestUpdateInfo.version})`;
           document.getElementById("updateBannerMsg").textContent = latestUpdateInfo.message;
           document.getElementById("updateBanner").classList.add("show");
         } else {
@@ -786,27 +770,8 @@
     window.location.reload(true);
   };
 
-  window.changeAdminPin = async () => {
-    const newPin = document.getElementById("newAdminPinInput").value.trim();
-    const st = document.getElementById("pinStatus");
-    if (newPin.length < 4) {
-      st.style.color = "#dc2626";
-      st.textContent = "ቢያንስ 4 ፊደል/ቁጥር ያስገቡ!";
-      return;
-    }
-    try {
-      await setDoc(doc(db, "settings", "app_config"), { adminPin: newPin }, { merge: true });
-      currentAdminPin = newPin;
-      document.getElementById("newAdminPinInput").value = "";
-      st.style.color = "#15803d";
-      st.textContent = "✅ ፓስወርድ በተሳካ ሁኔታ ተቀይሯል!";
-    } catch (err) {
-      st.style.color = "#dc2626";
-      st.textContent = "❌ " + err.message;
-    }
-  };
-
   window.publishUpdateNotice = async () => {
+    if (!isAdminUser) return;
     const ver = document.getElementById("newUpdateVersion").value.trim();
     const msg = document.getElementById("newUpdateMsg").value.trim();
     const st = document.getElementById("updateAdminStatus");
@@ -829,7 +794,6 @@
     }
   };
 
-  // Time Ago helper (Amharic)
   function formatTimeAgo(ts) {
     let dateObj = null;
     if (!ts) return "አሁን";
@@ -837,7 +801,6 @@
     else if (ts.seconds) dateObj = new Date(ts.seconds * 1000);
     else if (ts instanceof Date) dateObj = ts;
     else dateObj = new Date(ts);
-
     if (!dateObj || isNaN(dateObj.getTime())) return "አሁን";
 
     const diffSec = Math.floor((Date.now() - dateObj.getTime()) / 1000);
@@ -852,12 +815,11 @@
     return `ከ ${diffMon} ወር በፊት`;
   }
 
-  // Update Admin Bell Badge & Alert Banner for 5+ reports
   function updateAdminReportNotifications() {
     const highReportedPosts = allPosts.filter(p => (p.reportCount || 0) >= REPORT_ALERT_LIMIT);
     const bellBadge = document.getElementById("adminBellBadge");
     if (bellBadge) {
-      if (highReportedPosts.length > 0) {
+      if (isAdminUser && highReportedPosts.length > 0) {
         bellBadge.textContent = highReportedPosts.length;
         bellBadge.classList.add("show");
       } else {
@@ -867,7 +829,7 @@
     const alertBanner = document.getElementById("adminReportAlertBanner");
     const alertTitle = document.getElementById("adminReportAlertTitle");
     if (alertBanner && alertTitle) {
-      if (window.isAdmin && highReportedPosts.length > 0) {
+      if (isAdminUser && highReportedPosts.length > 0) {
         alertTitle.textContent = `🚨 ${highReportedPosts.length} ፖስት/ቪዲዮ ከ${REPORT_ALERT_LIMIT}+ ሪፖርት ደርሶታል!`;
         alertBanner.classList.add("show");
       } else {
@@ -876,22 +838,16 @@
     }
   }
 
-  // Update Location Dropdown options dynamically from loaded posts
   function updateLocationFilterOptions() {
     const sel = document.getElementById("locationFilter");
     if (!sel) return;
     const prev = sel.value;
-    const locs = [...new Set(
-      allPosts
-        .map(p => (p.location || "").trim())
-        .filter(Boolean)
-    )].sort();
+    const locs = [...new Set(allPosts.map(p => (p.location || "").trim()).filter(Boolean))].sort();
     sel.innerHTML = `<option value="">📍 ሁሉም አካባቢዎች (All Locations)</option>` +
-      locs.map(l => `<option value="${l}">${l}</option>`).join("");
+      locs.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
     if (locs.includes(prev)) sel.value = prev;
   }
 
-  // Download Media (Image/Video) OR Post Details (.txt) directly to device
   async function triggerFileDownload(url, filename) {
     try {
       const res = await fetch(url);
@@ -906,15 +862,21 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
     } catch {
-      window.open(url, "_blank");
+      window.open(safeUrl(url), "_blank");
     }
   }
 
-  window.downloadMediaUrl = async (url, title, type) => {
-    if (!url) return;
-    const safeName = (title || "ethio_work").replace(/[^\w\u1200-\u137F]+/g, "_").slice(0, 30);
-    const ext = type === "video" ? "mp4" : "jpg";
-    await triggerFileDownload(url, `${safeName}.${ext}`);
+  window.downloadMediaById = async (kind, id, idx = 0) => {
+    if (kind === "post") {
+      await window.downloadPost(id);
+      return;
+    }
+    const ad = allAds.find(x => x.id === id);
+    if (!ad) return;
+    const m = getAdMediaList(ad)[idx];
+    if (!m || !m.url) return;
+    const safeName = (ad.title || "ethio_work").replace(/[^\w\u1200-\u137F]+/g, "_").slice(0, 30);
+    await triggerFileDownload(m.url, `${safeName}.${m.type === "video" ? "mp4" : "jpg"}`);
   };
 
   window.downloadPost = async (id) => {
@@ -922,8 +884,7 @@
     if (!p) return;
     const safeName = (p.title || "ethio_work_job").replace(/[^\w\u1200-\u137F]+/g, "_").slice(0, 30);
     if (p.mediaUrl) {
-      const ext = p.mediaType === "video" ? "mp4" : "jpg";
-      await triggerFileDownload(p.mediaUrl, `${safeName}.${ext}`);
+      await triggerFileDownload(p.mediaUrl, `${safeName}.${p.mediaType === "video" ? "mp4" : "jpg"}`);
     } else {
       const content = [
         "ETHIO WORK - የስራ መረጃ",
@@ -949,15 +910,14 @@
     }
   };
 
-  // Rotating Sponsored Ads
   function formatAdLink(link) {
     if (!link) return "";
-    link = link.trim();
+    link = String(link).trim();
     if (/^https?:\/\//i.test(link)) return link;
-    if (link.startsWith("@")) return `https://t.me/${link.slice(1)}`;
+    if (link.startsWith("@")) return `https://t.me/${encodeURIComponent(link.slice(1))}`;
     const digits = link.replace(/\D/g, "");
-    if (digits.length >= 9 && !/[a-zA-Z]/.test(link)) return `tel:${link}`;
-    return `https://${link}`;
+    if (digits.length >= 9 && !/[a-zA-Z]/.test(link)) return `tel:${digits}`;
+    return safeUrl(`https://${link}`);
   }
 
   function getAdMediaList(ad) {
@@ -979,10 +939,11 @@
     const currMedia = mediaList[currentAdMediaIndex];
 
     const href = formatAdLink(ad.link || "");
-    const mediaHtml = currMedia
+    const mediaSrc = currMedia ? safeUrl(currMedia.url) : "";
+    const mediaHtml = mediaSrc
       ? (currMedia.type === "video"
-          ? `<div class="ad-media"><video src="${currMedia.url}" autoplay muted loop playsinline></video></div>`
-          : `<div class="ad-media"><img src="${currMedia.url}" alt="Ad" /></div>`)
+          ? `<div class="ad-media"><video src="${esc(mediaSrc)}" autoplay muted loop playsinline></video></div>`
+          : `<div class="ad-media"><img src="${esc(mediaSrc)}" alt="Ad" /></div>`)
       : "";
     const dotsHtml = allAds.length > 1
       ? `<div class="ad-dots">${allAds.map((_, i) => `<span class="ad-dot ${i === currentAdIndex ? "active" : ""}"></span>`).join("")}</div>`
@@ -999,10 +960,10 @@
         ${mediaHtml}
         <div class="ad-body">
           <div>
-            <div class="ad-title">${ad.title || ""}</div>
-            ${ad.desc ? `<div class="ad-desc">${ad.desc}</div>` : ""}
+            <div class="ad-title">${esc(ad.title || "")}</div>
+            ${ad.desc ? `<div class="ad-desc">${esc(ad.desc)}</div>` : ""}
           </div>
-          ${href ? `<a class="btn btn-green" target="_blank" href="${href}" style="white-space:nowrap;">ይመልከቱ →</a>` : ""}
+          ${href ? `<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="${esc(href)}" style="white-space:nowrap;">ይመልከቱ →</a>` : ""}
         </div>
         ${dotsHtml}
       </div>
@@ -1012,7 +973,6 @@
   function startAdRotation() {
     if (adTimer) clearInterval(adTimer);
     if (adMediaTimer) clearInterval(adMediaTimer);
-
     adTimer = setInterval(() => {
       if (allAds.length > 1) {
         currentAdIndex = (currentAdIndex + 1) % allAds.length;
@@ -1020,11 +980,9 @@
         renderAdBanner();
       }
     }, 10000);
-
     adMediaTimer = setInterval(() => {
       if (!allAds.length) return;
-      const ad = allAds[currentAdIndex];
-      const mediaList = getAdMediaList(ad);
+      const mediaList = getAdMediaList(allAds[currentAdIndex]);
       if (mediaList.length > 1) {
         currentAdMediaIndex = (currentAdMediaIndex + 1) % mediaList.length;
         renderAdBanner();
@@ -1033,7 +991,7 @@
   }
 
   window.deleteAd = async (id) => {
-    if (!window.isAdmin) return;
+    if (!isAdminUser) return;
     if (!confirm("ይህን ማስታወቂያ ማጥፋት ይፈልጋሉ?")) return;
     await deleteDoc(doc(db, "ads", id));
   };
@@ -1046,8 +1004,8 @@
           const cnt = getAdMediaList(a).length;
           return `
           <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 9px;margin-top:6px;font-size:0.82rem;">
-            <span><strong>${a.title}</strong> ${cnt > 1 ? `<small style="color:#0b4db8;">(${cnt} ፎቶ/ቪዲዮ)</small>` : ""} ${a.link ? `<br><small style="color:#64748b;">${a.link}</small>` : ""}</span>
-            <button class="btn btn-del" onclick="deleteAd('${a.id}')">🗑️</button>
+            <span><strong>${esc(a.title)}</strong> ${cnt > 1 ? `<small style="color:#0b4db8;">(${cnt} ፎቶ/ቪዲዮ)</small>` : ""} ${a.link ? `<br><small style="color:#64748b;">${esc(a.link)}</small>` : ""}</span>
+            <button class="btn btn-del" onclick="deleteAd('${esc(a.id)}')">🗑️</button>
           </div>
         `;
         }).join("")
@@ -1056,6 +1014,7 @@
 
   document.getElementById("adForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!isAdminUser) return;
     const btn = document.getElementById("adSubmitBtn");
     const st = document.getElementById("adStatusMsg");
     btn.disabled = true;
@@ -1101,7 +1060,10 @@
     currentAdMediaIndex = 0;
     renderAdBanner();
     startAdRotation();
-    if (window.isAdmin) renderAdminAds();
+    if (isAdminUser) {
+      renderAdminAds();
+      document.getElementById("statAds").textContent = allAds.length;
+    }
   });
 
   // Load saved profile from localStorage immediately
@@ -1110,7 +1072,6 @@
   document.getElementById("profPhone").value = savedProf.phone || "";
   document.getElementById("profLoc").value = savedProf.location || "";
 
-  // Save Profile (to Firestore when logged in + localStorage backup)
   window.saveProfile = async () => {
     const prof = {
       name: document.getElementById("profName").value.trim(),
@@ -1139,7 +1100,6 @@
     st.textContent = "✅ መረጃው ተቀምጧል!";
   };
 
-  // Google Sign-In / Sign-Out
   window.signInWithGoogle = async () => {
     try {
       await signInWithPopup(auth, googleProvider);
@@ -1153,22 +1113,28 @@
     await signOut(auth);
   };
 
-  // Listen to Auth State Changes (auto-updates myOwnerId & restores Profile from Firestore!)
+  // Auth State + Admin verification strictly by verified Google email (protected by Firestore Rules)
   onAuthStateChanged(auth, async (user) => {
     window.currentUser = user;
+    isAdminUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+
     const outBox = document.getElementById("authLoggedOut");
     const inBox = document.getElementById("authLoggedIn");
+    const adminCard = document.getElementById("adminCardContainer");
+    const adminQuickBtn = document.getElementById("adminQuickBtn");
+
+    if (adminCard) adminCard.style.display = isAdminUser ? "block" : "none";
+    if (adminQuickBtn) adminQuickBtn.style.display = isAdminUser ? "inline-flex" : "none";
 
     if (user) {
       myOwnerId = user.uid;
       if (outBox) outBox.style.display = "none";
       if (inBox) inBox.style.display = "block";
       const photoEl = document.getElementById("authUserPhoto");
-      if (photoEl) photoEl.src = user.photoURL || "";
+      if (photoEl) photoEl.src = safeUrl(user.photoURL) || "";
       document.getElementById("authUserName").textContent = user.displayName || "ተጠቃሚ";
       document.getElementById("authUserEmail").textContent = user.email || "";
 
-      // 🔥 PROFILE CLOUD SYNC: ስልክ ቢቀይርም ስም፣ ስልክ እና አካባቢ ከFirestore ይመለሳሉ!
       try {
         const userRef = doc(db, "users", user.uid);
         const snap = await getDoc(userRef);
@@ -1181,9 +1147,7 @@
           if (restoredPhone) document.getElementById("profPhone").value = restoredPhone;
           if (restoredLoc) document.getElementById("profLoc").value = restoredLoc;
           localStorage.setItem("ethio_work_profile", JSON.stringify({
-            name: restoredName,
-            phone: restoredPhone,
-            location: restoredLoc
+            name: restoredName, phone: restoredPhone, location: restoredLoc
           }));
         } else if (!document.getElementById("profName").value && user.displayName) {
           document.getElementById("profName").value = user.displayName;
@@ -1197,6 +1161,11 @@
       } catch (err) {
         console.error("Profile sync error:", err);
       }
+
+      if (isAdminUser) {
+        renderAdminAds();
+        document.getElementById("statAds").textContent = allAds.length;
+      }
     } else {
       myOwnerId = localStorage.getItem("ethio_work_owner_id") || myOwnerId;
       if (outBox) outBox.style.display = "block";
@@ -1205,7 +1174,6 @@
     if (typeof window.renderAll === "function") window.renderAll();
   });
 
-  // Navigation
   window.switchView = (viewId) => {
     closeReelSheet();
     const rv = document.getElementById("videosView");
@@ -1221,34 +1189,26 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // TikTok-Style Videos Feed + Shared Long Press Bottom Sheet
   function buildReelsItems() {
     const items = [];
     allAds.forEach(a => {
-      getAdMediaList(a).forEach(m => {
-        if (m.type === "video" && m.url) {
+      getAdMediaList(a).forEach((m, idx) => {
+        if (m.type === "video" && safeUrl(m.url)) {
           items.push({
-            kind: "ad",
-            id: a.id,
-            badge: "📢 ማስታወቂያ",
-            title: a.title || "",
-            desc: a.desc || "",
-            videoUrl: m.url,
-            link: formatAdLink(a.link || "")
+            kind: "ad", id: a.id, mediaIdx: idx,
+            badge: "📢 ማስታወቂያ", title: a.title || "", desc: a.desc || "",
+            videoUrl: safeUrl(m.url), link: formatAdLink(a.link || "")
           });
         }
       });
     });
     allPosts.forEach(p => {
-      if (p.mediaType === "video" && p.mediaUrl) {
+      if (p.mediaType === "video" && safeUrl(p.mediaUrl)) {
         items.push({
-          kind: "post",
-          id: p.id,
+          kind: "post", id: p.id, mediaIdx: 0,
           badge: `${p.verified ? "✅ የተረጋገጠ • " : ""}💼 ${p.category || "ስራ"} • ${p.location || ""}`,
-          title: p.title || "",
-          desc: p.description || "",
-          videoUrl: p.mediaUrl,
-          timeAgo: formatTimeAgo(p.createdAt)
+          title: p.title || "", desc: p.description || "",
+          videoUrl: safeUrl(p.mediaUrl), timeAgo: formatTimeAgo(p.createdAt)
         });
       }
     });
@@ -1258,21 +1218,21 @@
   window.openPostSheet = (id) => {
     const p = allPosts.find(x => x.id === id);
     if (!p) return;
-    const cleanPhone = (p.phone || "").replace(/\D/g, "");
+    const cleanPhone = String(p.phone || "").replace(/\D/g, "");
     const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
+    const tgClean = String(p.telegram || "").replace(/[^a-zA-Z0-9_]/g, "");
 
     document.getElementById("reelSheetHeader").textContent = p.title || "አማራጮች";
     document.getElementById("reelSheetDesc").textContent = `${p.location || ""} • ${formatTimeAgo(p.createdAt)}`;
 
     document.getElementById("reelSheetActions").innerHTML = `
-      <a class="btn btn-call" href="tel:${p.phone || ""}"><span>📞</span><span>ይደውሉ</span></a>
-      <a class="btn btn-wa" target="_blank" href="https://wa.me/${waPhone}"><span>💬</span><span>WhatsApp</span></a>
-      ${p.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${p.telegram}"><span>✈️</span><span>Telegram</span></a>` : ""}
-      <button class="btn btn-dl" onclick="downloadPost('${p.id}'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
-      <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${p.id}');"><span>🔗</span><span>አጋራ</span></button>
-      <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${p.id}');"><span>🚩</span><span>ሪፖርት</span></button>
+      <a class="btn btn-call" href="tel:${esc(cleanPhone)}"><span>📞</span><span>ይደውሉ</span></a>
+      <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(waPhone)}"><span>💬</span><span>WhatsApp</span></a>
+      ${tgClean ? `<a class="btn btn-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tgClean)}"><span>✈️</span><span>Telegram</span></a>` : ""}
+      <button class="btn btn-dl" onclick="downloadPost('${esc(p.id)}'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
+      <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${esc(p.id)}');"><span>🔗</span><span>አጋራ</span></button>
+      <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${esc(p.id)}');"><span>🚩</span><span>ሪፖርት</span></button>
     `;
-
     document.getElementById("reelSheetBackdrop").classList.add("show");
   };
 
@@ -1285,26 +1245,19 @@
     }
     document.getElementById("reelSheetHeader").textContent = it.title || "አማራጮች";
     document.getElementById("reelSheetDesc").textContent = it.desc || "";
-    const safeUrl = (it.videoUrl || "").replace(/'/g, "\\'");
-    const safeTitle = (it.title || "ethio_work").replace(/'/g, "\\'");
     document.getElementById("reelSheetActions").innerHTML = `
-      ${it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}"><span>🔗</span><span>ይመልከቱ</span></a>` : ""}
-      <button class="btn btn-dl" onclick="downloadMediaUrl('${safeUrl}', '${safeTitle}', 'video'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
+      ${it.link ? `<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="${esc(it.link)}"><span>🔗</span><span>ይመልከቱ</span></a>` : ""}
+      <button class="btn btn-dl" onclick="downloadMediaById('ad', '${esc(it.id)}', ${it.mediaIdx || 0}); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
     `;
     document.getElementById("reelSheetBackdrop").classList.add("show");
   };
 
-  window.closeReelSheet = () => {
-    document.getElementById("reelSheetBackdrop").classList.remove("show");
-  };
+  window.closeReelSheet = () => document.getElementById("reelSheetBackdrop").classList.remove("show");
 
   window.openVideosFeed = () => {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    document.querySelectorAll(".nav-item").forEach(n => {
-      n.classList.toggle("active", n.dataset.view === "videosView");
-    });
-    const wrap = document.getElementById("videosView");
-    wrap.classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.view === "videosView"));
+    document.getElementById("videosView").classList.add("active");
     renderVideosFeed();
   };
 
@@ -1315,14 +1268,13 @@
       wrap.innerHTML = `<div class="reel-empty">🎬 እስካሁን ምንም ቪዲዮ አልተለቀቀም።<br><br>ስራ ወይም ማስታወቂያ ሲለቁ ቪዲዮ ከጨመሩ እዚህ እንደ TikTok ይታያል!</div>`;
       return;
     }
-
     wrap.innerHTML = currentReelItems.map((it, idx) => `
       <div class="reel-item" data-idx="${idx}">
-        <video src="${it.videoUrl}" loop playsinline controls preload="metadata"></video>
+        <video src="${esc(it.videoUrl)}" loop playsinline controls preload="metadata"></video>
         <div class="reel-overlay">
-          <span class="reel-tag">${it.badge}${it.timeAgo ? ` • 🕒 ${it.timeAgo}` : ""}</span>
-          <div class="reel-title">${it.title}</div>
-          <div class="reel-desc">${it.desc}</div>
+          <span class="reel-tag">${esc(it.badge)}${it.timeAgo ? ` • 🕒 ${esc(it.timeAgo)}` : ""}</span>
+          <div class="reel-title">${esc(it.title)}</div>
+          <div class="reel-desc">${esc(it.desc)}</div>
           <div class="reel-hint">
             <span>ለአማራጮች ቪዲዮውን ተጭነው ይያዙ</span>
             <button class="reel-more-btn" onclick="openReelSheet(${idx})">⋯ አማራጮች</button>
@@ -1341,31 +1293,22 @@
         }, 500);
       };
       const cancel = () => clearTimeout(longPressTimer);
-
       el.addEventListener("touchstart", start, { passive: true });
       el.addEventListener("touchend", cancel);
       el.addEventListener("touchmove", cancel);
       el.addEventListener("mousedown", start);
       el.addEventListener("mouseup", cancel);
       el.addEventListener("mouseleave", cancel);
-      el.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        window.openReelSheet(idx);
-      });
+      el.addEventListener("contextmenu", (e) => { e.preventDefault(); window.openReelSheet(idx); });
     });
 
     if (reelObserver) reelObserver.disconnect();
     reelObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        const vid = entry.target;
-        if (entry.isIntersecting) {
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
+        if (entry.isIntersecting) entry.target.play().catch(() => {});
+        else entry.target.pause();
       });
     }, { root: wrap, threshold: 0.65 });
-
     wrap.querySelectorAll("video").forEach(v => reelObserver.observe(v));
   }
 
@@ -1397,29 +1340,10 @@
     document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
   };
   document.getElementById("homeSearchInput").addEventListener("input", () => window.renderAll());
+  document.getElementById("adminQuickBtn").addEventListener("click", () => {
+    if (isAdminUser) window.switchView("settingsView");
+  });
 
-  // Admin Login
-  function openAdmin() {
-    window.switchView("settingsView");
-    if (!window.isAdmin) {
-      const pin = prompt("የAdmin ይለፍ ቃል (PIN) ያስገቡ:");
-      if (pin === currentAdminPin) {
-        window.isAdmin = true;
-        document.getElementById("adminPanel").style.display = "block";
-        window.renderAll();
-        renderAdminAds();
-      } else if (pin !== null) {
-        alert("የተሳሳተ የይለፍ ቃል!");
-      }
-    } else {
-      document.getElementById("adminPanel").style.display = "block";
-      renderAdminAds();
-    }
-  }
-  document.getElementById("adminLoginBtn").addEventListener("click", openAdmin);
-  document.getElementById("adminQuickBtn").addEventListener("click", openAdmin);
-
-  // Language Quick Toggle
   let lang = "am";
   document.getElementById("langToggle").addEventListener("click", () => {
     lang = lang === "am" ? "en" : "am";
@@ -1427,7 +1351,6 @@
     document.getElementById("heroSubAm").textContent = lang === "am" ? "ስራ ይፈልጉ፣ ስራ ይስጡ!" : "Find or Offer Work!";
   });
 
-  // Update Checker
   document.getElementById("checkUpdateBtn").addEventListener("click", () => {
     if (latestUpdateInfo.version !== APP_VERSION) {
       if (confirm(`አዲስ አፕዴት አለ (v${latestUpdateInfo.version})!\n${latestUpdateInfo.message}\n\nአሁን ማደስ ይፈልጋሉ?`)) {
@@ -1439,7 +1362,6 @@
     }
   });
 
-  // Form Submit (Create / Admin Update)
   const form = document.getElementById("postForm");
   const statusMsg = document.getElementById("statusMsg");
   const submitBtn = document.getElementById("submitBtn");
@@ -1478,7 +1400,7 @@
       }
 
       if (editId) {
-        if (!window.isAdmin) throw new Error("ማስተካከል የሚችለው አድሚኑ ብቻ ነው!");
+        if (!isAdminUser) throw new Error("ማስተካከል የሚችለው አድሚኑ ብቻ ነው!");
         await updateDoc(doc(db, "posts", editId), payload);
         statusMsg.textContent = "✅ ፖስቱ ተስተካክሏል!";
       } else {
@@ -1502,9 +1424,8 @@
     }
   });
 
-  // Admin-Only Edit / Delete Actions
   window.startEdit = (id) => {
-    if (!window.isAdmin) return;
+    if (!isAdminUser) return;
     const p = allPosts.find(x => x.id === id);
     if (!p) return;
     document.getElementById("editPostId").value = p.id;
@@ -1521,7 +1442,7 @@
   };
 
   window.toggleVerifyPost = async (id, currentState) => {
-    if (!window.isAdmin) return;
+    if (!isAdminUser) return;
     await updateDoc(doc(db, "posts", id), { verified: !currentState });
     const p = allPosts.find(x => x.id === id);
     if (p) p.verified = !currentState;
@@ -1529,7 +1450,7 @@
   };
 
   window.clearReports = async (id) => {
-    if (!window.isAdmin) return;
+    if (!isAdminUser) return;
     await updateDoc(doc(db, "posts", id), { reportCount: 0 });
     const p = allPosts.find(x => x.id === id);
     if (p) p.reportCount = 0;
@@ -1537,7 +1458,7 @@
   };
 
   window.deletePost = async (id) => {
-    if (!window.isAdmin) return;
+    if (!isAdminUser) return;
     if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
     await deleteDoc(doc(db, "posts", id));
     allPosts = allPosts.filter(x => x.id !== id);
@@ -1562,48 +1483,48 @@
   };
 
   function postCardHtml(p, forceAdminMode = false) {
-    const isAdminView = forceAdminMode === true;
-    const mediaHtml = p.mediaUrl
+    const isAdminView = forceAdminMode === true && isAdminUser;
+    const mUrl = safeUrl(p.mediaUrl);
+    const mediaHtml = mUrl
       ? (p.mediaType === "video"
-          ? `<div class="post-media"><video src="${p.mediaUrl}" controls></video></div>`
-          : `<div class="post-media"><img src="${p.mediaUrl}" alt="media" loading="lazy" /></div>`)
+          ? `<div class="post-media"><video src="${esc(mUrl)}" controls></video></div>`
+          : `<div class="post-media"><img src="${esc(mUrl)}" alt="media" loading="lazy" /></div>`)
       : "";
     const isHighReport = (p.reportCount || 0) >= REPORT_ALERT_LIMIT;
     const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅ የተረጋገጠ</span>` : "";
     const repBadge = (isAdminView && (p.reportCount || 0) > 0)
-      ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${p.reportCount} ሪፖርት</span>` : "";
+      ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${Number(p.reportCount)} ሪፖርት</span>` : "";
     const timeAgo = formatTimeAgo(p.createdAt);
 
-    // Edit እና Delete የሚታዩት Admin Dashboard ውስጥ ብቻ ነው!
     const controlsHtml = isAdminView ? `
       <div class="btn-row">
-        <button class="btn btn-verify" onclick="toggleVerifyPost('${p.id}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>
-        ${(p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${p.id}')">ሪፖርት አጽዳ</button>` : ""}
-        <button class="btn btn-edit" onclick="startEdit('${p.id}')">✏️ Edit</button>
-        <button class="btn btn-del" onclick="deletePost('${p.id}')">🗑️ Delete</button>
+        <button class="btn btn-verify" onclick="toggleVerifyPost('${esc(p.id)}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>
+        ${(p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${esc(p.id)}')">ሪፖርት አጽዳ</button>` : ""}
+        <button class="btn btn-edit" onclick="startEdit('${esc(p.id)}')">✏️ Edit</button>
+        <button class="btn btn-del" onclick="deletePost('${esc(p.id)}')">🗑️ Delete</button>
       </div>
     ` : `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:0.74rem;color:#64748b;">
         <span>ለአማራጮች ፖስቱን ተጭነው ይያዙ</span>
-        <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${p.id}')">⋯ አማራጮች</button>
+        <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
       </div>
     `;
 
     return `
-      <div class="post-card ${isAdminView && isHighReport ? "high-report" : (isAdminView && (p.reportCount || 0) > 0 ? "reported" : "")}" data-post-id="${p.id}">
+      <div class="post-card ${isAdminView && isHighReport ? "high-report" : (isAdminView && (p.reportCount || 0) > 0 ? "reported" : "")}" data-post-id="${esc(p.id)}">
         <div class="post-header">
           <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-            <span class="badge">${p.category || ""}</span>
+            <span class="badge">${esc(p.category || "")}</span>
             ${verifiedBadge}
             ${repBadge}
           </div>
           <div class="post-meta">
-            <span>🕒 ${timeAgo}</span>
-            <span>📍 ${p.location || ""}</span>
+            <span>🕒 ${esc(timeAgo)}</span>
+            <span>📍 ${esc(p.location || "")}</span>
           </div>
         </div>
-        <div class="post-title">${p.title || ""}</div>
-        <div class="post-desc">${p.description || ""}</div>
+        <div class="post-title">${esc(p.title || "")}</div>
+        <div class="post-desc">${esc(p.description || "")}</div>
         ${mediaHtml}
         ${controlsHtml}
       </div>
@@ -1624,17 +1545,13 @@
         }, 500);
       };
       const cancel = () => clearTimeout(longPressTimer);
-
       el.addEventListener("touchstart", start, { passive: true });
       el.addEventListener("touchend", cancel);
       el.addEventListener("touchmove", cancel);
       el.addEventListener("mousedown", start);
       el.addEventListener("mouseup", cancel);
       el.addEventListener("mouseleave", cancel);
-      el.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        window.openPostSheet(id);
-      });
+      el.addEventListener("contextmenu", (e) => { e.preventDefault(); window.openPostSheet(id); });
     });
   }
 
@@ -1677,13 +1594,11 @@
     bindPostLongPress("myPostsList");
     updateLoadMoreButton();
 
-    if (window.isAdmin) {
+    if (isAdminUser) {
       const repCount = allPosts.filter(p => (p.reportCount || 0) > 0).length;
-      document.getElementById("statUsers").textContent = totalUsersCount;
       document.getElementById("statPosts").textContent = allPosts.length;
       document.getElementById("statReports").textContent = repCount;
-      document.getElementById("adminStats").innerHTML =
-        `ጠቅላላ ተጠቃሚዎች: <strong>${totalUsersCount}</strong> | የተጫኑ ፖስቶች: <strong>${allPosts.length}</strong> | ሪፖርቶች: <strong style="color:#d97706;">${repCount}</strong>`;
+      document.getElementById("statAds").textContent = allAds.length;
       const adminList = window.adminOnlyReported ? allPosts.filter(p => (p.reportCount || 0) > 0) : allPosts;
       document.getElementById("adminPostsList").innerHTML = adminList.length
         ? adminList.map(p => postCardHtml(p, true)).join("")
@@ -1691,14 +1606,9 @@
     }
   };
 
-  // 🔥 PAGINATION: የመጀመሪያዎቹን 15 ፖስቶች ብቻ ይጭናል (500+ ፖስቶች ቢኖሩም እንዳይዘገይ)
   async function loadInitialPosts() {
     try {
-      const q = query(
-        collection(db, "posts"),
-        orderBy("createdAt", "desc"),
-        limit(PAGE_SIZE)
-      );
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(PAGE_SIZE));
       const snap = await getDocs(q);
       allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       lastVisibleDoc = snap.docs[snap.docs.length - 1] || null;
@@ -1708,7 +1618,7 @@
     } catch (error) {
       console.error("Firestore error:", error);
       document.getElementById("homePostsList").innerHTML =
-        `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${error.message}</div>`;
+        `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${esc(error.message)}</div>`;
     }
   }
 
@@ -1717,12 +1627,7 @@
     isLoadingMore = true;
     updateLoadMoreButton();
     try {
-      const q = query(
-        collection(db, "posts"),
-        orderBy("createdAt", "desc"),
-        startAfter(lastVisibleDoc),
-        limit(PAGE_SIZE)
-      );
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"), startAfter(lastVisibleDoc), limit(PAGE_SIZE));
       const snap = await getDocs(q);
       const more = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       allPosts = [...allPosts, ...more];
@@ -1738,11 +1643,7 @@
   };
 
   loadInitialPosts();
-
-  // በየ 1 ደቂቃው የTime Ago ጽሁፍ በራሱ እንዲዘምን
-  setInterval(() => {
-    if (allPosts.length) window.renderAll();
-  }, 60000);
+  setInterval(() => { if (allPosts.length) window.renderAll(); }, 60000);
 </script>
 
 <script>
