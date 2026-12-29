@@ -305,13 +305,50 @@
       color: #fff;
     }
     .reel-title { font-size: 1.05rem; font-weight: 800; margin: 4px 0; }
-    .reel-desc { font-size: 0.85rem; opacity: 0.92; margin: 2px 0 8px; max-height: 54px; overflow: hidden; }
+    .reel-desc { font-size: 0.85rem; opacity: 0.92; margin: 2px 0 6px; max-height: 54px; overflow: hidden; }
     .reel-tag {
       display: inline-block; background: rgba(11,77,184,0.85); color: #fff;
       font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     }
     .reel-empty {
       color: #fff; text-align: center; padding: 40px 20px; font-size: 0.95rem;
+    }
+
+    /* TikTok-style Long Press Action Sheet */
+    .reel-hint {
+      font-size: 0.72rem; color: rgba(255,255,255,0.78);
+      margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .reel-more-btn {
+      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.35); color: #fff;
+      border-radius: 999px; padding: 5px 12px; font-size: 0.76rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .reel-sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62);
+      z-index: 300; display: none; align-items: flex-end; justify-content: center;
+    }
+    .reel-sheet-backdrop.show { display: flex; }
+    .reel-sheet {
+      background: #1e293b; color: #fff; width: 100%; max-width: 680px;
+      border-radius: 20px 20px 0 0; padding: 14px 16px 26px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.45);
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .reel-sheet-handle {
+      width: 42px; height: 4px; background: #64748b;
+      border-radius: 999px; margin: 0 auto 12px;
+    }
+    .reel-sheet-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .reel-sheet-grid .btn {
+      justify-content: center; padding: 11px 6px; font-size: 0.78rem;
+      flex-direction: column; gap: 3px; border-radius: 12px;
     }
   </style>
 </head>
@@ -538,8 +575,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.2.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.3.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.3.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.4.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -570,7 +607,7 @@
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.2</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.3</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -580,6 +617,17 @@
 
   <!-- 6. TIKTOK-STYLE VIDEOS / REELS VIEW -->
   <section id="videosView" class="reels-view"></section>
+
+  <!-- TikTok-style Long Press Bottom Sheet -->
+  <div id="reelSheetBackdrop" class="reel-sheet-backdrop" onclick="closeReelSheet()">
+    <div class="reel-sheet" onclick="event.stopPropagation()">
+      <div class="reel-sheet-handle"></div>
+      <div id="reelSheetHeader" style="font-size:0.95rem;font-weight:800;"></div>
+      <div id="reelSheetDesc" style="font-size:0.8rem;color:#cbd5e1;margin-top:3px;"></div>
+      <div id="reelSheetActions" class="reel-sheet-grid"></div>
+      <button class="btn btn-share" style="width:100%;justify-content:center;margin-top:12px;padding:10px;" onclick="closeReelSheet()">ዝጋ (Close)</button>
+    </div>
+  </div>
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
@@ -631,9 +679,9 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "4.2.0";
+  const APP_VERSION = "4.3.0";
   const REPORT_ALERT_LIMIT = 5;
-  let currentAdminPin = "1234"; // ከFirestore ሲመጣ በራሱ ይዘምናል
+  let currentAdminPin = "1234";
   let latestUpdateInfo = { version: APP_VERSION, message: "" };
   let totalUsersCount = 0;
   let allAds = [];
@@ -642,6 +690,8 @@
   let adTimer = null;
   let adMediaTimer = null;
   let reelObserver = null;
+  let currentReelItems = [];
+  let longPressTimer = null;
 
   window.isAdmin = false;
   window.adminOnlyReported = false;
@@ -736,7 +786,7 @@
     }
   };
 
-  // Time Ago helper (Amharic - supports Firestore Timestamp, seconds, Date, string)
+  // Time Ago helper (Amharic)
   function formatTimeAgo(ts) {
     let dateObj = null;
     if (!ts) return "አሁን";
@@ -856,7 +906,7 @@
     }
   };
 
-  // Rotating Sponsored Ads (10 seconds per ad, multiple photos/videos inside each ad)
+  // Rotating Sponsored Ads
   function formatAdLink(link) {
     if (!link) return "";
     link = link.trim();
@@ -940,6 +990,7 @@
   }
 
   window.deleteAd = async (id) => {
+    if (!window.isAdmin) return;
     if (!confirm("ይህን ማስታወቂያ ማጥፋት ይፈልጋሉ?")) return;
     await deleteDoc(doc(db, "ads", id));
   };
@@ -1029,6 +1080,7 @@
 
   // Navigation
   window.switchView = (viewId) => {
+    closeReelSheet();
     const rv = document.getElementById("videosView");
     if (rv) {
       rv.classList.remove("active");
@@ -1042,7 +1094,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // TikTok-Style Videos Feed (Posts are NOT auto-deleted; admin reviews 5+ reports)
+  // TikTok-Style Videos Feed + Long Press Bottom Sheet
   function buildReelsItems() {
     const items = [];
     allAds.forEach(a => {
@@ -1050,6 +1102,7 @@
         if (m.type === "video" && m.url) {
           items.push({
             kind: "ad",
+            id: a.id,
             badge: "📢 ማስታወቂያ",
             title: a.title || "",
             desc: a.desc || "",
@@ -1066,6 +1119,7 @@
         items.push({
           kind: "post",
           id: p.id,
+          ownerId: p.ownerId || "",
           badge: `${p.verified ? "✅ የተረጋገጠ • " : ""}💼 ${p.category || "ስራ"} • ${p.location || ""}`,
           title: p.title || "",
           desc: p.description || "",
@@ -1080,6 +1134,40 @@
     return items;
   }
 
+  window.openReelSheet = (index) => {
+    const it = currentReelItems[index];
+    if (!it) return;
+    document.getElementById("reelSheetHeader").textContent = it.title || "አማራጮች";
+    document.getElementById("reelSheetDesc").textContent = it.desc || "";
+
+    const safeUrl = (it.videoUrl || "").replace(/'/g, "\\'");
+    const safeTitle = (it.title || "ethio_work").replace(/'/g, "\\'");
+    const canManage = window.isAdmin || (it.ownerId && it.ownerId === myOwnerId);
+
+    document.getElementById("reelSheetActions").innerHTML = it.kind === "ad"
+      ? `
+        ${it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}"><span>🔗</span><span>ይመልከቱ</span></a>` : ""}
+        <button class="btn btn-dl" onclick="downloadMediaUrl('${safeUrl}', '${safeTitle}', 'video'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
+        ${window.isAdmin ? `<button class="btn btn-del" onclick="closeReelSheet(); deleteAd('${it.id}');"><span>🗑️</span><span>Delete</span></button>` : ""}
+      `
+      : `
+        <a class="btn btn-call" href="tel:${it.phone}"><span>📞</span><span>ይደውሉ</span></a>
+        <a class="btn btn-wa" target="_blank" href="https://wa.me/${it.waPhone}"><span>💬</span><span>WhatsApp</span></a>
+        ${it.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${it.telegram}"><span>✈️</span><span>Telegram</span></a>` : ""}
+        <button class="btn btn-dl" onclick="downloadPost('${it.id}'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
+        <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${it.id}');"><span>🚩</span><span>ሪፖርት</span></button>
+        <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${it.id}');"><span>🔗</span><span>አጋራ</span></button>
+        ${canManage ? `<button class="btn btn-edit" onclick="closeReelSheet(); startEdit('${it.id}');"><span>✏️</span><span>Edit</span></button>` : ""}
+        ${canManage ? `<button class="btn btn-del" onclick="closeReelSheet(); deletePost('${it.id}');"><span>🗑️</span><span>Delete</span></button>` : ""}
+      `;
+
+    document.getElementById("reelSheetBackdrop").classList.add("show");
+  };
+
+  window.closeReelSheet = () => {
+    document.getElementById("reelSheetBackdrop").classList.remove("show");
+  };
+
   window.openVideosFeed = () => {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.querySelectorAll(".nav-item").forEach(n => {
@@ -1092,40 +1180,49 @@
 
   function renderVideosFeed() {
     const wrap = document.getElementById("videosView");
-    const items = buildReelsItems();
-    if (!items.length) {
+    currentReelItems = buildReelsItems();
+    if (!currentReelItems.length) {
       wrap.innerHTML = `<div class="reel-empty">🎬 እስካሁን ምንም ቪዲዮ አልተለቀቀም።<br><br>ስራ ወይም ማስታወቂያ ሲለቁ ቪዲዮ ከጨመሩ እዚህ እንደ TikTok ይታያል!</div>`;
       return;
     }
 
-    wrap.innerHTML = items.map(it => {
-      const safeUrl = (it.videoUrl || "").replace(/'/g, "\\'");
-      const safeTitle = (it.title || "ethio_work").replace(/'/g, "\\'");
-      const actions = it.kind === "ad"
-        ? `
-          ${it.link ? `<a class="btn btn-green" target="_blank" href="${it.link}">ይመልከቱ →</a>` : ""}
-          <button class="btn btn-dl" onclick="downloadMediaUrl('${safeUrl}', '${safeTitle}', 'video')">⬇️ Download</button>
-        `
-        : `
-          <a class="btn btn-call" href="tel:${it.phone}">📞 ይደውሉ</a>
-          <a class="btn btn-wa" target="_blank" href="https://wa.me/${it.waPhone}">💬 WhatsApp</a>
-          ${it.telegram ? `<a class="btn btn-tg" target="_blank" href="https://t.me/${it.telegram}">✈️ Telegram</a>` : ""}
-          <button class="btn btn-dl" onclick="downloadPost('${it.id}')">⬇️ Download</button>
-          <button class="btn btn-report" onclick="reportPost('${it.id}')">🚩 ሪፖርት</button>
-          <button class="btn btn-share" onclick="sharePost('${it.id}')">🔗 አጋራ</button>
-        `;
-      return `
-        <div class="reel-item">
-          <video src="${it.videoUrl}" loop playsinline controls preload="metadata"></video>
-          <div class="reel-overlay">
-            <span class="reel-tag">${it.badge}${it.timeAgo ? ` • 🕒 ${it.timeAgo}` : ""}</span>
-            <div class="reel-title">${it.title}</div>
-            <div class="reel-desc">${it.desc}</div>
-            <div class="btn-row" style="margin-top:6px;">${actions}</div>
+    wrap.innerHTML = currentReelItems.map((it, idx) => `
+      <div class="reel-item" data-idx="${idx}">
+        <video src="${it.videoUrl}" loop playsinline controls preload="metadata"></video>
+        <div class="reel-overlay">
+          <span class="reel-tag">${it.badge}${it.timeAgo ? ` • 🕒 ${it.timeAgo}` : ""}</span>
+          <div class="reel-title">${it.title}</div>
+          <div class="reel-desc">${it.desc}</div>
+          <div class="reel-hint">
+            <span>ለአማራጮች ቪዲዮውን ተጭነው ይያዙ</span>
+            <button class="reel-more-btn" onclick="openReelSheet(${idx})">⋯ አማራጮች</button>
           </div>
         </div>
-      `;
-    }).join("");
+      </div>
+    `).join("");
+
+    wrap.querySelectorAll(".reel-item").forEach(el => {
+      const idx = Number(el.dataset.idx);
+      const start = () => {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          if (navigator.vibrate) navigator.vibrate(30);
+          window.openReelSheet(idx);
+        }, 500);
+      };
+      const cancel = () => clearTimeout(longPressTimer);
+
+      el.addEventListener("touchstart", start, { passive: true });
+      el.addEventListener("touchend", cancel);
+      el.addEventListener("touchmove", cancel);
+      el.addEventListener("mousedown", start);
+      el.addEventListener("mouseup", cancel);
+      el.addEventListener("mouseleave", cancel);
+      el.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        window.openReelSheet(idx);
+      });
+    });
 
     if (reelObserver) reelObserver.disconnect();
     reelObserver = new IntersectionObserver((entries) => {
@@ -1251,6 +1348,10 @@
       }
 
       if (editId) {
+        const existing = allPosts.find(x => x.id === editId);
+        if (!window.isAdmin && (!existing || existing.ownerId !== myOwnerId)) {
+          throw new Error("ይህን ፖስት ማስተካከል አይችሉም!");
+        }
         await updateDoc(doc(db, "posts", editId), payload);
         statusMsg.textContent = "✅ ፖስቱ ተስተካክሏል!";
       } else {
@@ -1273,10 +1374,14 @@
     }
   });
 
-  // Post Actions
+  // Post Actions (Strictly Owner or Admin only for Edit/Delete)
   window.startEdit = (id) => {
     const p = allPosts.find(x => x.id === id);
     if (!p) return;
+    if (!window.isAdmin && p.ownerId !== myOwnerId) {
+      alert("ይህን ፖስት ማስተካከል የሚችለው ባለቤቱ ወይም አድሚኑ ብቻ ነው!");
+      return;
+    }
     document.getElementById("editPostId").value = p.id;
     document.getElementById("category").value = p.category || "Others";
     document.getElementById("title").value = p.title || "";
@@ -1291,14 +1396,22 @@
   };
 
   window.toggleVerifyPost = async (id, currentState) => {
+    if (!window.isAdmin) return;
     await updateDoc(doc(db, "posts", id), { verified: !currentState });
   };
 
   window.clearReports = async (id) => {
+    if (!window.isAdmin) return;
     await updateDoc(doc(db, "posts", id), { reportCount: 0 });
   };
 
   window.deletePost = async (id) => {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    if (!window.isAdmin && p.ownerId !== myOwnerId) {
+      alert("ይህን ፖስት ማጥፋት የሚችለው ባለቤቱ ወይም አድሚኑ ብቻ ነው!");
+      return;
+    }
     if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
     await deleteDoc(doc(db, "posts", id));
   };
