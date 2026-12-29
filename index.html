@@ -60,6 +60,44 @@
 
     .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
 
+    /* Update Banner */
+    .update-banner {
+      display: none; background: #fef3c7; border: 1.5px solid #f59e0b;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.85rem; color: #92400e;
+    }
+    .update-banner.show { display: flex; }
+
+    /* Rotating Ads Banner */
+    .ad-banner {
+      background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 14px;
+      overflow: hidden; margin-bottom: 14px; position: relative;
+      box-shadow: 0 2px 8px rgba(11,77,184,0.08);
+    }
+    .ad-tag {
+      position: absolute; top: 8px; left: 8px; background: rgba(15,23,42,0.75);
+      color: #fff; font-size: 0.65rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; z-index: 2; letter-spacing: 0.4px;
+    }
+    .ad-media img, .ad-media video {
+      width: 100%; height: 150px; object-fit: cover; display: block;
+    }
+    .ad-body {
+      padding: 10px 12px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px;
+    }
+    .ad-title { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+    .ad-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .ad-dots {
+      display: flex; justify-content: center; gap: 5px; padding-bottom: 8px;
+    }
+    .ad-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1;
+      transition: background 0.2s;
+    }
+    .ad-dot.active { background: var(--blue); width: 18px; border-radius: 999px; }
+
     /* Dual Action Cards */
     .dual-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .action-card {
@@ -144,8 +182,23 @@
       margin-bottom: 12px; border: 1px solid var(--border);
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
+    .admin-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-top: 12px;
+    }
+    .admin-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 6px; text-align: center;
+    }
+    .stat-num { font-size: 1.3rem; font-weight: 900; color: var(--blue); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
     label { display: block; font-size: 0.83rem; font-weight: 600; margin: 8px 0 4px; }
-    input[type="text"], input[type="tel"], input[type="file"], select, textarea {
+    input[type="text"], input[type="tel"], input[type="password"], input[type="url"], input[type="file"], select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 10px; font-size: 0.92rem; background: #fff;
     }
@@ -221,6 +274,15 @@
 
   <div class="container">
 
+    <!-- LIVE UPDATE NOTIFICATION BANNER -->
+    <div id="updateBanner" class="update-banner">
+      <div>
+        <strong id="updateBannerTitle">🔄 አዲስ አፕዴት አለ!</strong>
+        <div id="updateBannerMsg" style="font-size:0.78rem;"></div>
+      </div>
+      <button class="btn btn-report" onclick="applyAppUpdate()">አድስ</button>
+    </div>
+
     <!-- 1. HOME VIEW -->
     <section id="homeView" class="view active">
       <div class="dual-cards">
@@ -246,6 +308,9 @@
         <input type="text" id="homeSearchInput" placeholder="ስራ ይፈልጉ... / Search for jobs..." />
         <button onclick="runHomeSearch()">ፈልግ / Search</button>
       </div>
+
+      <!-- ROTATING SPONSORED AD BANNER (Every 5 seconds) -->
+      <div id="adBannerWrap" style="display:none;"></div>
 
       <div class="sec-hdr">
         <h2>💼 የስራ ምድቦች | Job Categories</h2>
@@ -356,19 +421,77 @@
       <div class="card">
         <h2 style="color:var(--blue);margin-top:0;">⚙️ ቅንብሮች እና ቁጥጥር / Settings</h2>
         <button class="btn btn-primary" id="adminLoginBtn">🔒 Admin Dashboard ክፈት</button>
-        <div id="adminPanel" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
-          <div id="adminStats" style="font-size:0.88rem;margin-bottom:8px;"></div>
+
+        <div id="adminPanel" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
+          <!-- Stats Grid -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-num" id="statUsers">0</div>
+              <div class="stat-lbl">👥 ተጠቃሚዎች</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statPosts">0</div>
+              <div class="stat-lbl">💼 ፖስቶች</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statReports" style="color:var(--warn);">0</div>
+              <div class="stat-lbl">🚩 ሪፖርቶች</div>
+            </div>
+          </div>
+
+          <div id="adminStats" style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;text-align:center;"></div>
+
           <div class="btn-row">
             <button class="btn btn-report" onclick="window.adminOnlyReported=true; window.renderAll();">🚩 ሪፖርት የተደረጉ</button>
             <button class="btn btn-share" onclick="window.adminOnlyReported=false; window.renderAll();">ሁሉንም አሳይ</button>
             <button class="btn btn-del" onclick="window.isAdmin=false; document.getElementById('adminPanel').style.display='none'; window.renderAll();">ውጣ</button>
           </div>
-          <div id="adminPostsList" style="margin-top:12px;"></div>
+
+          <!-- Change Admin PIN -->
+          <div class="admin-box">
+            <h3>🔑 የባለቤት ፓስወርድ / PIN መቀየሪያ</h3>
+            <label>አዲስ PIN / ፓስወርድ</label>
+            <input type="password" id="newAdminPinInput" placeholder="አዲስ ሚስጥር ቁጥር ያስገቡ" />
+            <button class="btn btn-primary" style="margin-top:8px;padding:9px;" onclick="changeAdminPin()">ፓስወርድ ቀይር</button>
+            <div class="status" id="pinStatus"></div>
+          </div>
+
+          <!-- Update Center -->
+          <div class="admin-box">
+            <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">4.0.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 4.1.0" />
+            <label>የአፕዴት መልዕክት</label>
+            <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
+            <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
+            <div class="status" id="updateAdminStatus"></div>
+          </div>
+
+          <!-- Ads Manager (Rotating every 5 seconds) -->
+          <div class="admin-box">
+            <h3>📢 የማስታወቂያ መልቀቂያ (Ads Manager - በየ 5 ሰከንዱ)</h3>
+            <form id="adForm">
+              <label>የማስታወቂያ ርዕስ</label>
+              <input type="text" id="adTitle" required placeholder="ለምሳሌ፡ ታላቅ የቅናሽ ሽያጭ" />
+              <label>አጭር መግለጫ</label>
+              <input type="text" id="adDesc" placeholder="ስለ ማስታወቂያው አጭር መረጃ" />
+              <label>ስልክ / ሊንክ (WhatsApp ወይም Website)</label>
+              <input type="text" id="adLink" placeholder="ለምሳሌ፡ 0911... ወይም https://..." />
+              <label>ፎቶ ወይም ቪዲዮ (Cloudinary)</label>
+              <input type="file" id="adMediaFile" accept="image/*,video/*" />
+              <button type="submit" class="btn btn-primary btn-green" id="adSubmitBtn" style="margin-top:8px;padding:9px;">📢 ማስታወቂያ ልቀቅ</button>
+              <div class="status" id="adStatusMsg"></div>
+            </form>
+            <div id="adminAdsList" style="margin-top:10px;"></div>
+          </div>
+
+          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች ቁጥጥር</h3>
+          <div id="adminPostsList" style="margin-top:8px;"></div>
         </div>
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v3.0</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v4.0</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -395,7 +518,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+    getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc,
     onSnapshot, query, orderBy, serverTimestamp, increment
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -423,8 +546,14 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "3.0.0";
-  const ADMIN_PIN = "1234"; // ይህንን ወደ እርስዎ የግል ሚስጥር ቁጥር ይቀይሩት
+  const APP_VERSION = "4.0.0";
+  let currentAdminPin = "1234"; // ከFirestore ሲመጣ በራሱ ይዘምናል
+  let latestUpdateInfo = { version: APP_VERSION, message: "" };
+  let totalUsersCount = 0;
+  let allAds = [];
+  let currentAdIndex = 0;
+  let adTimer = null;
+
   window.isAdmin = false;
   window.adminOnlyReported = false;
   window.selectedCategory = "";
@@ -435,6 +564,202 @@
     myOwnerId = "usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
     localStorage.setItem("ethio_work_owner_id", myOwnerId);
   }
+
+  // Register unique user for Admin user count
+  setDoc(doc(db, "users", myOwnerId), {
+    ownerId: myOwnerId,
+    lastSeen: serverTimestamp()
+  }, { merge: true }).catch(() => {});
+
+  // Listen to Users count
+  onSnapshot(collection(db, "users"), (snap) => {
+    totalUsersCount = snap.size;
+    if (window.isAdmin) window.renderAll();
+  });
+
+  // Listen to App Config (Dynamic Admin PIN & Update Center)
+  onSnapshot(doc(db, "settings", "app_config"), (snap) => {
+    if (snap.exists()) {
+      const cfg = snap.data();
+      if (cfg.adminPin) currentAdminPin = String(cfg.adminPin);
+      if (cfg.latestVersion) {
+        latestUpdateInfo = {
+          version: cfg.latestVersion,
+          message: cfg.updateMessage || "አዲስ ስሪት ዝግጁ ነው!"
+        };
+        document.getElementById("currVerLabel").textContent = APP_VERSION;
+        if (cfg.latestVersion !== APP_VERSION) {
+          document.getElementById("updateBannerTitle").textContent = `🔄 አዲስ አፕዴት አለ! (v${cfg.latestVersion})`;
+          document.getElementById("updateBannerMsg").textContent = latestUpdateInfo.message;
+          document.getElementById("updateBanner").classList.add("show");
+        } else {
+          document.getElementById("updateBanner").classList.remove("show");
+        }
+      }
+    }
+  });
+
+  window.applyAppUpdate = () => {
+    if ("caches" in window) caches.keys().then(ns => ns.forEach(n => caches.delete(n)));
+    window.location.reload(true);
+  };
+
+  window.changeAdminPin = async () => {
+    const newPin = document.getElementById("newAdminPinInput").value.trim();
+    const st = document.getElementById("pinStatus");
+    if (newPin.length < 4) {
+      st.style.color = "#dc2626";
+      st.textContent = "ቢያንስ 4 ፊደል/ቁጥር ያስገቡ!";
+      return;
+    }
+    try {
+      await setDoc(doc(db, "settings", "app_config"), { adminPin: newPin }, { merge: true });
+      currentAdminPin = newPin;
+      document.getElementById("newAdminPinInput").value = "";
+      st.style.color = "#15803d";
+      st.textContent = "✅ ፓስወርድ በተሳካ ሁኔታ ተቀይሯል!";
+    } catch (err) {
+      st.style.color = "#dc2626";
+      st.textContent = "❌ " + err.message;
+    }
+  };
+
+  window.publishUpdateNotice = async () => {
+    const ver = document.getElementById("newUpdateVersion").value.trim();
+    const msg = document.getElementById("newUpdateMsg").value.trim();
+    const st = document.getElementById("updateAdminStatus");
+    if (!ver) {
+      st.style.color = "#dc2626";
+      st.textContent = "እባክዎ የVersion ቁጥር ያስገቡ!";
+      return;
+    }
+    try {
+      await setDoc(doc(db, "settings", "app_config"), {
+        latestVersion: ver,
+        updateMessage: msg || "አዳዲስ ማሻሻያዎች ተጨምረዋል!",
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      st.style.color = "#15803d";
+      st.textContent = "✅ የአፕዴት ማስታወቂያ ለሁሉም ተለቋል!";
+    } catch (err) {
+      st.style.color = "#dc2626";
+      st.textContent = "❌ " + err.message;
+    }
+  };
+
+  // Rotating Sponsored Ads (Every 5 seconds)
+  function formatAdLink(link) {
+    if (!link) return "";
+    if (/^https?:\/\//i.test(link)) return link;
+    const digits = link.replace(/\D/g, "");
+    if (digits.length >= 9) return `tel:${link}`;
+    return link;
+  }
+
+  function renderAdBanner() {
+    const wrap = document.getElementById("adBannerWrap");
+    if (!allAds.length) {
+      wrap.style.display = "none";
+      return;
+    }
+    if (currentAdIndex >= allAds.length) currentAdIndex = 0;
+    const ad = allAds[currentAdIndex];
+    const href = formatAdLink(ad.link || "");
+    const mediaHtml = ad.mediaUrl
+      ? (ad.mediaType === "video"
+          ? `<div class="ad-media"><video src="${ad.mediaUrl}" autoplay muted loop playsinline></video></div>`
+          : `<div class="ad-media"><img src="${ad.mediaUrl}" alt="Ad" /></div>`)
+      : "";
+    const dotsHtml = allAds.length > 1
+      ? `<div class="ad-dots">${allAds.map((_, i) => `<span class="ad-dot ${i === currentAdIndex ? "active" : ""}"></span>`).join("")}</div>`
+      : "";
+
+    wrap.style.display = "block";
+    wrap.innerHTML = `
+      <div class="ad-banner">
+        <span class="ad-tag">📢 ማስታወቂያ</span>
+        ${mediaHtml}
+        <div class="ad-body">
+          <div>
+            <div class="ad-title">${ad.title || ""}</div>
+            ${ad.desc ? `<div class="ad-desc">${ad.desc}</div>` : ""}
+          </div>
+          ${href ? `<a class="btn btn-green" target="_blank" href="${href}" style="white-space:nowrap;">ይመልከቱ →</a>` : ""}
+        </div>
+        ${dotsHtml}
+      </div>
+    `;
+  }
+
+  function startAdRotation() {
+    if (adTimer) clearInterval(adTimer);
+    adTimer = setInterval(() => {
+      if (allAds.length > 1) {
+        currentAdIndex = (currentAdIndex + 1) % allAds.length;
+        renderAdBanner();
+      }
+    }, 5000); // በየ 5 ሰከንዱ ይቀያየራል
+  }
+
+  window.deleteAd = async (id) => {
+    if (!confirm("ይህን ማስታወቂያ ማጥፋት ይፈልጋሉ?")) return;
+    await deleteDoc(doc(db, "ads", id));
+  };
+
+  function renderAdminAds() {
+    const el = document.getElementById("adminAdsList");
+    if (!el) return;
+    el.innerHTML = allAds.length
+      ? allAds.map(a => `
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 9px;margin-top:6px;font-size:0.82rem;">
+            <span><strong>${a.title}</strong> ${a.link ? `<br><small style="color:#64748b;">${a.link}</small>` : ""}</span>
+            <button class="btn btn-del" onclick="deleteAd('${a.id}')">🗑️</button>
+          </div>
+        `).join("")
+      : `<div style="font-size:0.8rem;color:#64748b;margin-top:6px;">ምንም የተለቀቀ ማስታወቂያ የለም።</div>`;
+  }
+
+  document.getElementById("adForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("adSubmitBtn");
+    const st = document.getElementById("adStatusMsg");
+    btn.disabled = true;
+    st.style.color = "#0b4db8";
+    st.textContent = "በመጫን ላይ...";
+    try {
+      const payload = {
+        title: document.getElementById("adTitle").value.trim(),
+        desc: document.getElementById("adDesc").value.trim(),
+        link: document.getElementById("adLink").value.trim(),
+        mediaUrl: "",
+        mediaType: "",
+        createdAt: serverTimestamp()
+      };
+      const fileInput = document.getElementById("adMediaFile");
+      if (fileInput.files && fileInput.files[0]) {
+        const uploaded = await uploadToCloudinary(fileInput.files[0]);
+        payload.mediaUrl = uploaded.url;
+        payload.mediaType = uploaded.type;
+      }
+      await addDoc(collection(db, "ads"), payload);
+      document.getElementById("adForm").reset();
+      st.style.color = "#15803d";
+      st.textContent = "✅ ማስታወቂያው በተሳካ ሁኔታ ተለቋል!";
+    } catch (err) {
+      st.style.color = "#dc2626";
+      st.textContent = "❌ " + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  onSnapshot(query(collection(db, "ads"), orderBy("createdAt", "desc")), (snap) => {
+    allAds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    currentAdIndex = 0;
+    renderAdBanner();
+    startAdRotation();
+    if (window.isAdmin) renderAdminAds();
+  });
 
   // Load saved profile
   const savedProf = JSON.parse(localStorage.getItem("ethio_work_profile") || "{}");
@@ -497,15 +822,17 @@
     window.switchView("settingsView");
     if (!window.isAdmin) {
       const pin = prompt("የAdmin ይለፍ ቃል (PIN) ያስገቡ:");
-      if (pin === ADMIN_PIN) {
+      if (pin === currentAdminPin) {
         window.isAdmin = true;
         document.getElementById("adminPanel").style.display = "block";
         window.renderAll();
+        renderAdminAds();
       } else if (pin !== null) {
         alert("የተሳሳተ የይለፍ ቃል!");
       }
     } else {
       document.getElementById("adminPanel").style.display = "block";
+      renderAdminAds();
     }
   }
   document.getElementById("adminLoginBtn").addEventListener("click", openAdmin);
@@ -521,9 +848,14 @@
 
   // Update Checker
   document.getElementById("checkUpdateBtn").addEventListener("click", () => {
-    alert(`ETHIO WORK v${APP_VERSION}\nአፕሊኬሽኑ ዘምኗል (Latest version)!`);
-    if ("caches" in window) caches.keys().then(ns => ns.forEach(n => caches.delete(n)));
-    window.location.reload(true);
+    if (latestUpdateInfo.version !== APP_VERSION) {
+      if (confirm(`አዲስ አፕዴት አለ (v${latestUpdateInfo.version})!\n${latestUpdateInfo.message}\n\nአሁን ማደስ ይፈልጋሉ?`)) {
+        window.applyAppUpdate();
+      }
+    } else {
+      alert(`ETHIO WORK v${APP_VERSION}\nአፕሊኬሽኑ ዘምኗል (Latest version)!`);
+      window.applyAppUpdate();
+    }
   });
 
   // Form Submit (Create / Update)
@@ -675,8 +1007,11 @@
 
     if (window.isAdmin) {
       const repCount = allPosts.filter(p => (p.reportCount || 0) > 0).length;
+      document.getElementById("statUsers").textContent = totalUsersCount;
+      document.getElementById("statPosts").textContent = allPosts.length;
+      document.getElementById("statReports").textContent = repCount;
       document.getElementById("adminStats").innerHTML =
-        `ጠቅላላ ፖስቶች: <strong>${allPosts.length}</strong> | ሪፖርት የተደረጉ: <strong style="color:#d97706;">${repCount}</strong>`;
+        `ጠቅላላ ተጠቃሚዎች: <strong>${totalUsersCount}</strong> | ፖስቶች: <strong>${allPosts.length}</strong> | ሪፖርቶች: <strong style="color:#d97706;">${repCount}</strong>`;
       const adminList = window.adminOnlyReported ? allPosts.filter(p => (p.reportCount || 0) > 0) : allPosts;
       document.getElementById("adminPostsList").innerHTML = adminList.length
         ? adminList.map(p => postCardHtml(p, true)).join("")
