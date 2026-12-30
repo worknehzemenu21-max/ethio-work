@@ -261,6 +261,7 @@
     .badge-verified { background: #dcfce7; color: #15803d; }
     .badge-warn { background: #fef3c7; color: #b45309; }
     .badge-danger { background: #fee2e2; color: #b91c1c; }
+    .badge-like { background: #fee2e2; color: #b91c1c; }
     .post-meta { font-size: 0.76rem; color: #64748b; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
     .post-title { font-size: 1.02rem; font-weight: 800; margin: 6px 0 3px; }
     .post-desc { font-size: 0.9rem; line-height: 1.45; margin: 6px 0; white-space: pre-wrap; }
@@ -269,6 +270,46 @@
       border-radius: 10px; margin-top: 8px; border: 1px solid var(--border);
     }
     .status { margin-top: 8px; font-size: 0.88rem; font-weight: 600; text-align: center; }
+
+    /* Like Button Styles */
+    .btn-like {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-like:active { transform: scale(0.92); }
+    .btn-like.liked {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
+    .reel-like-btn {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .reel-like-btn.liked {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -755,6 +796,50 @@
       localStorage.setItem("ethio_work_reported", JSON.stringify(list));
     }
   }
+
+  // Like Helpers
+  function getLikedPosts() {
+    try { return JSON.parse(localStorage.getItem("ethio_work_liked") || "[]"); }
+    catch { return []; }
+  }
+  function setPostLiked(id, liked) {
+    let list = getLikedPosts();
+    if (liked && !list.includes(id)) list.push(id);
+    if (!liked) list = list.filter(x => x !== id);
+    localStorage.setItem("ethio_work_liked", JSON.stringify(list));
+  }
+
+  window.toggleLikePost = async (id) => {
+    const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
+    if (!p) return;
+
+    const likedList = getLikedPosts();
+    const alreadyLiked = likedList.includes(id);
+    const delta = alreadyLiked ? -1 : 1;
+
+    // 1. Update local state & UI immediately (fast response without stopping video)
+    setPostLiked(id, !alreadyLiked);
+    p.likeCount = Math.max(0, (p.likeCount || 0) + delta);
+
+    document.querySelectorAll(`[data-like-btn="${id}"]`).forEach(btn => {
+      btn.classList.toggle("liked", !alreadyLiked);
+      btn.innerHTML = `${!alreadyLiked ? "❤️" : "🤍"} <span>${p.likeCount}</span>`;
+    });
+
+    // 2. Save to Firestore
+    try {
+      await updateDoc(doc(db, "posts", id), { likeCount: increment(delta) });
+    } catch (err) {
+      // Revert if network/Firestore fails
+      setPostLiked(id, alreadyLiked);
+      p.likeCount = Math.max(0, (p.likeCount || 0) - delta);
+      document.querySelectorAll(`[data-like-btn="${id}"]`).forEach(btn => {
+        btn.classList.toggle("liked", alreadyLiked);
+        btn.innerHTML = `${alreadyLiked ? "❤️" : "🤍"} <span>${p.likeCount}</span>`;
+      });
+      console.error("Like error:", err);
+    }
+  };
 
   // Listen to App Config (Update Center)
   onSnapshot(doc(db, "settings", "app_config"), (snap) => {
@@ -1251,7 +1336,9 @@
           kind: "post", id: p.id, mediaIdx: 0,
           badge: `${p.verified ? "✅ የተረጋገጠ • " : ""}💼 ${p.category || "ስራ"} • ${p.location || ""}`,
           title: p.title || "", desc: p.description || "",
-          videoUrl: safeUrl(p.mediaUrl), timeAgo: formatTimeAgo(p.createdAt)
+          videoUrl: safeUrl(p.mediaUrl),
+          timeAgo: formatTimeAgo(p.createdAt),
+          likeCount: p.likeCount || 0
         });
       }
     });
@@ -1320,7 +1407,15 @@
           <div class="reel-desc">${esc(it.desc)}</div>
           <div class="reel-hint">
             <span>ለአማራጮች ቪዲዮውን ተጭነው ይያዙ</span>
-            <button class="reel-more-btn" onclick="openReelSheet(${idx})">⋯ አማራጮች</button>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${it.kind === "post" ? `
+                <button class="reel-like-btn ${getLikedPosts().includes(it.id) ? "liked" : ""}"
+                        data-like-btn="${esc(it.id)}"
+                        onclick="event.stopPropagation(); toggleLikePost('${esc(it.id)}')">
+                  ${getLikedPosts().includes(it.id) ? "❤️" : "🤍"} <span>${it.likeCount || 0}</span>
+                </button>` : ""}
+              <button class="reel-more-btn" onclick="openReelSheet(${idx})">⋯ አማራጮች</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1449,6 +1544,7 @@
       } else {
         payload.ownerId = myOwnerId;
         payload.reportCount = 0;
+        payload.likeCount = 0;
         payload.verified = false;
         payload.createdAt = serverTimestamp();
         if (!payload.mediaUrl) { payload.mediaUrl = ""; payload.mediaType = ""; }
@@ -1559,6 +1655,9 @@
     const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅ የተረጋገጠ</span>` : "";
     const repBadge = (isAdminView && (p.reportCount || 0) > 0)
       ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${Number(p.reportCount)} ሪፖርት</span>` : "";
+    const likeBadge = (isAdminView && (p.likeCount || 0) > 0)
+      ? `<span class="badge badge-like">❤️ ${Number(p.likeCount)} ላይክ</span>` : "";
+    const isLiked = getLikedPosts().includes(p.id);
     const timeAgo = formatTimeAgo(p.createdAt);
 
     let controlsHtml = "";
@@ -1583,7 +1682,9 @@
     } else {
       controlsHtml = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:0.74rem;color:#64748b;">
-          <span>ለአማራጮች ፖስቱን ተጭነው ይያዙ</span>
+          <button class="btn-like ${isLiked ? "liked" : ""}" data-like-btn="${esc(p.id)}" onclick="toggleLikePost('${esc(p.id)}')">
+            ${isLiked ? "❤️" : "🤍"} <span>${Number(p.likeCount || 0)}</span>
+          </button>
           <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
         </div>
       `;
@@ -1596,6 +1697,7 @@
             <span class="badge">${esc(p.category || "")}</span>
             ${verifiedBadge}
             ${repBadge}
+            ${likeBadge}
           </div>
           <div class="post-meta">
             <span>🕒 ${esc(timeAgo)}</span>
