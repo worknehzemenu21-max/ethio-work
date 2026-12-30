@@ -409,12 +409,12 @@
         </select>
       </div>
 
-      <!-- ROTATING SPONSORED AD BANNER (Every 10 seconds) -->
+      <!-- ROTATING SPONSORED AD BANNER -->
       <div id="adBannerWrap" style="display:none;"></div>
 
       <div class="sec-hdr">
         <h2>💼 የስራ ምድቦች | Job Categories</h2>
-        <button class="sec-link" onclick="window.selectedCategory=''; document.getElementById('locationFilter').value=''; openJobsList();">ሁሉንም ይመልከቱ →</button>
+        <button class="sec-link" onclick="window.selectedCategory=''; document.getElementById('locationFilter').value=''; document.getElementById('homeSearchInput').value=''; document.querySelectorAll('.cat-item').forEach(el=>el.classList.remove('active')); window.renderAll(); openJobsList();">ሁሉንም ይመልከቱ →</button>
       </div>
       <div class="cat-grid">
         <div class="cat-item" onclick="filterByCategory('IT & Tech')">
@@ -501,7 +501,7 @@
         <h2>💼 የእኔ ፖስቶች / My Jobs</h2>
         <button class="btn btn-green" onclick="openPostForm()">+ አዲስ</button>
       </div>
-      <div id="myPostsList"></div>
+      <div id="myPostsList">በመጫን ላይ...</div>
     </section>
 
     <!-- 4. PROFILE VIEW -->
@@ -511,7 +511,7 @@
         <div id="authLoggedOut">
           <h3 style="margin:0 0 6px;color:var(--blue);">🔐 በGoogle Account ይግቡ</h3>
           <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px;">
-            ስልክ ቢቀይሩም <strong>My Jobs</strong> እና <strong>Profile</strong> መረጃዎ እንዳይጠፋ በGoogle ይግቡ።
+            ስልክ ቢቀይሩም <strong>My Jobs</strong> እና <strong>Profile</strong> መረጃዎ እንዳይጠፋ በGoogle ይግቡ። (የራስዎን ፖስት ማጥፋትም ይችላሉ!)
           </p>
           <button class="btn btn-primary" style="background:#ea4335;margin-top:0;" onclick="signInWithGoogle()">
             🌐 በGoogle ይግቡ (Sign in with Google)
@@ -577,8 +577,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">5.0.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 5.1.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">5.1.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 5.2.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -587,7 +587,7 @@
 
           <!-- Ads Manager -->
           <div class="admin-box">
-            <h3>📢 የማስታወቂያ መልቀቂያ (Ads Manager - ለአንድ ማስታወቂያ 10 ሰከንድ)</h3>
+            <h3>📢 የማስታወቂያ መልቀቂያ (Ads Manager)</h3>
             <form id="adForm">
               <label>የማስታወቂያ ርዕስ</label>
               <input type="text" id="adTitle" required placeholder="ለምሳሌ፡ ታላቅ የቅናሽ ሽያጭ" />
@@ -603,7 +603,7 @@
             <div id="adminAdsList" style="margin-top:10px;"></div>
           </div>
 
-          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች እና ቪዲዮዎች ቁጥጥር (Admin ብቻ Edit/Delete)</h3>
+          <h3 style="margin:14px 0 6px;font-size:0.95rem;color:var(--blue);">📝 የፖስቶች እና ቪዲዮዎች ቁጥጥር (Admin)</h3>
           <div id="adminPostsList" style="margin-top:8px;"></div>
         </div>
       </div>
@@ -619,7 +619,7 @@
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v5.0</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v5.1</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -664,7 +664,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, getDocs,
-    onSnapshot, query, orderBy, limit, startAfter, serverTimestamp, increment
+    onSnapshot, query, orderBy, limit, startAfter, where, serverTimestamp, increment
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
   import {
     getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
@@ -684,7 +684,7 @@
   const googleProvider = new GoogleAuthProvider();
   window.currentUser = null;
 
-  // XSS Protection: ማንኛውንም ከተጠቃሚ የመጣ ጽሁፍ ኮድ ሳይሆን ንጹህ ጽሁፍ ያደርጋል
+  // XSS Protection
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -714,7 +714,7 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "5.0.0";
+  const APP_VERSION = "5.1.0";
   const ADMIN_EMAIL = "worknehzemenu21@gmail.com";
   const PAGE_SIZE = 15;
   const REPORT_ALERT_LIMIT = 5;
@@ -730,6 +730,7 @@
   let longPressTimer = null;
 
   let allPosts = [];
+  let myJobsPosts = [];
   let lastVisibleDoc = null;
   let hasMorePosts = true;
   let isLoadingMore = false;
@@ -738,13 +739,24 @@
   window.adminOnlyReported = false;
   window.selectedCategory = "";
 
-  let myOwnerId = localStorage.getItem("ethio_work_owner_id");
-  if (!myOwnerId) {
-    myOwnerId = "usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-    localStorage.setItem("ethio_work_owner_id", myOwnerId);
+  // Persistent anonymous ID (kept alongside Google UID so pre-login posts aren't lost)
+  const localOwnerId = localStorage.getItem("ethio_work_owner_id") || ("usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8));
+  localStorage.setItem("ethio_work_owner_id", localOwnerId);
+  let myOwnerId = localOwnerId;
+
+  function getReportedPosts() {
+    try { return JSON.parse(localStorage.getItem("ethio_work_reported") || "[]"); }
+    catch { return []; }
+  }
+  function markPostReported(id) {
+    const list = getReportedPosts();
+    if (!list.includes(id)) {
+      list.push(id);
+      localStorage.setItem("ethio_work_reported", JSON.stringify(list));
+    }
   }
 
-  // Listen to App Config (Update Center only — NO PIN exposed!)
+  // Listen to App Config (Update Center)
   onSnapshot(doc(db, "settings", "app_config"), (snap) => {
     if (snap.exists()) {
       const cfg = snap.data();
@@ -880,7 +892,7 @@
   };
 
   window.downloadPost = async (id) => {
-    const p = allPosts.find(x => x.id === id);
+    const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
     if (!p) return;
     const safeName = (p.title || "ethio_work_job").replace(/[^\w\u1200-\u137F]+/g, "_").slice(0, 30);
     if (p.mediaUrl) {
@@ -984,6 +996,9 @@
       if (!allAds.length) return;
       const mediaList = getAdMediaList(allAds[currentAdIndex]);
       if (mediaList.length > 1) {
+        const currMedia = mediaList[currentAdMediaIndex];
+        // Don't cut off ad videos every 3.3 seconds
+        if (currMedia && currMedia.type === "video") return;
         currentAdMediaIndex = (currentAdMediaIndex + 1) % mediaList.length;
         renderAdBanner();
       }
@@ -1113,7 +1128,33 @@
     await signOut(auth);
   };
 
-  // Auth State + Admin verification strictly by verified Google email (protected by Firestore Rules)
+  // Dedicated Firestore query for My Jobs (fetches beyond the latest 15 posts!)
+  async function loadMyJobs() {
+    const listEl = document.getElementById("myPostsList");
+    if (!listEl) return;
+    listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">በመጫን ላይ...</div>`;
+    try {
+      const ids = [...new Set([myOwnerId, localOwnerId].filter(Boolean))];
+      const results = [];
+      for (const id of ids) {
+        const q = query(collection(db, "posts"), where("ownerId", "==", id));
+        const snap = await getDocs(q);
+        snap.docs.forEach(d => {
+          if (!results.some(x => x.id === d.id)) results.push({ id: d.id, ...d.data() });
+        });
+      }
+      results.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      myJobsPosts = results;
+      listEl.innerHTML = myJobsPosts.length
+        ? myJobsPosts.map(p => postCardHtml(p, false, true)).join("")
+        : `<div class="card" style="text-align:center;color:#64748b;">እስካሁን የለጠፉት ስራ የለም።</div>`;
+      bindPostLongPress("myPostsList");
+    } catch (err) {
+      listEl.innerHTML = `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${esc(err.message)}</div>`;
+    }
+  }
+
+  // Auth State + Admin verification strictly by verified Google email
   onAuthStateChanged(auth, async (user) => {
     window.currentUser = user;
     isAdminUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
@@ -1167,11 +1208,12 @@
         document.getElementById("statAds").textContent = allAds.length;
       }
     } else {
-      myOwnerId = localStorage.getItem("ethio_work_owner_id") || myOwnerId;
+      myOwnerId = localOwnerId;
       if (outBox) outBox.style.display = "block";
       if (inBox) inBox.style.display = "none";
     }
     if (typeof window.renderAll === "function") window.renderAll();
+    if (document.getElementById("myJobsView").classList.contains("active")) loadMyJobs();
   });
 
   window.switchView = (viewId) => {
@@ -1186,6 +1228,7 @@
     document.querySelectorAll(".nav-item").forEach(n => {
       n.classList.toggle("active", n.dataset.view === viewId);
     });
+    if (viewId === "myJobsView") loadMyJobs();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -1216,7 +1259,7 @@
   }
 
   window.openPostSheet = (id) => {
-    const p = allPosts.find(x => x.id === id);
+    const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
     if (!p) return;
     const cleanPhone = String(p.phone || "").replace(/\D/g, "");
     const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
@@ -1426,7 +1469,7 @@
 
   window.startEdit = (id) => {
     if (!isAdminUser) return;
-    const p = allPosts.find(x => x.id === id);
+    const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
     if (!p) return;
     document.getElementById("editPostId").value = p.id;
     document.getElementById("category").value = p.category || "Others";
@@ -1457,33 +1500,55 @@
     window.renderAll();
   };
 
+  // Allows Admin OR the post's owner (when signed in with Google) to delete a post
   window.deletePost = async (id) => {
-    if (!isAdminUser) return;
+    const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
+    const isOwner = !!(p && window.currentUser && p.ownerId === window.currentUser.uid);
+    if (!isAdminUser && !isOwner) {
+      alert("የራስዎን ፖስት ለማጥፋት እባክዎ መጀመሪያ በGoogle Account ይግቡ (My Profile → Sign in with Google)!");
+      return;
+    }
     if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
-    await deleteDoc(doc(db, "posts", id));
-    allPosts = allPosts.filter(x => x.id !== id);
-    window.renderAll();
+    try {
+      await deleteDoc(doc(db, "posts", id));
+      allPosts = allPosts.filter(x => x.id !== id);
+      myJobsPosts = myJobsPosts.filter(x => x.id !== id);
+      window.renderAll();
+      if (document.getElementById("myJobsView").classList.contains("active")) loadMyJobs();
+    } catch (err) {
+      alert("ማጥፋት አልተቻለም: " + err.message);
+    }
   };
 
   window.reportPost = async (id) => {
+    if (getReportedPosts().includes(id)) {
+      alert("ይህንን ፖስት ቀድመው ሪፖርት አድርገዋል።");
+      return;
+    }
     if (!confirm("ይህ ፖስት አጠራጣሪ/ተገቢ ያልሆነ ነው ብለው ሪፖርት ያደርጋሉ?")) return;
-    await updateDoc(doc(db, "posts", id), { reportCount: increment(1) });
-    const p = allPosts.find(x => x.id === id);
-    if (p) p.reportCount = (p.reportCount || 0) + 1;
-    window.renderAll();
-    alert("ሪፖርትዎ ተልኳል። አድሚኑ አይቶ እርምጃ ይወስዳል!");
+    try {
+      await updateDoc(doc(db, "posts", id), { reportCount: increment(1) });
+      markPostReported(id);
+      const p = allPosts.find(x => x.id === id);
+      if (p) p.reportCount = (p.reportCount || 0) + 1;
+      window.renderAll();
+      alert("ሪፖርትዎ ተልኳል። አድሚኑ አይቶ እርምጃ ይወስዳል!");
+    } catch (err) {
+      alert("ሪፖርት መላክ አልተቻለም: " + err.message);
+    }
   };
 
   window.sharePost = async (id) => {
-    const p = allPosts.find(x => x.id === id);
+    const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
     if (!p) return;
     const text = `ETHIO WORK\n${p.title} (${p.location})\n${p.description}\n📞 ${p.phone}\n${window.location.href}`;
     if (navigator.share) await navigator.share({ title: p.title, text });
     else { await navigator.clipboard.writeText(text); alert("ሊንኩ ኮፒ ተደርጓል!"); }
   };
 
-  function postCardHtml(p, forceAdminMode = false) {
+  function postCardHtml(p, forceAdminMode = false, isMyJobsView = false) {
     const isAdminView = forceAdminMode === true && isAdminUser;
+    const isOwner = !!(window.currentUser && p.ownerId === window.currentUser.uid);
     const mUrl = safeUrl(p.mediaUrl);
     const mediaHtml = mUrl
       ? (p.mediaType === "video"
@@ -1496,19 +1561,33 @@
       ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${Number(p.reportCount)} ሪፖርት</span>` : "";
     const timeAgo = formatTimeAgo(p.createdAt);
 
-    const controlsHtml = isAdminView ? `
-      <div class="btn-row">
-        <button class="btn btn-verify" onclick="toggleVerifyPost('${esc(p.id)}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>
-        ${(p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${esc(p.id)}')">ሪፖርት አጽዳ</button>` : ""}
-        <button class="btn btn-edit" onclick="startEdit('${esc(p.id)}')">✏️ Edit</button>
-        <button class="btn btn-del" onclick="deletePost('${esc(p.id)}')">🗑️ Delete</button>
-      </div>
-    ` : `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:0.74rem;color:#64748b;">
-        <span>ለአማራጮች ፖስቱን ተጭነው ይያዙ</span>
-        <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
-      </div>
-    `;
+    let controlsHtml = "";
+    if (isAdminView) {
+      controlsHtml = `
+        <div class="btn-row">
+          <button class="btn btn-verify" onclick="toggleVerifyPost('${esc(p.id)}', ${!!p.verified})">${p.verified ? "Unverify" : "✅ Verify"}</button>
+          ${(p.reportCount || 0) > 0 ? `<button class="btn btn-green" onclick="clearReports('${esc(p.id)}')">ሪፖርት አጽዳ</button>` : ""}
+          <button class="btn btn-edit" onclick="startEdit('${esc(p.id)}')">✏️ Edit</button>
+          <button class="btn btn-del" onclick="deletePost('${esc(p.id)}')">🗑️ Delete</button>
+        </div>
+      `;
+    } else if (isMyJobsView) {
+      controlsHtml = `
+        <div class="btn-row">
+          ${isOwner || isAdminUser
+            ? `<button class="btn btn-del" onclick="deletePost('${esc(p.id)}')">🗑️ አጥፋ (Delete)</button>`
+            : `<span style="font-size:0.75rem;color:#64748b;">ለማጥፋት በGoogle ይግቡ</span>`}
+          <button class="btn btn-share" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
+        </div>
+      `;
+    } else {
+      controlsHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:0.74rem;color:#64748b;">
+          <span>ለአማራጮች ፖስቱን ተጭነው ይያዙ</span>
+          <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
+        </div>
+      `;
+    }
 
     return `
       <div class="post-card ${isAdminView && isHighReport ? "high-report" : (isAdminView && (p.reportCount || 0) > 0 ? "reported" : "")}" data-post-id="${esc(p.id)}">
@@ -1582,16 +1661,10 @@
              (p.description || "").toLowerCase().includes(q);
     });
     document.getElementById("homePostsList").innerHTML = homeFiltered.length
-      ? homeFiltered.map(p => postCardHtml(p, false)).join("")
+      ? homeFiltered.map(p => postCardHtml(p, false, false)).join("")
       : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት አልተገኘም።</div>`;
 
-    const myPosts = allPosts.filter(p => p.ownerId === myOwnerId);
-    document.getElementById("myPostsList").innerHTML = myPosts.length
-      ? myPosts.map(p => postCardHtml(p, false)).join("")
-      : `<div class="card" style="text-align:center;color:#64748b;">እስካሁን የለጠፉት ስራ የለም።</div>`;
-
     bindPostLongPress("homePostsList");
-    bindPostLongPress("myPostsList");
     updateLoadMoreButton();
 
     if (isAdminUser) {
@@ -1601,7 +1674,7 @@
       document.getElementById("statAds").textContent = allAds.length;
       const adminList = window.adminOnlyReported ? allPosts.filter(p => (p.reportCount || 0) > 0) : allPosts;
       document.getElementById("adminPostsList").innerHTML = adminList.length
-        ? adminList.map(p => postCardHtml(p, true)).join("")
+        ? adminList.map(p => postCardHtml(p, true, false)).join("")
         : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት የለም።</div>`;
     }
   };
@@ -1643,7 +1716,6 @@
   };
 
   loadInitialPosts();
-  setInterval(() => { if (allPosts.length) window.renderAll(); }, 60000);
 </script>
 
 <script>
