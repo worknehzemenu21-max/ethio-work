@@ -390,14 +390,14 @@
         <button class="icon-btn" id="adminQuickBtn" title="Admin Notification" style="display:none;">
           🔔<span id="adminBellBadge" class="notif-dot">0</span>
         </button>
-        <button class="icon-btn" id="langToggle" style="width:auto;padding:0 10px;font-size:0.78rem;">EN</button>
+        <button class="icon-btn" id="langToggle" style="width:auto;padding:0 12px;font-size:0.8rem;">EN</button>
       </div>
     </div>
     <div class="logo-badge"><div class="logo-inner">🤝</div></div>
     <h1 class="brand-title"><span class="ethio">ETHIO</span> <span class="work">WORK</span></h1>
     <p class="brand-sub-am" id="heroSubAm">ስራ ይፈልጉ፣ ስራ ይስጡ!</p>
     <div class="brand-line"></div>
-    <p class="brand-sub-en">Find or Offer Work in Ethiopia!</p>
+    <p class="brand-sub-en" id="heroSubEn">Find or Offer Work in Ethiopia!</p>
   </header>
 
   <div class="container">
@@ -408,7 +408,7 @@
         <strong id="updateBannerTitle">🔄 አዲስ አፕዴት አለ!</strong>
         <div id="updateBannerMsg" style="font-size:0.78rem;"></div>
       </div>
-      <button class="btn btn-report" onclick="applyAppUpdate()">አድስ</button>
+      <button class="btn btn-report" onclick="applyAppUpdate()" id="btnUpdateNow">አድስ</button>
     </div>
 
     <!-- 1. HOME VIEW -->
@@ -416,23 +416,23 @@
       <!-- Anti-Scam Warning -->
       <div class="scam-warning">
         <span>⚠️</span>
-        <span>ማስጠንቀቂያ፡ ሥራ ለማግኘት ቅድሚያ ገንዘብ አይክፈሉ! አጠራጣሪ ፖስት ካዩ ሪፖርት ያድርጉ።</span>
+        <span id="scamWarningText">ማስጠንቀቂያ፡ ሥራ ለማግኘት ቅድሚያ ገንዘብ አይክፈሉ! አጠራጣሪ ፖስት ካዩ ሪፖርት ያድርጉ።</span>
       </div>
 
       <div class="dual-cards">
         <div class="action-card card-seeker" onclick="openJobsList()">
           <div class="ac-icon">📱</div>
           <div>
-            <div class="ac-title">የስራ ፈላጊ<br>Job Seeker</div>
-            <div class="ac-sub">ስራ ይፈልጉ<br><i>Find a Job</i></div>
+            <div class="ac-title" id="seekerCardTitle">የስራ ፈላጊ<br>Job Seeker</div>
+            <div class="ac-sub" id="seekerCardSub">ስራ ይፈልጉ<br><i>Find a Job</i></div>
           </div>
           <div class="ac-arrow">→</div>
         </div>
         <div class="action-card card-employer" onclick="openPostForm()">
           <div class="ac-icon">💻</div>
           <div>
-            <div class="ac-title">የስራ አቅራቢ<br>Employer</div>
-            <div class="ac-sub">ስራ ይስጡ<br><i>Post a Job</i></div>
+            <div class="ac-title" id="employerCardTitle">የስራ አቅራቢ<br>Employer</div>
+            <div class="ac-sub" id="employerCardSub">ስራ ይስጡ<br><i>Post a Job</i></div>
           </div>
           <div class="ac-arrow">→</div>
         </div>
@@ -440,7 +440,7 @@
 
       <div class="search-bar">
         <input type="text" id="homeSearchInput" placeholder="ስራ ይፈልጉ... / Search for jobs..." />
-        <button onclick="runHomeSearch()">ፈልግ / Search</button>
+        <button onclick="runHomeSearch()" id="searchBtnText">ፈልግ</button>
       </div>
 
       <!-- Location Filter -->
@@ -454,32 +454,32 @@
       <div id="adBannerWrap" style="display:none;"></div>
 
       <div class="sec-hdr">
-        <h2>💼 የስራ ምድቦች | Job Categories</h2>
-        <button class="sec-link" onclick="window.selectedCategory=''; document.getElementById('locationFilter').value=''; document.getElementById('homeSearchInput').value=''; document.querySelectorAll('.cat-item').forEach(el=>el.classList.remove('active')); window.renderAll(); openJobsList();">ሁሉንም ይመልከቱ →</button>
+        <h2 id="catSectionTitle">💼 የስራ ምድቦች</h2>
+        <button class="sec-link" id="viewAllCatsBtn" onclick="window.selectedCategory=''; document.getElementById('locationFilter').value=''; document.getElementById('homeSearchInput').value=''; document.querySelectorAll('.cat-item').forEach(el=>el.classList.remove('active')); window.renderAll(); openJobsList();">ሁሉንም ይመልከቱ →</button>
       </div>
       <div class="cat-grid">
-        <div class="cat-item" onclick="filterByCategory('IT & Tech')">
+        <div class="cat-item" data-cat="IT & Tech" onclick="filterByCategory('IT & Tech')">
           <div class="cat-emoji">💻</div><div class="cat-am">ቴክኖሎጂ</div><div class="cat-en">IT & Tech</div>
         </div>
-        <div class="cat-item" onclick="filterByCategory('Business')">
+        <div class="cat-item" data-cat="Business" onclick="filterByCategory('Business')">
           <div class="cat-emoji">📈</div><div class="cat-am">ንግድ</div><div class="cat-en">Business</div>
         </div>
-        <div class="cat-item" onclick="filterByCategory('Services')">
+        <div class="cat-item" data-cat="Services" onclick="filterByCategory('Services')">
           <div class="cat-emoji">🛠️</div><div class="cat-am">አገልግሎት</div><div class="cat-en">Services</div>
         </div>
-        <div class="cat-item" onclick="filterByCategory('Construction')">
+        <div class="cat-item" data-cat="Construction" onclick="filterByCategory('Construction')">
           <div class="cat-emoji">👷</div><div class="cat-am">ግንባታ</div><div class="cat-en">Construction</div>
         </div>
-        <div class="cat-item" onclick="filterByCategory('Transport')">
+        <div class="cat-item" data-cat="Transport" onclick="filterByCategory('Transport')">
           <div class="cat-emoji">🚕</div><div class="cat-am">ትራንስፖርት</div><div class="cat-en">Transport</div>
         </div>
-        <div class="cat-item" onclick="filterByCategory('Others')">
+        <div class="cat-item" data-cat="Others" onclick="filterByCategory('Others')">
           <div class="cat-emoji">•••</div><div class="cat-am">ሌሎች</div><div class="cat-en">Others</div>
         </div>
       </div>
 
       <div class="why-box">
-        <div class="why-title">⭐ ለምን ETHIO WORK?</div>
+        <div class="why-title" id="whyTitle">⭐ ለምን ETHIO WORK?</div>
         <div class="why-grid">
           <div class="why-item"><div>🛡️</div><div class="why-am">አስተማማኝ</div><div class="why-en">Trusted</div></div>
           <div class="why-item"><div>⚡</div><div class="why-am">ፈጣን</div><div class="why-en">Fast</div></div>
@@ -490,11 +490,11 @@
 
       <div class="motto-banner">
         <span>🇪🇹</span>
-        <span>ኢትዮጵያ ስራ ይስራ! | <i>Together for a Better Ethiopia!</i></span>
+        <span id="mottoText">ኢትዮጵያ ስራ ይስራ! | <i>Together for a Better Ethiopia!</i></span>
       </div>
 
       <div class="sec-hdr">
-        <h2>የቅርብ ጊዜ ፖስቶች / Recent Posts</h2>
+        <h2 id="recentPostsTitle">የቅርብ ጊዜ ፖስቶች</h2>
       </div>
       <div id="homePostsList">በመጫን ላይ...</div>
       <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
@@ -508,7 +508,7 @@
         <h2 id="formHeading" style="color:var(--green);margin-top:0;">➕ አዲስ ስራ ወይም አገልግሎት ይለጥፉ</h2>
         <form id="postForm">
           <input type="hidden" id="editPostId" value="" />
-          <label>ምድብ (Category)</label>
+          <label id="lblCategory">ምድብ (Category)</label>
           <select id="category">
             <option value="IT & Tech">ቴክኖሎጂ / IT & Tech</option>
             <option value="Business">ንግድ / Business</option>
@@ -517,17 +517,17 @@
             <option value="Transport">ትራንስፖርት / Transport</option>
             <option value="Others">ሌሎች / Others</option>
           </select>
-          <label>ርዕስ (Title)</label>
+          <label id="lblTitle">ርዕስ (Title)</label>
           <input type="text" id="title" required placeholder="ለምሳሌ፡ የቧንቧ ሰራተኛ ያስፈልጋል" />
-          <label>አካባቢ / ከተማ (Location)</label>
+          <label id="lblLocation">አካባቢ / ከተማ (Location)</label>
           <input type="text" id="location" required placeholder="ለምሳሌ፡ ሳንጃ፣ ጎንደር፣ አዲስ አበባ" />
-          <label>ስልክ / WhatsApp ቁጥር</label>
+          <label id="lblPhone">ስልክ / WhatsApp ቁጥር</label>
           <input type="tel" id="phone" required placeholder="09..." />
-          <label>Telegram Username (አማራጭ)</label>
+          <label id="lblTelegram">Telegram Username (አማራጭ)</label>
           <input type="text" id="telegram" placeholder="ለምሳሌ፡ @ethio_user" />
-          <label>ዝርዝር መግለጫ (Description)</label>
+          <label id="lblDesc">ዝርዝር መግለጫ (Description)</label>
           <textarea id="description" required placeholder="ስለ ስራው ወይም አገልግሎቱ ዝርዝር ይጻፉ..."></textarea>
-          <label>ፎቶ ወይም ቪዲዮ (አማራጭ)</label>
+          <label id="lblMedia">ፎቶ ወይም ቪዲዮ (አማራጭ)</label>
           <input type="file" id="mediaFile" accept="image/*,video/*" />
           <button type="submit" class="btn btn-primary btn-green" id="submitBtn">ፖስት አድርግ (Post)</button>
           <button type="button" class="btn btn-share" id="cancelEditBtn" style="display:none;width:100%;justify-content:center;margin-top:6px;">ማስተካከያ ሰርዝ (Cancel)</button>
@@ -539,8 +539,8 @@
     <!-- 3. MY JOBS VIEW -->
     <section id="myJobsView" class="view">
       <div class="sec-hdr">
-        <h2>💼 የእኔ ፖስቶች / My Jobs</h2>
-        <button class="btn btn-green" onclick="openPostForm()">+ አዲስ</button>
+        <h2 id="myJobsTitle">💼 የእኔ ፖስቶች</h2>
+        <button class="btn btn-green" id="myJobsAddBtn" onclick="openPostForm()">+ አዲስ</button>
       </div>
       <div id="myPostsList">በመጫን ላይ...</div>
     </section>
@@ -550,11 +550,11 @@
       <!-- Firebase Auth Account Card -->
       <div class="card" id="authCard" style="text-align:center;">
         <div id="authLoggedOut">
-          <h3 style="margin:0 0 6px;color:var(--blue);">🔐 በGoogle Account ይግቡ</h3>
-          <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px;">
+          <h3 style="margin:0 0 6px;color:var(--blue);" id="authOutTitle">🔐 በGoogle Account ይግቡ</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px;" id="authOutDesc">
             ስልክ ቢቀይሩም <strong>My Jobs</strong> እና <strong>Profile</strong> መረጃዎ እንዳይጠፋ በGoogle ይግቡ። (የራስዎን ፖስት ማጥፋትም ይችላሉ!)
           </p>
-          <button class="btn btn-primary" style="background:#ea4335;margin-top:0;" onclick="signInWithGoogle()">
+          <button class="btn btn-primary" style="background:#ea4335;margin-top:0;" id="googleSignInBtn" onclick="signInWithGoogle()">
             🌐 በGoogle ይግቡ (Sign in with Google)
           </button>
         </div>
@@ -562,25 +562,38 @@
           <img id="authUserPhoto" src="" alt="User" style="width:58px;height:58px;border-radius:50%;border:2px solid var(--blue);object-fit:cover;" />
           <div id="authUserName" style="font-weight:800;font-size:1rem;margin-top:6px;"></div>
           <div id="authUserEmail" style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;"></div>
-          <button class="btn btn-del" onclick="signOutUser()">🚪 ውጣ (Sign Out)</button>
+          <button class="btn btn-del" id="signOutBtn" onclick="signOutUser()">🚪 ውጣ (Sign Out)</button>
         </div>
       </div>
 
       <div class="card">
-        <h2 style="color:var(--blue);margin-top:0;">👤 የእኔ መገለጫ / My Profile</h2>
-        <label>ሙሉ ስም (Full Name)</label>
+        <h2 style="color:var(--blue);margin-top:0;" id="profileHeading">👤 የእኔ መገለጫ</h2>
+        <label id="lblProfName">ሙሉ ስም (Full Name)</label>
         <input type="text" id="profName" placeholder="ስምዎን ያስገቡ" />
-        <label>ስልክ ቁጥር (Default Phone)</label>
+        <label id="lblProfPhone">ስልክ ቁጥር (Default Phone)</label>
         <input type="tel" id="profPhone" placeholder="09..." />
-        <label>አካባቢ (Default Location)</label>
+        <label id="lblProfLoc">አካባቢ (Default Location)</label>
         <input type="text" id="profLoc" placeholder="ለምሳሌ፡ ሳንጃ" />
-        <button class="btn btn-primary" onclick="saveProfile()">መረጃውን አስቀምጥ (Save)</button>
+        <button class="btn btn-primary" id="saveProfileBtn" onclick="saveProfile()">መረጃውን አስቀምጥ (Save)</button>
         <div class="status" id="profStatus"></div>
       </div>
     </section>
 
     <!-- 5. SETTINGS / ADMIN VIEW -->
     <section id="settingsView" class="view">
+      <!-- Language & Storage Settings for ALL Users -->
+      <div class="card">
+        <h3 style="margin:0 0 8px;color:var(--blue);" id="langStorageTitle">🌐 ቋንቋ እና ስቶሬጅ (Language & Storage)</h3>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn btn-edit" style="flex:1;justify-content:center;" onclick="setLanguage('am')">🇪🇹 አማርኛ</button>
+          <button class="btn btn-share" style="flex:1;justify-content:center;" onclick="setLanguage('en')">🇬🇧 English</button>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.82rem;color:var(--muted);" id="cacheInfoText">ጊዜያዊ ፋይሎች (Cache) ስቶሬጅ እንዳይሞላ ያጽዱ።</span>
+          <button class="btn btn-report" id="clearCacheBtn" onclick="clearAppCache()" style="white-space:nowrap;">🧹 አጽዳ</button>
+        </div>
+      </div>
+
       <!-- Admin Section: ONLY visible & usable when logged in with Admin Google Account -->
       <div class="card" id="adminCardContainer" style="display:none;">
         <h2 style="color:var(--blue);margin-top:0;">🛡️ Admin Dashboard</h2>
@@ -618,8 +631,8 @@
           <!-- Update Center -->
           <div class="admin-box">
             <h3>🔄 Update Center (ለሁሉም ተጠቃሚዎች)</h3>
-            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">5.1.0</span>)</label>
-            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 5.2.0" />
+            <label>አዲስ Version ቁጥር (አሁን ያለው: <span id="currVerLabel">5.2.0</span>)</label>
+            <input type="text" id="newUpdateVersion" placeholder="ለምሳሌ፡ 5.3.0" />
             <label>የአፕዴት መልዕክት</label>
             <input type="text" id="newUpdateMsg" placeholder="ለምሳሌ፡ አዳዲስ ማሻሻያዎች ተጨምረዋል!" />
             <button class="btn btn-primary btn-green" style="margin-top:8px;padding:9px;" onclick="publishUpdateNotice()">አፕዴት ማስታወቂያ ልቀቅ</button>
@@ -651,8 +664,8 @@
 
       <!-- Privacy Policy & Terms Card -->
       <div class="card">
-        <h3 style="margin:0 0 8px;color:var(--blue);">📜 የግላዊነት ፖሊሲ እና የአጠቃቀም ደንብ (Privacy & Terms)</h3>
-        <div class="privacy-text">
+        <h3 style="margin:0 0 8px;color:var(--blue);" id="privacyHeading">📜 የግላዊነት ፖሊሲ እና የአጠቃቀም ደንብ</h3>
+        <div class="privacy-text" id="privacyBody">
           • በ<strong>ETHIO WORK</strong> ላይ የሚያስገቡት ስልክ ቁጥር፣ ስም እና አካባቢ የሚቀመጠው የስራ ፈላጊዎች እና አሰሪዎች በቀጥታ እንዲገናኙ ለማድረግ ብቻ ነው።<br>
           • የግል መለያ መረጃዎ (ኢሜይል እና Profile) ለሌሎች ተጠቃሚዎች አይጋራም።<br>
           • <strong>ማስጠንቀቂያ፡</strong> ሥራ ለማግኘት ለማንም ሰው ቅድሚያ ገንዘብ አይክፈሉ። ማንኛውም አጠራጣሪ ፖስት ሲያዩ ሪፖርት ያድርጉ።
@@ -660,7 +673,7 @@
       </div>
 
       <div class="card" style="text-align:center;">
-        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v5.1</div>
+        <div style="font-size:0.85rem;color:var(--muted);">© 2026 <strong>ETHIO WORK</strong> — All Rights Reserved. | v5.2</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Developed by Workineh Zemenu</div>
         <button class="btn btn-share" id="checkUpdateBtn" style="margin-top:10px;">🔄 አፕዴት ፈትሽ (Check Update)</button>
       </div>
@@ -678,26 +691,26 @@
       <div id="reelSheetHeader" style="font-size:0.95rem;font-weight:800;"></div>
       <div id="reelSheetDesc" style="font-size:0.8rem;color:#cbd5e1;margin-top:3px;"></div>
       <div id="reelSheetActions" class="reel-sheet-grid"></div>
-      <button class="btn btn-share" style="width:100%;justify-content:center;margin-top:12px;padding:10px;" onclick="closeReelSheet()">ዝጋ (Close)</button>
+      <button class="btn btn-share" id="sheetCloseBtn" style="width:100%;justify-content:center;margin-top:12px;padding:10px;" onclick="closeReelSheet()">ዝጋ (Close)</button>
     </div>
   </div>
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-view="homeView" onclick="switchView('homeView')">
-      <span class="nav-icon">🏠</span><span>Home</span>
+      <span class="nav-icon">🏠</span><span id="navHome">መነሻ</span>
     </button>
     <button class="nav-item" data-view="videosView" onclick="openVideosFeed()">
-      <span class="nav-icon">🎬</span><span>Videos</span>
+      <span class="nav-icon">🎬</span><span id="navVideos">ቪዲዮዎች</span>
     </button>
     <button class="nav-item" data-view="myJobsView" onclick="switchView('myJobsView')">
-      <span class="nav-icon">💼</span><span>My Jobs</span>
+      <span class="nav-icon">💼</span><span id="navMyJobs">የእኔ ስራ</span>
     </button>
     <button class="nav-item" data-view="profileView" onclick="switchView('profileView')">
-      <span class="nav-icon">👥</span><span>My Profile</span>
+      <span class="nav-icon">👥</span><span id="navProfile">መገለጫ</span>
     </button>
     <button class="nav-item" data-view="settingsView" onclick="switchView('settingsView')">
-      <span class="nav-icon">⚙️</span><span>Settings</span>
+      <span class="nav-icon">⚙️</span><span id="navSettings">ቅንብር</span>
     </button>
   </nav>
 
@@ -724,6 +737,221 @@
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
   window.currentUser = null;
+
+  /* =========================================================
+     1. FULL LANGUAGE TRANSLATION SYSTEM (AMHARIC & ENGLISH)
+     ========================================================= */
+  let currentLang = localStorage.getItem("ethio_work_lang") || "am";
+
+  const I18N = {
+    am: {
+      toggleBtn: "EN",
+      heroSubAm: "ስራ ይፈልጉ፣ ስራ ይስጡ!",
+      heroSubEn: "Find or Offer Work in Ethiopia!",
+      scamWarning: "ማስጠንቀቂያ፡ ሥራ ለማግኘት ቅድሚያ ገንዘብ አይክፈሉ! አጠራጣሪ ፖስት ካዩ ሪፖርት ያድርጉ።",
+      seekerTitle: "የስራ ፈላጊ<br>Job Seeker",
+      seekerSub: "ስራ ይፈልጉ",
+      employerTitle: "የስራ አቅራቢ<br>Employer",
+      employerSub: "ስራ ይስጡ",
+      searchPlaceholder: "ስራ ይፈልጉ... / Search...",
+      searchBtn: "ፈልግ",
+      allLocations: "📍 ሁሉም አካባቢዎች (All Locations)",
+      catSectionTitle: "💼 የስራ ምድቦች",
+      viewAll: "ሁሉንም ይመልከቱ →",
+      whyTitle: "⭐ ለምን ETHIO WORK?",
+      mottoText: "ኢትዮጵያ ስራ ይስራ! | Together for a Better Ethiopia!",
+      recentPostsTitle: "የቅርብ ጊዜ ፖስቶች",
+      loadMore: "➕ ተጨማሪ አሳይ",
+      formHeading: "➕ አዲስ ስራ ወይም አገልግሎት ይለጥፉ",
+      lblCategory: "ምድብ (Category)",
+      lblTitle: "ርዕስ (Title)",
+      lblLocation: "አካባቢ / ከተማ (Location)",
+      lblPhone: "ስልክ / WhatsApp ቁጥር",
+      lblTelegram: "Telegram Username (አማራጭ)",
+      lblDesc: "ዝርዝር መግለጫ (Description)",
+      lblMedia: "ፎቶ ወይም ቪዲዮ (አማራጭ)",
+      submitBtn: "ፖስት አድርግ",
+      cancelEdit: "ማስተካከያ ሰርዝ",
+      myJobsTitle: "💼 የእኔ ፖስቶች",
+      addBtn: "+ አዲስ",
+      authOutTitle: "🔐 በGoogle Account ይግቡ",
+      authOutDesc: "ስልክ ቢቀይሩም My Jobs እና Profile መረጃዎ እንዳይጠፋ በGoogle ይግቡ። (የራስዎን ፖስት ማጥፋትም ይችላሉ!)",
+      googleSignIn: "🌐 በGoogle ይግቡ",
+      signOut: "🚪 ውጣ",
+      profileHeading: "👤 የእኔ መገለጫ",
+      lblProfName: "ሙሉ ስም",
+      lblProfPhone: "ስልክ ቁጥር",
+      lblProfLoc: "አካባቢ / ከተማ",
+      saveProfile: "መረጃውን አስቀምጥ",
+      langStorageTitle: "🌐 ቋንቋ እና ስቶሬጅ (Language & Storage)",
+      cacheInfoText: "ጊዜያዊ ፋይሎች (Cache) ስቶሬጅ እንዳይሞላ ያጽዱ።",
+      clearCacheBtn: "🧹 አጽዳ",
+      privacyHeading: "📜 የግላዊነት ፖሊሲ እና የአጠቃቀም ደንብ",
+      privacyBody: "• በ<strong>ETHIO WORK</strong> ላይ የሚያስገቡት ስልክ ቁጥር፣ ስም እና አካባቢ የሚቀመጠው የስራ ፈላጊዎች እና አሰሪዎች በቀጥታ እንዲገናኙ ለማድረግ ብቻ ነው።<br>• የግል መለያ መረጃዎ (ኢሜይል እና Profile) ለሌሎች ተጠቃሚዎች አይጋራም።<br>• <strong>ማስጠንቀቂያ፡</strong> ሥራ ለማግኘት ለማንም ሰው ቅድሚያ ገንዘብ አይክፈሉ። ማንኛውም አጠራጣሪ ፖስት ሲያዩ ሪፖርት ያድርጉ።",
+      checkUpdate: "🔄 አፕዴት ፈትሽ",
+      closeBtn: "ዝጋ",
+      navHome: "መነሻ",
+      navVideos: "ቪዲዮዎች",
+      navMyJobs: "የእኔ ስራ",
+      navProfile: "መገለጫ",
+      navSettings: "ቅንብር",
+      noPosts: "ምንም ፖስት አልተገኘም።",
+      noMyPosts: "እስካሁን የለጠፉት ስራ የለም።",
+      moreOptions: "⋯ አማራጮች",
+      holdHint: "ለአማራጮች ቪዲዮውን ተጭነው ይያዙ",
+      cacheCleared: "✅ ጊዜያዊ ፋይሎች (Cache) ጸድተዋል! ስቶሬጅዎ ቀልሏል።"
+    },
+    en: {
+      toggleBtn: "አማ",
+      heroSubAm: "Find or Offer Work in Ethiopia!",
+      heroSubEn: "ስራ ይፈልጉ፣ ስራ ይስጡ!",
+      scamWarning: "Warning: Never pay money in advance to get a job! Report any suspicious posts.",
+      seekerTitle: "Job Seeker",
+      seekerSub: "Find a Job",
+      employerTitle: "Employer",
+      employerSub: "Post a Job",
+      searchPlaceholder: "Search for jobs or services...",
+      searchBtn: "Search",
+      allLocations: "📍 All Locations",
+      catSectionTitle: "💼 Job Categories",
+      viewAll: "View All →",
+      whyTitle: "⭐ Why ETHIO WORK?",
+      mottoText: "Together for a Better Ethiopia!",
+      recentPostsTitle: "Recent Posts",
+      loadMore: "➕ Load More",
+      formHeading: "➕ Post a New Job or Service",
+      lblCategory: "Category",
+      lblTitle: "Job Title",
+      lblLocation: "Location / City",
+      lblPhone: "Phone / WhatsApp Number",
+      lblTelegram: "Telegram Username (Optional)",
+      lblDesc: "Description",
+      lblMedia: "Photo or Video (Optional)",
+      submitBtn: "Post Now",
+      cancelEdit: "Cancel Edit",
+      myJobsTitle: "💼 My Posted Jobs",
+      addBtn: "+ New",
+      authOutTitle: "🔐 Sign in with Google",
+      authOutDesc: "Sign in so your My Jobs and Profile stay safe across devices. (Required to delete your own posts!)",
+      googleSignIn: "🌐 Sign in with Google",
+      signOut: "🚪 Sign Out",
+      profileHeading: "👤 My Profile",
+      lblProfName: "Full Name",
+      lblProfPhone: "Default Phone",
+      lblProfLoc: "Default Location",
+      saveProfile: "Save Profile",
+      langStorageTitle: "🌐 Language & Storage",
+      cacheInfoText: "Clear temporary cache to free up phone storage.",
+      clearCacheBtn: "🧹 Clear",
+      privacyHeading: "📜 Privacy Policy & Terms",
+      privacyBody: "• Phone numbers, names, and locations submitted on <strong>ETHIO WORK</strong> are used solely to connect job seekers and employers.<br>• Your email and account profile are never shared publicly.<br>• <strong>Warning:</strong> Never pay upfront fees for a job. Report suspicious listings immediately.",
+      checkUpdate: "🔄 Check for Updates",
+      closeBtn: "Close",
+      navHome: "Home",
+      navVideos: "Videos",
+      navMyJobs: "My Jobs",
+      navProfile: "Profile",
+      navSettings: "Settings",
+      noPosts: "No posts found.",
+      noMyPosts: "You haven't posted any jobs yet.",
+      moreOptions: "⋯ Options",
+      holdHint: "Hold video for more options",
+      cacheCleared: "✅ Temporary cache cleared! Storage freed up."
+    }
+  };
+
+  function applyLanguage() {
+    const t = I18N[currentLang] || I18N.am;
+    document.documentElement.lang = currentLang;
+    document.getElementById("langToggle").textContent = t.toggleBtn;
+    document.getElementById("heroSubAm").textContent = t.heroSubAm;
+    document.getElementById("heroSubEn").textContent = t.heroSubEn;
+    document.getElementById("scamWarningText").textContent = t.scamWarning;
+    document.getElementById("seekerCardTitle").innerHTML = t.seekerTitle;
+    document.getElementById("seekerCardSub").innerHTML = t.seekerSub;
+    document.getElementById("employerCardTitle").innerHTML = t.employerTitle;
+    document.getElementById("employerCardSub").innerHTML = t.employerSub;
+    document.getElementById("homeSearchInput").placeholder = t.searchPlaceholder;
+    document.getElementById("searchBtnText").textContent = t.searchBtn;
+    document.getElementById("catSectionTitle").textContent = t.catSectionTitle;
+    document.getElementById("viewAllCatsBtn").textContent = t.viewAll;
+    document.getElementById("whyTitle").textContent = t.whyTitle;
+    document.getElementById("mottoText").textContent = t.mottoText;
+    document.getElementById("recentPostsTitle").textContent = t.recentPostsTitle;
+    document.getElementById("loadMoreBtn").textContent = t.loadMore;
+
+    if (!document.getElementById("editPostId").value) {
+      document.getElementById("formHeading").textContent = t.formHeading;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+    }
+    document.getElementById("lblCategory").textContent = t.lblCategory;
+    document.getElementById("lblTitle").textContent = t.lblTitle;
+    document.getElementById("lblLocation").textContent = t.lblLocation;
+    document.getElementById("lblPhone").textContent = t.lblPhone;
+    document.getElementById("lblTelegram").textContent = t.lblTelegram;
+    document.getElementById("lblDesc").textContent = t.lblDesc;
+    document.getElementById("lblMedia").textContent = t.lblMedia;
+    document.getElementById("cancelEditBtn").textContent = t.cancelEdit;
+
+    document.getElementById("myJobsTitle").textContent = t.myJobsTitle;
+    document.getElementById("myJobsAddBtn").textContent = t.addBtn;
+    document.getElementById("authOutTitle").textContent = t.authOutTitle;
+    document.getElementById("authOutDesc").textContent = t.authOutDesc;
+    document.getElementById("googleSignInBtn").textContent = t.googleSignIn;
+    document.getElementById("signOutBtn").textContent = t.signOut;
+    document.getElementById("profileHeading").textContent = t.profileHeading;
+    document.getElementById("lblProfName").textContent = t.lblProfName;
+    document.getElementById("lblProfPhone").textContent = t.lblProfPhone;
+    document.getElementById("lblProfLoc").textContent = t.lblProfLoc;
+    document.getElementById("saveProfileBtn").textContent = t.saveProfile;
+
+    document.getElementById("langStorageTitle").textContent = t.langStorageTitle;
+    document.getElementById("cacheInfoText").textContent = t.cacheInfoText;
+    document.getElementById("clearCacheBtn").textContent = t.clearCacheBtn;
+    document.getElementById("privacyHeading").textContent = t.privacyHeading;
+    document.getElementById("privacyBody").innerHTML = t.privacyBody;
+    document.getElementById("checkUpdateBtn").textContent = t.checkUpdate;
+    document.getElementById("sheetCloseBtn").textContent = t.closeBtn;
+
+    document.getElementById("navHome").textContent = t.navHome;
+    document.getElementById("navVideos").textContent = t.navVideos;
+    document.getElementById("navMyJobs").textContent = t.navMyJobs;
+    document.getElementById("navProfile").textContent = t.navProfile;
+    document.getElementById("navSettings").textContent = t.navSettings;
+
+    updateLocationFilterOptions();
+    if (typeof window.renderAll === "function" && allPosts.length > 0) window.renderAll();
+  }
+
+  window.setLanguage = (lang) => {
+    currentLang = lang;
+    localStorage.setItem("ethio_work_lang", lang);
+    applyLanguage();
+  };
+
+  document.getElementById("langToggle").addEventListener("click", () => {
+    window.setLanguage(currentLang === "am" ? "en" : "am");
+  });
+
+  /* =========================================================
+     2. STORAGE / CACHE CLEANER (For Users)
+     ========================================================= */
+  window.clearAppCache = async () => {
+    const t = I18N[currentLang] || I18N.am;
+    if ("caches" in window) {
+      const names = await caches.keys();
+      await Promise.all(names.map(n => caches.delete(n)));
+    }
+    // Unload any offscreen videos in memory
+    document.querySelectorAll("video").forEach(v => {
+      v.pause();
+      if (v.dataset.src) {
+        v.removeAttribute("src");
+        v.load();
+      }
+    });
+    alert(t.cacheCleared);
+  };
 
   // XSS Protection
   function esc(str) {
@@ -755,7 +983,7 @@
     return { url: data.secure_url, type: data.resource_type };
   }
 
-  const APP_VERSION = "5.1.0";
+  const APP_VERSION = "5.2.0";
   const ADMIN_EMAIL = "worknehzemenu21@gmail.com";
   const PAGE_SIZE = 15;
   const REPORT_ALERT_LIMIT = 5;
@@ -780,7 +1008,6 @@
   window.adminOnlyReported = false;
   window.selectedCategory = "";
 
-  // Persistent anonymous ID (kept alongside Google UID so pre-login posts aren't lost)
   const localOwnerId = localStorage.getItem("ethio_work_owner_id") || ("usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8));
   localStorage.setItem("ethio_work_owner_id", localOwnerId);
   let myOwnerId = localOwnerId;
@@ -797,7 +1024,6 @@
     }
   }
 
-  // Like Helpers
   function getLikedPosts() {
     try { return JSON.parse(localStorage.getItem("ethio_work_liked") || "[]"); }
     catch { return []; }
@@ -817,7 +1043,6 @@
     const alreadyLiked = likedList.includes(id);
     const delta = alreadyLiked ? -1 : 1;
 
-    // 1. Update local state & UI immediately (fast response without stopping video)
     setPostLiked(id, !alreadyLiked);
     p.likeCount = Math.max(0, (p.likeCount || 0) + delta);
 
@@ -826,22 +1051,18 @@
       btn.innerHTML = `${!alreadyLiked ? "❤️" : "🤍"} <span>${p.likeCount}</span>`;
     });
 
-    // 2. Save to Firestore
     try {
       await updateDoc(doc(db, "posts", id), { likeCount: increment(delta) });
     } catch (err) {
-      // Revert if network/Firestore fails
       setPostLiked(id, alreadyLiked);
       p.likeCount = Math.max(0, (p.likeCount || 0) - delta);
       document.querySelectorAll(`[data-like-btn="${id}"]`).forEach(btn => {
         btn.classList.toggle("liked", alreadyLiked);
         btn.innerHTML = `${alreadyLiked ? "❤️" : "🤍"} <span>${p.likeCount}</span>`;
       });
-      console.error("Like error:", err);
     }
   };
 
-  // Listen to App Config (Update Center)
   onSnapshot(doc(db, "settings", "app_config"), (snap) => {
     if (snap.exists()) {
       const cfg = snap.data();
@@ -893,23 +1114,23 @@
 
   function formatTimeAgo(ts) {
     let dateObj = null;
-    if (!ts) return "አሁን";
+    if (!ts) return currentLang === "en" ? "Just now" : "አሁን";
     if (typeof ts.toDate === "function") dateObj = ts.toDate();
     else if (ts.seconds) dateObj = new Date(ts.seconds * 1000);
     else if (ts instanceof Date) dateObj = ts;
     else dateObj = new Date(ts);
-    if (!dateObj || isNaN(dateObj.getTime())) return "አሁን";
+    if (!dateObj || isNaN(dateObj.getTime())) return currentLang === "en" ? "Just now" : "አሁን";
 
     const diffSec = Math.floor((Date.now() - dateObj.getTime()) / 1000);
-    if (diffSec < 60) return "አሁን";
+    if (diffSec < 60) return currentLang === "en" ? "Just now" : "አሁን";
     const diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return `ከ ${diffMin} ደቂቃ በፊት`;
+    if (diffMin < 60) return currentLang === "en" ? `${diffMin}m ago` : `ከ ${diffMin} ደቂቃ በፊት`;
     const diffHr = Math.floor(diffMin / 60);
-    if (diffHr < 24) return `ከ ${diffHr} ሰዓት በፊት`;
+    if (diffHr < 24) return currentLang === "en" ? `${diffHr}h ago` : `ከ ${diffHr} ሰዓት በፊት`;
     const diffDay = Math.floor(diffHr / 24);
-    if (diffDay < 30) return `ከ ${diffDay} ቀን በፊት`;
+    if (diffDay < 30) return currentLang === "en" ? `${diffDay}d ago` : `ከ ${diffDay} ቀን በፊት`;
     const diffMon = Math.floor(diffDay / 30);
-    return `ከ ${diffMon} ወር በፊት`;
+    return currentLang === "en" ? `${diffMon}mo ago` : `ከ ${diffMon} ወር በፊት`;
   }
 
   function updateAdminReportNotifications() {
@@ -939,8 +1160,9 @@
     const sel = document.getElementById("locationFilter");
     if (!sel) return;
     const prev = sel.value;
+    const t = I18N[currentLang] || I18N.am;
     const locs = [...new Set(allPosts.map(p => (p.location || "").trim()).filter(Boolean))].sort();
-    sel.innerHTML = `<option value="">📍 ሁሉም አካባቢዎች (All Locations)</option>` +
+    sel.innerHTML = `<option value="">${t.allLocations}</option>` +
       locs.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
     if (locs.includes(prev)) sel.value = prev;
   }
@@ -1039,8 +1261,8 @@
     const mediaSrc = currMedia ? safeUrl(currMedia.url) : "";
     const mediaHtml = mediaSrc
       ? (currMedia.type === "video"
-          ? `<div class="ad-media"><video src="${esc(mediaSrc)}" autoplay muted loop playsinline></video></div>`
-          : `<div class="ad-media"><img src="${esc(mediaSrc)}" alt="Ad" /></div>`)
+          ? `<div class="ad-media"><video src="${esc(mediaSrc)}" autoplay muted loop playsinline preload="metadata"></video></div>`
+          : `<div class="ad-media"><img src="${esc(mediaSrc)}" alt="Ad" loading="lazy" /></div>`)
       : "";
     const dotsHtml = allAds.length > 1
       ? `<div class="ad-dots">${allAds.map((_, i) => `<span class="ad-dot ${i === currentAdIndex ? "active" : ""}"></span>`).join("")}</div>`
@@ -1052,7 +1274,7 @@
     wrap.style.display = "block";
     wrap.innerHTML = `
       <div class="ad-banner">
-        <span class="ad-tag">📢 ማስታወቂያ</span>
+        <span class="ad-tag">${currentLang === "en" ? "📢 Sponsored" : "📢 ማስታወቂያ"}</span>
         ${photoCountBadge}
         ${mediaHtml}
         <div class="ad-body">
@@ -1060,7 +1282,7 @@
             <div class="ad-title">${esc(ad.title || "")}</div>
             ${ad.desc ? `<div class="ad-desc">${esc(ad.desc)}</div>` : ""}
           </div>
-          ${href ? `<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="${esc(href)}" style="white-space:nowrap;">ይመልከቱ →</a>` : ""}
+          ${href ? `<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="${esc(href)}" style="white-space:nowrap;">${currentLang === "en" ? "Open →" : "ይመልከቱ →"}</a>` : ""}
         </div>
         ${dotsHtml}
       </div>
@@ -1082,7 +1304,6 @@
       const mediaList = getAdMediaList(allAds[currentAdIndex]);
       if (mediaList.length > 1) {
         const currMedia = mediaList[currentAdMediaIndex];
-        // Don't cut off ad videos every 3.3 seconds
         if (currMedia && currMedia.type === "video") return;
         currentAdMediaIndex = (currentAdMediaIndex + 1) % mediaList.length;
         renderAdBanner();
@@ -1166,7 +1387,6 @@
     }
   });
 
-  // Load saved profile from localStorage immediately
   const savedProf = JSON.parse(localStorage.getItem("ethio_work_profile") || "{}");
   document.getElementById("profName").value = savedProf.name || "";
   document.getElementById("profPhone").value = savedProf.phone || "";
@@ -1197,7 +1417,7 @@
       }
     }
     st.style.color = "#15803d";
-    st.textContent = "✅ መረጃው ተቀምጧል!";
+    st.textContent = currentLang === "en" ? "✅ Profile saved!" : "✅ መረጃው ተቀምጧል!";
   };
 
   window.signInWithGoogle = async () => {
@@ -1209,15 +1429,15 @@
   };
 
   window.signOutUser = async () => {
-    if (!confirm("ከአካውንትዎ መውጣት ይፈልጋሉ?")) return;
+    if (!confirm(currentLang === "en" ? "Sign out of your account?" : "ከአካውንትዎ መውጣት ይፈልጋሉ?")) return;
     await signOut(auth);
   };
 
-  // Dedicated Firestore query for My Jobs (fetches beyond the latest 15 posts!)
   async function loadMyJobs() {
     const listEl = document.getElementById("myPostsList");
     if (!listEl) return;
-    listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">በመጫን ላይ...</div>`;
+    const t = I18N[currentLang] || I18N.am;
+    listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;">...</div>`;
     try {
       const ids = [...new Set([myOwnerId, localOwnerId].filter(Boolean))];
       const results = [];
@@ -1232,14 +1452,13 @@
       myJobsPosts = results;
       listEl.innerHTML = myJobsPosts.length
         ? myJobsPosts.map(p => postCardHtml(p, false, true)).join("")
-        : `<div class="card" style="text-align:center;color:#64748b;">እስካሁን የለጠፉት ስራ የለም።</div>`;
+        : `<div class="card" style="text-align:center;color:#64748b;">${t.noMyPosts}</div>`;
       bindPostLongPress("myPostsList");
     } catch (err) {
-      listEl.innerHTML = `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${esc(err.message)}</div>`;
+      listEl.innerHTML = `<div class="card" style="color:#dc2626;text-align:center;">❌ ${esc(err.message)}</div>`;
     }
   }
 
-  // Auth State + Admin verification strictly by verified Google email
   onAuthStateChanged(auth, async (user) => {
     window.currentUser = user;
     isAdminUser = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
@@ -1258,7 +1477,7 @@
       if (inBox) inBox.style.display = "block";
       const photoEl = document.getElementById("authUserPhoto");
       if (photoEl) photoEl.src = safeUrl(user.photoURL) || "";
-      document.getElementById("authUserName").textContent = user.displayName || "ተጠቃሚ";
+      document.getElementById("authUserName").textContent = user.displayName || "User";
       document.getElementById("authUserEmail").textContent = user.email || "";
 
       try {
@@ -1304,9 +1523,15 @@
   window.switchView = (viewId) => {
     closeReelSheet();
     const rv = document.getElementById("videosView");
-    if (rv) {
+    if (rv && viewId !== "videosView") {
       rv.classList.remove("active");
-      rv.querySelectorAll("video").forEach(v => v.pause());
+      // Release ALL video memory when leaving TikTok Reels feed!
+      rv.querySelectorAll("video").forEach(v => {
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+      });
+      rv.innerHTML = "";
     }
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.getElementById(viewId).classList.add("active");
@@ -1324,7 +1549,8 @@
         if (m.type === "video" && safeUrl(m.url)) {
           items.push({
             kind: "ad", id: a.id, mediaIdx: idx,
-            badge: "📢 ማስታወቂያ", title: a.title || "", desc: a.desc || "",
+            badge: currentLang === "en" ? "📢 Sponsored" : "📢 ማስታወቂያ",
+            title: a.title || "", desc: a.desc || "",
             videoUrl: safeUrl(m.url), link: formatAdLink(a.link || "")
           });
         }
@@ -1334,7 +1560,7 @@
       if (p.mediaType === "video" && safeUrl(p.mediaUrl)) {
         items.push({
           kind: "post", id: p.id, mediaIdx: 0,
-          badge: `${p.verified ? "✅ የተረጋገጠ • " : ""}💼 ${p.category || "ስራ"} • ${p.location || ""}`,
+          badge: `${p.verified ? "✅ " : ""}💼 ${p.category || "Job"} • ${p.location || ""}`,
           title: p.title || "", desc: p.description || "",
           videoUrl: safeUrl(p.mediaUrl),
           timeAgo: formatTimeAgo(p.createdAt),
@@ -1352,16 +1578,16 @@
     const waPhone = cleanPhone.startsWith("0") ? "251" + cleanPhone.slice(1) : cleanPhone;
     const tgClean = String(p.telegram || "").replace(/[^a-zA-Z0-9_]/g, "");
 
-    document.getElementById("reelSheetHeader").textContent = p.title || "አማራጮች";
+    document.getElementById("reelSheetHeader").textContent = p.title || "";
     document.getElementById("reelSheetDesc").textContent = `${p.location || ""} • ${formatTimeAgo(p.createdAt)}`;
 
     document.getElementById("reelSheetActions").innerHTML = `
-      <a class="btn btn-call" href="tel:${esc(cleanPhone)}"><span>📞</span><span>ይደውሉ</span></a>
+      <a class="btn btn-call" href="tel:${esc(cleanPhone)}"><span>📞</span><span>${currentLang === "en" ? "Call" : "ይደውሉ"}</span></a>
       <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(waPhone)}"><span>💬</span><span>WhatsApp</span></a>
       ${tgClean ? `<a class="btn btn-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tgClean)}"><span>✈️</span><span>Telegram</span></a>` : ""}
       <button class="btn btn-dl" onclick="downloadPost('${esc(p.id)}'); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
-      <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${esc(p.id)}');"><span>🔗</span><span>አጋራ</span></button>
-      <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${esc(p.id)}');"><span>🚩</span><span>ሪፖርት</span></button>
+      <button class="btn btn-share" onclick="closeReelSheet(); sharePost('${esc(p.id)}');"><span>🔗</span><span>${currentLang === "en" ? "Share" : "አጋራ"}</span></button>
+      <button class="btn btn-report" onclick="closeReelSheet(); reportPost('${esc(p.id)}');"><span>🚩</span><span>${currentLang === "en" ? "Report" : "ሪፖርት"}</span></button>
     `;
     document.getElementById("reelSheetBackdrop").classList.add("show");
   };
@@ -1373,10 +1599,10 @@
       window.openPostSheet(it.id);
       return;
     }
-    document.getElementById("reelSheetHeader").textContent = it.title || "አማራጮች";
+    document.getElementById("reelSheetHeader").textContent = it.title || "";
     document.getElementById("reelSheetDesc").textContent = it.desc || "";
     document.getElementById("reelSheetActions").innerHTML = `
-      ${it.link ? `<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="${esc(it.link)}"><span>🔗</span><span>ይመልከቱ</span></a>` : ""}
+      ${it.link ? `<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="${esc(it.link)}"><span>🔗</span><span>${currentLang === "en" ? "Open" : "ይመልከቱ"}</span></a>` : ""}
       <button class="btn btn-dl" onclick="downloadMediaById('ad', '${esc(it.id)}', ${it.mediaIdx || 0}); closeReelSheet();"><span>⬇️</span><span>Download</span></button>
     `;
     document.getElementById("reelSheetBackdrop").classList.add("show");
@@ -1391,22 +1617,27 @@
     renderVideosFeed();
   };
 
+  /* =========================================================
+     3. SMART MEMORY-SAFE REELS (AUTO-UNLOAD OFF-SCREEN VIDEOS)
+     ========================================================= */
   function renderVideosFeed() {
+    const t = I18N[currentLang] || I18N.am;
     const wrap = document.getElementById("videosView");
     currentReelItems = buildReelsItems();
     if (!currentReelItems.length) {
-      wrap.innerHTML = `<div class="reel-empty">🎬 እስካሁን ምንም ቪዲዮ አልተለቀቀም።<br><br>ስራ ወይም ማስታወቂያ ሲለቁ ቪዲዮ ከጨመሩ እዚህ እንደ TikTok ይታያል!</div>`;
+      wrap.innerHTML = `<div class="reel-empty">🎬 ${currentLang === "en" ? "No videos posted yet." : "እስካሁን ምንም ቪዲዮ አልተለቀቀም።"}</div>`;
       return;
     }
+    // Note: data-src is used instead of src so videos do NOT download all at once!
     wrap.innerHTML = currentReelItems.map((it, idx) => `
       <div class="reel-item" data-idx="${idx}">
-        <video src="${esc(it.videoUrl)}" loop playsinline controls preload="metadata"></video>
+        <video data-src="${esc(it.videoUrl)}" data-vidx="${idx}" loop playsinline controls preload="none"></video>
         <div class="reel-overlay">
           <span class="reel-tag">${esc(it.badge)}${it.timeAgo ? ` • 🕒 ${esc(it.timeAgo)}` : ""}</span>
           <div class="reel-title">${esc(it.title)}</div>
           <div class="reel-desc">${esc(it.desc)}</div>
           <div class="reel-hint">
-            <span>ለአማራጮች ቪዲዮውን ተጭነው ይያዙ</span>
+            <span>${t.holdHint}</span>
             <div style="display:flex;gap:6px;align-items:center;">
               ${it.kind === "post" ? `
                 <button class="reel-like-btn ${getLikedPosts().includes(it.id) ? "liked" : ""}"
@@ -1414,7 +1645,7 @@
                         onclick="event.stopPropagation(); toggleLikePost('${esc(it.id)}')">
                   ${getLikedPosts().includes(it.id) ? "❤️" : "🤍"} <span>${it.likeCount || 0}</span>
                 </button>` : ""}
-              <button class="reel-more-btn" onclick="openReelSheet(${idx})">⋯ አማራጮች</button>
+              <button class="reel-more-btn" onclick="openReelSheet(${idx})">${t.moreOptions}</button>
             </div>
           </div>
         </div>
@@ -1443,8 +1674,28 @@
     if (reelObserver) reelObserver.disconnect();
     reelObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.play().catch(() => {});
-        else entry.target.pause();
+        const video = entry.target;
+        const activeIdx = Number(video.dataset.vidx);
+
+        if (entry.isIntersecting) {
+          // Load and play ONLY the visible video
+          if (!video.getAttribute("src") && video.dataset.src) {
+            video.setAttribute("src", video.dataset.src);
+          }
+          video.play().catch(() => {});
+
+          // Unload distant videos (2 or more items away) to free RAM & temp storage!
+          wrap.querySelectorAll("video").forEach(other => {
+            const oIdx = Number(other.dataset.vidx);
+            if (Math.abs(oIdx - activeIdx) >= 2 && other.getAttribute("src")) {
+              other.pause();
+              other.removeAttribute("src");
+              other.load();
+            }
+          });
+        } else {
+          video.pause();
+        }
       });
     }, { root: wrap, threshold: 0.65 });
     wrap.querySelectorAll("video").forEach(v => reelObserver.observe(v));
@@ -1467,7 +1718,7 @@
   window.filterByCategory = (cat) => {
     window.selectedCategory = window.selectedCategory === cat ? "" : cat;
     document.querySelectorAll(".cat-item").forEach(el => {
-      el.classList.toggle("active", el.innerText.includes(window.selectedCategory) && window.selectedCategory !== "");
+      el.classList.toggle("active", el.dataset.cat === window.selectedCategory && window.selectedCategory !== "");
     });
     window.renderAll();
     document.getElementById("homePostsList").scrollIntoView({ behavior: "smooth" });
@@ -1480,13 +1731,6 @@
   document.getElementById("homeSearchInput").addEventListener("input", () => window.renderAll());
   document.getElementById("adminQuickBtn").addEventListener("click", () => {
     if (isAdminUser) window.switchView("settingsView");
-  });
-
-  let lang = "am";
-  document.getElementById("langToggle").addEventListener("click", () => {
-    lang = lang === "am" ? "en" : "am";
-    document.getElementById("langToggle").textContent = lang === "am" ? "EN" : "አማ";
-    document.getElementById("heroSubAm").textContent = lang === "am" ? "ስራ ይፈልጉ፣ ስራ ይስጡ!" : "Find or Offer Work!";
   });
 
   document.getElementById("checkUpdateBtn").addEventListener("click", () => {
@@ -1507,9 +1751,10 @@
 
   function resetForm() {
     form.reset();
+    const t = I18N[currentLang] || I18N.am;
     document.getElementById("editPostId").value = "";
-    document.getElementById("formHeading").textContent = "➕ አዲስ ስራ ወይም አገልግሎት ይለጥፉ";
-    submitBtn.textContent = "ፖስት አድርግ (Post)";
+    document.getElementById("formHeading").textContent = t.formHeading;
+    submitBtn.textContent = t.submitBtn;
     cancelEditBtn.style.display = "none";
   }
   cancelEditBtn.addEventListener("click", resetForm);
@@ -1518,7 +1763,7 @@
     e.preventDefault();
     submitBtn.disabled = true;
     statusMsg.style.color = "#0b4db8";
-    statusMsg.textContent = "በመላክ ላይ...";
+    statusMsg.textContent = currentLang === "en" ? "Submitting..." : "በመላክ ላይ...";
 
     const editId = document.getElementById("editPostId").value;
     try {
@@ -1549,7 +1794,7 @@
         payload.createdAt = serverTimestamp();
         if (!payload.mediaUrl) { payload.mediaUrl = ""; payload.mediaType = ""; }
         await addDoc(collection(db, "posts"), payload);
-        statusMsg.textContent = "✅ በተሳካ ሁኔታ ተለጥፏል!";
+        statusMsg.textContent = currentLang === "en" ? "✅ Posted successfully!" : "✅ በተሳካ ሁኔታ ተለጥፏል!";
       }
       statusMsg.style.color = "#15803d";
       resetForm();
@@ -1596,15 +1841,14 @@
     window.renderAll();
   };
 
-  // Allows Admin OR the post's owner (when signed in with Google) to delete a post
   window.deletePost = async (id) => {
     const p = allPosts.find(x => x.id === id) || myJobsPosts.find(x => x.id === id);
     const isOwner = !!(p && window.currentUser && p.ownerId === window.currentUser.uid);
     if (!isAdminUser && !isOwner) {
-      alert("የራስዎን ፖስት ለማጥፋት እባክዎ መጀመሪያ በGoogle Account ይግቡ (My Profile → Sign in with Google)!");
+      alert(currentLang === "en" ? "Please sign in with Google to delete your post." : "የራስዎን ፖስት ለማጥፋት እባክዎ መጀመሪያ በGoogle Account ይግቡ!");
       return;
     }
-    if (!confirm("ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
+    if (!confirm(currentLang === "en" ? "Delete this post?" : "ይህን ፖስት ማጥፋት ይፈልጋሉ?")) return;
     try {
       await deleteDoc(doc(db, "posts", id));
       allPosts = allPosts.filter(x => x.id !== id);
@@ -1618,17 +1862,17 @@
 
   window.reportPost = async (id) => {
     if (getReportedPosts().includes(id)) {
-      alert("ይህንን ፖስት ቀድመው ሪፖርት አድርገዋል።");
+      alert(currentLang === "en" ? "You already reported this post." : "ይህንን ፖስት ቀድመው ሪፖርት አድርገዋል።");
       return;
     }
-    if (!confirm("ይህ ፖስት አጠራጣሪ/ተገቢ ያልሆነ ነው ብለው ሪፖርት ያደርጋሉ?")) return;
+    if (!confirm(currentLang === "en" ? "Report this post as suspicious?" : "ይህ ፖስት አጠራጣሪ ነው ብለው ሪፖርት ያደርጋሉ?")) return;
     try {
       await updateDoc(doc(db, "posts", id), { reportCount: increment(1) });
       markPostReported(id);
       const p = allPosts.find(x => x.id === id);
       if (p) p.reportCount = (p.reportCount || 0) + 1;
       window.renderAll();
-      alert("ሪፖርትዎ ተልኳል። አድሚኑ አይቶ እርምጃ ይወስዳል!");
+      alert(currentLang === "en" ? "Report submitted." : "ሪፖርትዎ ተልኳል። አድሚኑ አይቶ እርምጃ ይወስዳል!");
     } catch (err) {
       alert("ሪፖርት መላክ አልተቻለም: " + err.message);
     }
@@ -1639,20 +1883,21 @@
     if (!p) return;
     const text = `ETHIO WORK\n${p.title} (${p.location})\n${p.description}\n📞 ${p.phone}\n${window.location.href}`;
     if (navigator.share) await navigator.share({ title: p.title, text });
-    else { await navigator.clipboard.writeText(text); alert("ሊንኩ ኮፒ ተደርጓል!"); }
+    else { await navigator.clipboard.writeText(text); alert(currentLang === "en" ? "Link copied!" : "ሊንኩ ኮፒ ተደርጓል!"); }
   };
 
   function postCardHtml(p, forceAdminMode = false, isMyJobsView = false) {
+    const t = I18N[currentLang] || I18N.am;
     const isAdminView = forceAdminMode === true && isAdminUser;
     const isOwner = !!(window.currentUser && p.ownerId === window.currentUser.uid);
     const mUrl = safeUrl(p.mediaUrl);
     const mediaHtml = mUrl
       ? (p.mediaType === "video"
-          ? `<div class="post-media"><video src="${esc(mUrl)}" controls></video></div>`
+          ? `<div class="post-media"><video src="${esc(mUrl)}" controls preload="none"></video></div>`
           : `<div class="post-media"><img src="${esc(mUrl)}" alt="media" loading="lazy" /></div>`)
       : "";
     const isHighReport = (p.reportCount || 0) >= REPORT_ALERT_LIMIT;
-    const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅ የተረጋገጠ</span>` : "";
+    const verifiedBadge = p.verified ? `<span class="badge badge-verified">✅</span>` : "";
     const repBadge = (isAdminView && (p.reportCount || 0) > 0)
       ? `<span class="badge ${isHighReport ? "badge-danger" : "badge-warn"}">${isHighReport ? "🚨" : "⚠️"} ${Number(p.reportCount)} ሪፖርት</span>` : "";
     const likeBadge = (isAdminView && (p.likeCount || 0) > 0)
@@ -1674,9 +1919,9 @@
       controlsHtml = `
         <div class="btn-row">
           ${isOwner || isAdminUser
-            ? `<button class="btn btn-del" onclick="deletePost('${esc(p.id)}')">🗑️ አጥፋ (Delete)</button>`
-            : `<span style="font-size:0.75rem;color:#64748b;">ለማጥፋት በGoogle ይግቡ</span>`}
-          <button class="btn btn-share" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
+            ? `<button class="btn btn-del" onclick="deletePost('${esc(p.id)}')">🗑️ ${currentLang === "en" ? "Delete" : "አጥፋ"}</button>`
+            : `<span style="font-size:0.75rem;color:#64748b;">${currentLang === "en" ? "Sign in to delete" : "ለማጥፋት በGoogle ይግቡ"}</span>`}
+          <button class="btn btn-share" onclick="openPostSheet('${esc(p.id)}')">${t.moreOptions}</button>
         </div>
       `;
     } else {
@@ -1685,7 +1930,7 @@
           <button class="btn-like ${isLiked ? "liked" : ""}" data-like-btn="${esc(p.id)}" onclick="toggleLikePost('${esc(p.id)}')">
             ${isLiked ? "❤️" : "🤍"} <span>${Number(p.likeCount || 0)}</span>
           </button>
-          <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${esc(p.id)}')">⋯ አማራጮች</button>
+          <button class="btn btn-share" style="padding:4px 10px;font-size:0.74rem;border-radius:999px;" onclick="openPostSheet('${esc(p.id)}')">${t.moreOptions}</button>
         </div>
       `;
     }
@@ -1737,19 +1982,21 @@
   }
 
   function updateLoadMoreButton() {
+    const t = I18N[currentLang] || I18N.am;
     const wrap = document.getElementById("loadMoreWrap");
     const btn = document.getElementById("loadMoreBtn");
     if (!wrap || !btn) return;
     if (hasMorePosts && allPosts.length >= PAGE_SIZE) {
       wrap.style.display = "block";
       btn.disabled = isLoadingMore;
-      btn.textContent = isLoadingMore ? "በመጫን ላይ..." : "➕ ተጨማሪ አሳይ (Load More)";
+      btn.textContent = isLoadingMore ? "..." : t.loadMore;
     } else {
       wrap.style.display = "none";
     }
   }
 
   window.renderAll = () => {
+    const t = I18N[currentLang] || I18N.am;
     const q = document.getElementById("homeSearchInput").value.trim().toLowerCase();
     const locFilter = document.getElementById("locationFilter") ? document.getElementById("locationFilter").value : "";
 
@@ -1764,7 +2011,7 @@
     });
     document.getElementById("homePostsList").innerHTML = homeFiltered.length
       ? homeFiltered.map(p => postCardHtml(p, false, false)).join("")
-      : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት አልተገኘም።</div>`;
+      : `<div class="card" style="text-align:center;color:#64748b;">${t.noPosts}</div>`;
 
     bindPostLongPress("homePostsList");
     updateLoadMoreButton();
@@ -1777,7 +2024,7 @@
       const adminList = window.adminOnlyReported ? allPosts.filter(p => (p.reportCount || 0) > 0) : allPosts;
       document.getElementById("adminPostsList").innerHTML = adminList.length
         ? adminList.map(p => postCardHtml(p, true, false)).join("")
-        : `<div class="card" style="text-align:center;color:#64748b;">ምንም ፖስት የለም።</div>`;
+        : `<div class="card" style="text-align:center;color:#64748b;">${t.noPosts}</div>`;
     }
   };
 
@@ -1793,7 +2040,7 @@
     } catch (error) {
       console.error("Firestore error:", error);
       document.getElementById("homePostsList").innerHTML =
-        `<div class="card" style="color:#dc2626;text-align:center;">❌ ስህተት: ${esc(error.message)}</div>`;
+        `<div class="card" style="color:#dc2626;text-align:center;">❌ ${esc(error.message)}</div>`;
     }
   }
 
@@ -1817,6 +2064,7 @@
     }
   };
 
+  applyLanguage();
   loadInitialPosts();
 </script>
 
