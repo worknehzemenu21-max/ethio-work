@@ -283,7 +283,7 @@
     </div>
     <footer id="app-footer" class="official-footer-card">
   <div id="copyright-line" class="official-copyright-line">
-    &copy; <span id="copyright-year">2026</span> Workneh Zemenu Addis &mdash; All Rights Reserved | Official Build v102
+    &copy; <span id="copyright-year">2026</span> Workneh Zemenu Addis &mdash; All Rights Reserved | Official Build v103
   </div>
   <div>
     <button type="button" id="checkUpdateBtn" class="check-update-btn" onclick="checkForOfficialUpdateManual()">
@@ -6837,7 +6837,7 @@
         nonPharm: "Aspirin 81 mg daily from 12 weeks to prevent preeclampsia."
       }
     ];
-    const CURRENT_APP_VERSION = "1.1.0";
+    const CURRENT_APP_VERSION = "1.1.1";
     const APP_OWNERSHIP = {
       appName: "stg 4th and pediatrics 2016 clinical giude line",
       ownerName: "Workneh Zemenu Addis",
@@ -6852,7 +6852,10 @@
     let deferredInstallPrompt = null;
     const isInstalledApp = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     const installHelp = text => { document.getElementById("installHelp").textContent = text; };
-    if (isInstalledApp) document.getElementById("installBox").hidden = true;
+    if (isInstalledApp) {
+      document.getElementById("installAppBtn").hidden = true;
+      installHelp("✅ Installed App (አፑ ተጭኗል)");
+    }
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -7220,7 +7223,13 @@
     window.addEventListener("load", checkForGuidelineUpdate);
   </script>
 
-<script src="./firebase-config.js"></script>
+<script>
+// Firebase web config (ሚስጥር አይደለም፤ ፓስወርድ እዚህ አይጻፍም)
+window.PEDI_FIREBASE = {
+  apiKey: "AIzaSyA4QPKp5CSHyQixFCkXjffCo4K72soXj-w",
+  databaseURL: "https://evidence-based-clinical-default-rtdb.firebaseio.com"
+};
+</script>
 <script>
   const FB = window.PEDI_FIREBASE || {};
   const fbReady = !!(FB.apiKey && FB.databaseURL);
